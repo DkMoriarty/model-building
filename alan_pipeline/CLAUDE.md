@@ -27,6 +27,9 @@ Non-negotiables (details in the handover, §6):
 - Check work with stills (`node scripts/render.mjs --project=space_duel --at=80,125`)
   before full renders.
 
+**Next task (maths-symbol film from the user's zip):** read
+`docs/HANDOVER_MATHS_SYMBOL_FILM.md`.
+
 Episodes: `space_duel` (The Entangled Blade) and `first_light` (FIRST LIGHT,
 episode 1 of the Spark series; treatment in `docs/episodes/first_light.md`)
 and `first_game` (FIRST GAME; `docs/episodes/first_game.md`, second half in
