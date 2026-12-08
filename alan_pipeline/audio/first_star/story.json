@@ -471,6 +471,11 @@
   },
   {
    "type": "click",
+   "at": "goggles",
+   "gain": 0.3
+  },
+  {
+   "type": "click",
    "at": "strapOff",
    "gain": 0.5
   },

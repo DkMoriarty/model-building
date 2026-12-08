@@ -239,6 +239,7 @@ def main() -> None:
     # ------------------------------------- try 3: the goggles become a sling
     ev("think", E["arriveB"] + 0.6)
     ev("goggles", E["think"] + 1.3)
+    sfx("click", "goggles", gain=0.3)  # his fingers find the goggles
     ev("strapOff", E["goggles"] + 0.6)
     sfx("click", "strapOff", gain=0.5)
     ev("tie", E["strapOff"] + 0.9)
