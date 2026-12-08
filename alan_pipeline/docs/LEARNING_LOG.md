@@ -12,6 +12,7 @@ a study or a mistake teaches something.
 | 10-14 | "Animation vs. Coding", technique pass | three shake tiers, reaction freeze 6–12 f, contact squash, silence before the climax, a sound for every spawn | §3, §4, §8, §9.3 |
 | 10-14 | "Animation vs. Coding", story pass | the hook = the first try refused; the child loop; cause → effect → new question; the tool turns on its maker; the bookend | §7, `references/animation_vs_coding_story.md` |
 | 10-14 | Math, Physics, Animator vs. Animation, Minecraft: clarity | the want is an object in frame; gaze → reach → move; want/try/result/reaction loop; reaction holds; rule of three; same-shot causality; pay-offs | §7 C1–C10, `references/clarity_study.md` |
+| 12-08 | two "physics" reels the user screen-recorded (an orange stick figure and a fallen star; frames sampled at 1 fps, watched as a viewer) | a single toy (a fallen star) carries a whole physics lesson; each law is discovered by playing, then named by a quiet spaced-caps label with real numbers; each result is the next problem; the stage widens (flat ground → hills → whole scenes) as the ideas grow; a cliffhanger end card | FIRST STAR (`docs/episodes/first_star.md`) |
 | 10-14 | "Animation vs. Coding", code-on-screen pass | type 10–14 chars/s with a cursor and 1:1 key clicks; the active line ≥ 8% of frame height; push in on the code, hold ≥ 1 s, pull back for the reaction; the result fires within 6 frames of Enter | §5 K1–K6, `references/code_on_screen.md` |
 
 ## Lessons from our own mistakes and feedback
@@ -43,3 +44,8 @@ a study or a mistake teaches something.
 | Contrast beats volume | the alarm measured only +2 dB louder until the music was ducked | `musicDuck` in story.json drops the score under a moment that a sound must own |
 | **A voice needs a throat, not a chord** | user: the laugh sounded robotic | laughs come from a glottal pulse source (jitter, shimmer, breath) through vocal-tract resonances, uneven syllables, an in-breath and a small room; a different seed per laugh |
 | **Comfortable listening: no harsh highs** | user: the game music was "too itchy" | soft chiptune tone (first odd harmonics only), melody kept between G4 and G5, the score low-passed at 4 kHz; energy above 4 kHz fell from 4% to 0.2% |
+| **A physics lesson needs a world built for it** | FIRST STAR | a 20 m planet with g = 9.8 m/s²: the gravity that returns every throw also gives orbit (one lap in 10 s) and escape (19 m/s), so one rule teaches four ideas |
+| An escape path bends ~130° before it leaves; the target in the sky must be where the path goes | FIRST STAR | the release point is solved for the heading (`solve_escape_arc`); the bookend cuts home, where that direction is in Spark's sky |
+| A camera that follows a body can't read that body's position through the camera | circular-signal crash | `first_star/world.ts: worldOf` multiplies transforms only up to the world node |
+| Big pull-outs swing the subject out of frame when camera and zoom are lerped separately | F3s flags at the orbit pull-out | `camTo(..., anchor)`: the subject glides straight across the screen while the zoom changes geometrically |
+| Retiming the timeline moves every cue: never check stills against an old cue list | stills "showed" the sling releasing a second early | re-print cues.json after every timeline change |

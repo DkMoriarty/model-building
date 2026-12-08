@@ -38,6 +38,7 @@ const PROJECTS = {
   space_duel: {audio: 'audio/space_duel/master.wav', video: 'space_duel'},
   first_light: {audio: 'audio/first_light/master.wav', video: 'first_light'},
   first_game: {audio: 'audio/first_game/master.wav', video: 'first_game'},
+  first_star: {audio: 'audio/first_star/master.wav', video: 'first_star'},
 };
 const projectName = String(args.project ?? 'alan_pipeline');
 if (!PROJECTS[projectName]) {

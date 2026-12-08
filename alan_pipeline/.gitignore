@@ -7,5 +7,6 @@ output_renders/*
 audio/space_duel/master.wav
 audio/first_light/master.wav
 audio/first_game/master.wav
+audio/first_star/master.wav
 tools/voices/
 __pycache__/

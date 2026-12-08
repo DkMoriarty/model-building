@@ -17,7 +17,9 @@
     "render:light": "node scripts/render.mjs --project=first_light --strict",
     "audio:light": "python tools/build_space_audio.py --episode first_light",
     "render:game": "node scripts/render.mjs --project=first_game --strict",
-    "audio:game": "python tools/build_space_audio.py --episode first_game"
+    "audio:game": "python tools/build_space_audio.py --episode first_game",
+    "render:star": "node scripts/render.mjs --project=first_star --strict",
+    "audio:star": "python tools/build_space_audio.py --episode first_star"
   },
   "engines": {
     "node": ">=18.18"

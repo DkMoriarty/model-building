@@ -16,6 +16,7 @@ const projects: Record<string, () => Promise<{default: Project}>> = {
   space_duel: () => import('../src/space_duel?project'),
   first_light: () => import('../src/first_light?project'),
   first_game: () => import('../src/first_game?project'),
+  first_star: () => import('../src/first_star?project'),
 };
 
 declare global {

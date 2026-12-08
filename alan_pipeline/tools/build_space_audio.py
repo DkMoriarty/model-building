@@ -1193,7 +1193,7 @@ def main() -> None:
         "events": events,
     }
     # Episode data the scene needs verbatim (the code typed on screen, physics).
-    for key in ("code", "physics", "rallies", "shadow"):
+    for key in ("code", "physics", "rallies", "shadow", "flights"):
         if key in story:
             cues[key] = story[key]
     (DIR / "cues.json").write_text(json.dumps(cues, indent=2) + "\n")
