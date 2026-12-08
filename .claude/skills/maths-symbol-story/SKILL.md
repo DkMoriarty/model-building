@@ -36,6 +36,23 @@ recordings: `alan_pipeline/docs/references/maths_zip_decode.md`.
    (typed, 14 cps).
 7. **Original designs.** Study the references for grammar; never copy their
    characters, shots, art or music.
+8. **The reference's look and scale (owner's corrections on FIRST TURN).**
+   - Palette: pure black, every symbol white, the hero the only colour.
+     Emphasis comes from motion, scale and silence, never from hue (no gold
+     highlights, no red villain, no violet buddy).
+   - Scale, measured on the reference: a digit's cap height is **0.42 of the
+     figure's height**, in a thin sans face (Segoe UI). Big props (a 5050
+     staircase, ∞) stay within about 1.2 figure heights.
+   - Framing: on character beats the figure fills about 40% of the frame
+     height, with the floor about 80% down. The ground is a thin lit band that
+     fades to black, not a grey slab. A shot of a thrown symbol tracks it
+     along x and keeps the floor in frame.
+9. **Nothing is static.** Every symbol is a character: it sways at rest
+   (`alive`), squashes when it lands, hops when it is made, and reacts to the
+   hero (it jumps at a clap, bounces when he laughs, squirms in flight).
+   Equations are never captions: they stand in the world as an `EqRow` beside
+   the action, each glyph hopping in on its key, the old line falling off.
+   Parts in `src/components/maths/`.
 
 ## Workflow
 

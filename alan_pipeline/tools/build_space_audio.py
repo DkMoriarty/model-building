@@ -1108,7 +1108,7 @@ def main() -> None:
     global DIR
     DIR = ROOT / "audio" / args.episode
 
-    story = json.loads((DIR / "story.json").read_text())
+    story = json.loads((DIR / "story.json").read_text(encoding="utf-8"))
     n = int(story["duration"] * SR)
 
     # 1. Narration: synthesize/measure, then check nothing overlaps.
@@ -1193,7 +1193,7 @@ def main() -> None:
         "events": events,
     }
     # Episode data the scene needs verbatim (the code typed on screen, physics).
-    for key in ("code", "physics", "rallies", "shadow", "flights", "equation"):
+    for key in ("code", "physics", "rallies", "shadow", "flights", "equation", "maths", "world"):
         if key in story:
             cues[key] = story[key]
     (DIR / "cues.json").write_text(json.dumps(cues, indent=2) + "\n")

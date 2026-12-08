@@ -12,7 +12,7 @@ const ffmpeg = unwrap(ffmpegPlugin);
 export default defineConfig({
   plugins: [
     motionCanvas({
-      project: ['./src/project.ts', './src/space_duel.ts', './src/first_light.ts', './src/first_game.ts', './src/first_star.ts'],
+      project: ['./src/project.ts', './src/space_duel.ts', './src/first_light.ts', './src/first_game.ts', './src/first_star.ts', './src/first_turn.ts'],
       // Uncompressed PNG frames land here (fast NVMe frame cache).
       output: './output_renders',
     }),
