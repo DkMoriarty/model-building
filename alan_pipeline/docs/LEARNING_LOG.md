@@ -49,3 +49,18 @@ a study or a mistake teaches something.
 | A camera that follows a body can't read that body's position through the camera | circular-signal crash | `first_star/world.ts: worldOf` multiplies transforms only up to the world node |
 | Big pull-outs swing the subject out of frame when camera and zoom are lerped separately | F3s flags at the orbit pull-out | `camTo(..., anchor)`: the subject glides straight across the screen while the zoom changes geometrically |
 | Retiming the timeline moves every cue: never check stills against an old cue list | stills "showed" the sling releasing a second early | re-print cues.json after every timeline change |
+
+### FIRST STAR: equation tiles (user: "make him play with equations, its parameters, and how the equation and his fights unfold")
+- An equation as **props** works when every value on it is the value the
+  picture obeys: v from the throw, the right side read live from the
+  star's height. Parameter play = turn one knob, watch one number.
+- Lay props out against every planned path first (landing points, orbit
+  height, faceplant reach) and record the clearances in the timeline.
+- Check a character's feet against props **per frame** during a leap; the
+  first failure was at take-off (crouched toes over a tile edge), not at
+  the apex. Fix by moving the take-off spot, not by loosening the check.
+- A prop in front of the face hides readouts: hold the star behind him
+  while he works the dial; place readouts where the head is not.
+- Sounds for a fight with an object: heavy thud + crash on contact, an oof
+  just after, small thuds for every hop landing, a grind for the strain.
+

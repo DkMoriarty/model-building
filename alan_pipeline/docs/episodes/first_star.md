@@ -30,6 +30,9 @@ and every number on screen is the number the picture obeys.
 
 ## Want → try → result → reaction (C1-C10)
 
+(Times below are from before the equation layer; from 0:19 on, every beat
+is later. With the equation the film runs 134 s; the escape is at 1:54.)
+
 | time | want / goal in frame | try → result | reaction | new want |
 | --- | --- | --- | --- | --- |
 | 0:00 | Spark gazes at one star (upper right) | it flares, leaves an empty ring, falls; lands a few steps away (3.9 s) | startle; walks over, picks it up, looks at it, then up at the ring | **put it back** (title FIRST STAR, 11.4 s) |
@@ -45,6 +48,39 @@ and every number on screen is the number the picture obeys.
 | 1:27 | **bookend:** cut home, the opening framing; the star back in its place | he feels for his goggles: gone with the star; a shrug | the star winks | — |
 | 1:32 | **open loop** | another star flares and comes down, straight at him | arms up; cut to black | episode 4 |
 
+## The equation he plays with and fights (added on the user's request)
+
+*"Make him play with equations, its parameters, and how the equation and
+his fights unfold."* The law that decides the film, escape speed, becomes
+three heavy tiles that fall out of the star's empty place after the first
+bonk and land ahead of him (`tile_*` flights, dropped from 7 m):
+
+    [ v ]  [ < ]  [ √(2GM/r) ]
+
+v is his throw; the right side is escape speed for the release point; the
+< glows red while v is less, which is exactly when whatever he throws
+comes back. Every number on a tile is the number the flights obey.
+
+| time | beat | what the equation shows |
+| --- | --- | --- |
+| 0:19 | a glint in the ring; three tiles fall and land with thuds; the < lights red (buzz) | 5.0 < 19.0 |
+| 0:27 | **plays with v:** turns the v tile's dial, 5 → 6 → 7 → 8 → 9 (ratchet ticks); 10 won't go (his arm's limit), it strains and springs back | 9.0 (red while straining) |
+| 0:32 | **plays with r:** star held straight up, then a jump (0.4 m, planned hop); the right side is read live from the star's height | 19.0 → 18.8 at the top → 19.0: hardly anything |
+| 0:38 | shrug; throws at 9 anyway (try 2), catches it, proud... | |
+| 0:43 | ...glances at the equation: still red (buzz); he deflates | 9.0 < 19.0 |
+| 0:45 | **the fight:** leaps the tiles (ballistic hop, rise 0.9 m, feet clear by ≥ 24 cm, checked per frame), kicks the planet's side: it doesn't move; ow, hops holding his foot (0.12 m hops) | |
+| 0:50 | shoves it: it pushes back just as hard (Newton's third law), he skids back and sits down; leaps back | |
+| 1:02 | sling throw | 13.5 < 19.4 (higher release, r = 20.85 m) |
+| 1:10 | sitting by the crater: still red (buzz), the sigh | |
+| 1:18 | sideways sling | 13.5 < 19.2 |
+| 1:32 | after the orbit bonk, he stands in front of the equation, looks back along his world, runs on the spot | |
+| 1:36 | the idea types itself above the tiles: `v = v_run + ω·r = 5.9 + 13.5 = 19.4`; the < turns over into a gold > (ding) | 19.4 > 19.2 |
+| 1:40 | a fist pump; then the run and the escape prove it | |
+
+Layout (arc m, centre / width / height): v 6.6 / 0.6 / 0.4, < 7.1 / 0.35 /
+0.3, √ block 8.95 / 1.4 / 0.6. Clear of every flight: the sling throw lands
+at 4.9, the orbit passes over at 1.35 m, his faceplant reaches 6.0.
+
 ## Set-ups and pay-offs
 
 - The star in the sky (0:01) → the star back in the sky (1:24); the opening
@@ -58,6 +94,11 @@ and every number on screen is the number the picture obeys.
   that shows the whole world.
 - Rule of three upwards: lob, hard throw, sling (fail, fail higher, fail
   worst).
+- The red < (0:21) → red again after every try → turned over into a gold
+  > by his own idea (1:39) → proved by the escape (1:54; the ESCAPE label
+  repeats the same numbers).
+- He fights the planet's side of the equation (kick, shove) and loses; he
+  wins by changing his own side.
 
 ## Physics (all asserted in `tools/first_star_plans.py`)
 

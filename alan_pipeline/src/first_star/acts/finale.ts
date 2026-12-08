@@ -4,6 +4,7 @@ import {Pose} from '../../components/StickFigure';
 import {at, flights, physics, syncTo} from '../cues';
 import {axes, checkHand, FLAT, gait, reachAt, runX, SIT, slingAngle, slingPos, slingPose, STAND} from '../kit';
 import {C, camTo, flightAt, frameBoth, holdCam, label, onFlight, PX, R_PX, showLabel, StarStage, STAR_CORE, STAR_GOLD, surf, worldOf} from '../world';
+import {eqBreakthrough, eqSet} from './equation';
 import {freezeHead, HOLD_STAR, lookAt, pickUp, restOf, shake, SIT_PELVIS} from './tries';
 
 const SP = physics.spots;
@@ -30,6 +31,7 @@ export function* orbitAct(s: StarStage): ThreadGenerator {
   checkHand(s, 'sling2 hand', 'rightFist', s.local(physics.slingC[0], physics.slingC[1]), 10);
   const orb = flights['orbit'];
   onFlight(s, orb);
+  s.spawn(eqSet(s, 'eqV4', physics.vSling, physics.vEsc));
   s.strap('free');
   s.spawn(fig.pose({...STAND, torso: 10, rightShoulder: -100, rightElbow: -6, leftShoulder: 30}, 0.25, easeOutCubic));
   lookAt(s, () => s.starPos(), 0.5);
@@ -94,6 +96,7 @@ export function* finaleAct(s: StarStage): ThreadGenerator {
   const head = () => worldOf(s, fig.bones.head);
   yield* syncTo('stand4', 0);
   yield* all(fig.pose(STAND, 0.5, easeInOutSine), fig.y(yStand, 0.5, easeInOutSine));
+  yield* eqBreakthrough(s);
   // ---- it bounced away behind him: jog back to it.
   yield* syncTo('jog1', 0);
   s.spawn(camTo(s, {cam: () => worldOf(s, fig.bones.chest).add(axes(s).fwd.scale(220)), zoom: () => 1.2}, 0.8));

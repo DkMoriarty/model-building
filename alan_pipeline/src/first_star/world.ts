@@ -222,7 +222,7 @@ export function buildWorld(view: View2D): StarStage {
     });
     // Keep the stage clear where the story happens.
     const arc = (a > Math.PI ? a - 2 * Math.PI : a) * physics.R;
-    if (arc > -6 && arc < 8) continue;
+    if (arc > -6 && arc < 10.5) continue;
     if (arc > -37 && arc < -23) continue;
     surface.add(k);
   }

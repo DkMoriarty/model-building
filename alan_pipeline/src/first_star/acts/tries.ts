@@ -2,8 +2,9 @@ import {Circle, Line} from '@motion-canvas/2d';
 import {all, easeInCubic, easeInOutCubic, easeInOutSine, easeOutBack, easeOutCubic, ThreadGenerator, Vector2, waitFor} from '@motion-canvas/core';
 import {Pose} from '../../components/StickFigure';
 import {smoke} from '../../first_light/components/Fx';
-import {at, flights, physics, syncTo} from '../cues';
+import {at, equation, flights, physics, syncTo} from '../cues';
 import {axes, checkHand, CROUCH, holdStar, reachAt, SIT, slingAngle, slingPos, slingPose, STAND} from '../kit';
+import {eqDial, eqDrop, eqFight, eqNo, eqSet} from './equation';
 import {camTo, flightAt, followRoll, frameBoth, holdCam, label, onFlight, PX, showLabel, StarStage, STAR_GOLD, surf, worldOf} from '../world';
 
 const SP = physics.spots;
@@ -92,12 +93,15 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   s.spawn(showLabel(g, 2.4));
   yield* fig.pose({...STAND, head: 24}, 0.4, easeInOutSine);
   holdCam(s);
+  // ---- the equation falls out of the empty place: v < √(2GM/r).
+  yield* eqDrop(s);
 
   // ---------------------------------------------- try 2: harder
   yield* syncTo('walk2', 0);
   s.spawn(camTo(s, {cam: () => surf(SP.s2 + 1.6, 1.3), zoom: () => 1.2}, 1.6));
   yield* fig.walkTo(SP.s2 * PX, {steps: 4, arriveAt: at('arrive2'), settle: false});
   yield* pickUp(s, 'pick2', restOf('throw1'));
+  yield* eqDial(s);
   yield* syncTo('lookUp2', 0);
   yield* fig.pose({head: -34, torso: -4}, 0.4, easeInOutCubic);
   yield* waitFor(0.25);
@@ -140,6 +144,7 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   yield* fig.pose(PROUD, 0.25, easeOutBack);
   yield* waitFor(0.6);
   yield* fig.pose(HOLD_STAR, 0.4, easeInOutSine);
+  yield* eqFight(s);
 
   // ---------------------------------------- try 3: the goggles sling
   yield* syncTo('think', 0);
@@ -177,6 +182,7 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   checkHand(s, 'sling hand', 'rightFist', s.local(physics.slingC[0], physics.slingC[1]), 10);
   const sl1 = flights['sling1'];
   onFlight(s, sl1);
+  s.spawn(eqSet(s, 'eqV3', physics.vSling, equation.vEscSlingUp));
   s.strap('free');
   lookAt(s, () => s.starPos(), 0.7);
   s.spawn(fig.pose({...STAND, torso: -6, rightShoulder: -160, rightElbow: -10}, 0.3, easeOutCubic));
@@ -201,6 +207,7 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   s.spawn(smoke(s.fx, hit.add(axes(s).up.scale(-6)), 6));
   yield* all(fig.pose(SIT, 0.18, easeInCubic), fig.y(SIT_PELVIS, 0.18, easeInCubic), fig.x(fig.x() - 0.25 * PX, 0.18, easeOutCubic));
   // ---- the low point: he sits there, and sighs.
+  yield* eqNo(s, 'eqNo3');
   yield* syncTo('sigh1', 0);
   s.spawn(camTo(s, {cam: () => surf(SP.s2 + 0.6, 1.0), zoom: () => 1.45}, 1.4));
   yield* fig.pose({torso: 26, head: 34, leftShoulder: 30, rightShoulder: 20, leftElbow: -20, rightElbow: -20}, 1.0, easeInOutSine);

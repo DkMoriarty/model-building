@@ -33,6 +33,20 @@ S_LAND = 2.0  # where the star lands, arc metres from home
 JOG = 3.0  # Spark's jog, m/s
 STEP = 0.55  # walking step, m
 
+# The equation v < sqrt(2GM/r), as three tiles on the ground ahead of him:
+# centre arc (m), width (m), height (m). Clear of every flight: the sling
+# throw lands at 4.9, the orbit passes over at 1.35 m, his faceplant reaches 6.0.
+EQ = {"v": (6.6, 0.6, 0.4), "cmp": (7.1, 0.35, 0.3), "rhs": (8.95, 1.4, 0.6)}
+EQ_DROP = 7.0  # they fall from 7 m (out of frame), out of the ring's direction
+DIAL = 6.0  # where he stands to turn the v tile like a dial (its left edge is at 6.3)
+LEAP_TO = 7.9  # between the < tile (right edge 7.275) and the sqrt block (left edge 8.25)
+TAKEOFF = 5.85  # a step back from the dial: his crouched toes stay clear of the v tile
+LEAP = P.leap(LEAP_TO - TAKEOFF, 0.9)
+R_JUMP = P.leap(0.0, 0.4)  # straight up, the star held high: how much does r change?
+V_HAND = P.V_RUN * math.hypot(*P.sling_release(0.0, "forward")[0]) / P.R  # the hand rides round with the runner
+FORMULA = f"v = v_run + ω·r = {V_HAND:.1f} + {P.V_SLING} = {V_HAND + P.V_SLING:.1f}"
+TYPE_CPS = 14.0
+
 
 def solve_escape_arc() -> float:
     """The release point whose escape path heads out towards the socket."""
@@ -132,13 +146,51 @@ def main() -> None:
     s2 = P.arc_of(t1.rest) - 0.45
     spots["s2"] = s2
 
+    # ------------------- the equation falls out of the empty ring, a tile at a time
+    # v < sqrt(2GM/r): his speed is less than escape speed, so it comes back.
+    ev("eqGlint", E["lblGravity"] + 1.0)
+    sfx("shimmer", "eqGlint", length=1.0, gain=0.35)
+    for i, (k, (sx, w, h)) in enumerate(EQ.items()):
+        tl = P.tile_drop(f"tile_{k}", E["eqGlint"] + 0.5 + 0.3 * i, sx, h, EQ_DROP)
+        F[tl.name] = tl.to_json()
+        g = tl.at("ground")
+        ev(f"eqLand{i}", g["t"])
+        sfx("thud", f"eqLand{i}", gain=round(0.6 + 0.15 * i, 2))
+        sfx("crash", f"eqLand{i}", gain=round(0.2 + 0.1 * i, 2))
+    ev("eqLook", E["eqLand0"] + 0.15)
+    ev("eqRed", E["eqLand2"] + 0.45)  # the comparator lights: red
+    sfx("buzz", "eqRed", gain=0.45)
+    ev("eqRead", E["eqRed"] + 0.4)
+
     # ------------------------------------------- try 2: harder, it comes back
-    ev("walk2", max(E["lblGravity"] + 1.4, E["rub1"] + 1.6))
+    ev("walk2", max(E["eqRead"] + 1.6, E["rub1"] + 1.6))
     ev("arrive2", E["walk2"] + walk_time(s2 - s1))
     ev("pick2", E["arrive2"] + 0.45)
     sfx("tink", "pick2", gain=0.45)
     ev("rise2", E["pick2"] + 0.35)
-    ev("lookUp2", E["rise2"] + 0.35)
+    # ---- he plays with the equation: turn v up like a dial, 5, 6, 7, 8, 9...
+    ev("toEq", E["rise2"] + 0.3)
+    ev("arriveEq", E["toEq"] + walk_time(DIAL - s2))
+    ev("grabDial", E["arriveEq"] + 0.4)
+    sfx("click", "grabDial", gain=0.45)
+    for i in range(4):
+        ev(f"dial{i}", E["grabDial"] + 0.45 + 0.42 * i)
+        sfx("ratchet", f"dial{i}", gain=0.5)
+    ev("strain", E["dial3"] + 0.5)  # ... 10? It won't go: 9 m/s is his arm's limit
+    sfx("grind", "strain", length=0.7, gain=0.3)
+    ev("snap", E["strain"] + 0.8)
+    sfx("boing", "snap", gain=0.5)
+    ev("tiptoe", E["snap"] + 1.0)  # the other parameter: r. Up on his toes, the star held high
+    ev("rJump", E["tiptoe"] + 0.5)  # ...and a jump: r grows by 0.4 m at the top
+    sfx("whoosh", "rJump", gain=0.15)
+    ev("rLand", E["rJump"] + R_JUMP["T"])
+    sfx("thud", "rLand", gain=0.4)
+    ev("tiptoeDown", E["rLand"] + 0.6)
+    sfx("tick", "tiptoeDown", offset=0.15, gain=0.4)
+    ev("shrug1", E["tiptoeDown"] + 0.6)
+    ev("back2", E["shrug1"] + 0.8)
+    ev("arriveBack2", E["back2"] + walk_time(DIAL - s2))
+    ev("lookUp2", E["arriveBack2"] + 0.4)
     ev("wind2", E["lookUp2"] + 1.0)
     t2 = P.throw_up("throw2", E["wind2"] + 0.55, s2, P.V_THROW2, hit_head=False, catch=True)
     ev("throw2", t2.t0)
@@ -150,9 +202,42 @@ def main() -> None:
     sfx("pop", "lblRise2", gain=0.3)
     ev("proud2", E["catch2"] + 0.4)
     sfx("laugh", "proud2", seed=3, gain=0.5)
+    # ---- the equation still says no: 9 < 19.0.
+    ev("eqNo2", E["proud2"] + 1.6)
+    sfx("buzz", "eqNo2", gain=0.55)
+    ev("deflate", E["eqNo2"] + 0.45)
+
+    # ------------------------------------------------- he fights the equation
+    ev("walkF", E["deflate"] + 1.1)
+    ev("arriveF", E["walkF"] + walk_time(TAKEOFF - s2))
+    ev("hopGo", E["arriveF"] + 0.45)
+    sfx("whoosh", "hopGo", gain=0.2)
+    ev("hopLand", E["hopGo"] + LEAP["T"])
+    sfx("thud", "hopLand", gain=0.5)
+    ev("kick", E["hopLand"] + 0.95)  # the planet's side of the equation: it doesn't move
+    sfx("thud", "kick", gain=0.9)
+    sfx("crash", "kick", gain=0.3)
+    sfx("oof", "kick", offset=0.12, gain=0.9)
+    for i in range(3):
+        ev(f"hop{i}", E["kick"] + 0.45 + 0.32 * i)  # hopping, holding his foot
+        sfx("thud", f"hop{i}", gain=0.25)
+    ev("shove", E["hop2"] + 0.9)
+    sfx("grind", "shove", length=1.0, gain=0.3)
+    ev("slip", E["shove"] + 1.05)
+    sfx("screech", "slip", length=0.3, gain=0.2)
+    ev("slipButt", E["slip"] + 0.28)
+    sfx("thud", "slipButt", gain=0.6)
+    sfx("oof", "slipButt", gain=0.8)
+    ev("standF", E["slipButt"] + 1.3)
+    ev("hopBack", E["standF"] + 0.9)
+    sfx("whoosh", "hopBack", gain=0.2)
+    ev("hopBackLand", E["hopBack"] + LEAP["T"])
+    sfx("thud", "hopBackLand", gain=0.5)
+    ev("walkBack", E["hopBackLand"] + 0.35)
+    ev("arriveB", E["walkBack"] + walk_time(TAKEOFF - s2))
 
     # ------------------------------------- try 3: the goggles become a sling
-    ev("think", E["proud2"] + 1.6)
+    ev("think", E["arriveB"] + 0.6)
     ev("goggles", E["think"] + 1.3)
     ev("strapOff", E["goggles"] + 0.6)
     sfx("click", "strapOff", gain=0.5)
@@ -170,6 +255,8 @@ def main() -> None:
     down = sl1.at("ground")["t"] - sl1.at("apex")["t"]
     sfx("whistle", "crater", offset=-round(min(2.5, down), 3), length=round(min(2.5, down), 3), gain=0.6)
     sfx("crack", "crater", gain=0.5)
+    ev("eqV3", E["sling1"] + 0.3)
+    sfx("tick", "eqV3", gain=0.4)
     ev("lblSling", E["sling1"] + 0.5)
     sfx("pop", "lblSling", gain=0.3)
     ev("lblApex3", E["apex3"] + 0.1)
@@ -180,7 +267,9 @@ def main() -> None:
     sfx("thud", "butt", gain=0.4)
 
     # ----------------------------------------------------- the low point
-    ev("sigh1", E["butt"] + 1.3)
+    ev("eqNo3", E["butt"] + 0.7)  # 13.5 < 19.4: still no
+    sfx("buzz", "eqNo3", gain=0.5)
+    ev("sigh1", E["eqNo3"] + 0.9)
     sfx("sigh", "sigh1", length=1.8, gain=0.9)
     ev("stand3", E["sigh1"] + 2.2)
     s3 = P.arc_of(sl1.rest) - 0.45
@@ -197,6 +286,8 @@ def main() -> None:
     # ------------------------------------- sideways: round the world, bonk
     orb = P.sling_orbit(E["spin2"] + SPIN, s3)
     ev("sling2", orb.t0)
+    ev("eqV4", E["sling2"] + 0.3)
+    sfx("tick", "eqV4", gain=0.35)
     sfx("whoosh", "sling2", gain=0.5)
     flight(orb, "orb", {"head": "bonk2", "rest": "rest2"})
     sfx("thud", "bonk2", gain=0.9)
@@ -218,14 +309,28 @@ def main() -> None:
     ev("stand4", E["upLaugh"] + 2.0)
     s4 = P.arc_of(orb.rest) + 0.45  # facing left now: the star is in front, at lower arc
     spots["s4"] = s4
-    ev("jog1", E["stand4"] + 0.5)
+    # ---- the breakthrough, in front of the equation: running AND slinging.
+    ev("eqStare", E["stand4"] + 0.55)
+    ev("lookBack", E["eqStare"] + 1.4)
+    ev("mime", E["lookBack"] + 1.2)
+    for i in range(6):
+        sfx("thud", "mime", offset=round(0.2 * i, 2), gain=0.15)
+    ev("eqType", E["mime"] + 1.6)
+    for i, ch in enumerate(FORMULA):
+        if ch != " ":
+            sfx("key", "eqType", offset=round(i / TYPE_CPS, 3), gain=0.35)
+    ev("eqFlip", E["eqType"] + len(FORMULA) / TYPE_CPS + 0.5)
+    sfx("ding", "eqFlip", gain=0.55)
+    sfx("oneup", "eqFlip", offset=0.1, gain=0.35)
+    ev("fist", E["eqFlip"] + 0.4)
+    sfx("laugh", "fist", seed=5, gain=0.5)
+    ev("jog1", E["fist"] + 1.2)
     ev("arrive4", E["jog1"] + abs(s4 - s3) / JOG)
     ev("pick4", E["arrive4"] + 0.45)
     sfx("tink", "pick4", gain=0.4)
     ev("rise4", E["pick4"] + 0.35)
     ev("gazeSky", E["rise4"] + 0.4)
     ev("idea", E["gazeSky"] + 1.5)
-    sfx("ding", "idea", gain=0.35)
     ev("jog2", E["idea"] + 0.8)
 
     # ---- the run: release far round the world, so the escape heads home
@@ -252,6 +357,7 @@ def main() -> None:
     sfx("whoosh", "sling3", gain=0.7)
     sfx("boom", "sling3", gain=0.5)
     F["escape"] = esc.to_json()
+    assert abs(v_hand - V_HAND) < 1e-9, "the typed formula uses the same hand speed as the escape"
     ev("stopRun", run["stop"])
     sfx("screech", "sling3", offset=0.05, length=round(run["stop"] - run["release"], 3), gain=0.25)
     ev("lblRun", E["sling3"] + 0.7)
@@ -284,8 +390,9 @@ def main() -> None:
     # One continuous score: every stretch of the film has music under it.
     M = [
         {"section": "night", "from": 0, "to": E["titleOut"]},
-        {"section": "tinker", "from": E["titleOut"], "to": E["think"]},
-        {"section": "build", "from": E["think"], "to": E["crater"]},
+        {"section": "tinker", "from": E["titleOut"], "to": E["walkF"]},
+        {"section": "fight", "from": E["walkF"], "to": E["standF"]},
+        {"section": "build", "from": E["standF"], "to": E["crater"]},
         {"section": "hush", "from": E["crater"], "to": E["sling2"]},
         {"section": "wonder", "from": E["sling2"], "to": E["bonk2"]},
         {"section": "tinker2", "from": E["bonk2"], "to": E["set"]},
@@ -293,7 +400,7 @@ def main() -> None:
         {"section": "grow", "from": E["go"], "to": E["starHome"]},
         {"section": "resolve", "from": E["starHome"], "to": duration},
     ]
-    impacts = ["land", "fall_", "pick", "bonk", "t1_", "catch2", "strapOff", "tie", "crater", "sl1_", "butt", "orb_", "faceplant", "starHome", "go", "sling", "throw", "huff", "lbl"]
+    impacts = ["eqLand", "kick", "hopLand", "hopBackLand", "rLand", "hop0", "hop1", "hop2", "slipButt", "dial", "grabDial", "snap", "eqFlip", "land", "fall_", "pick", "bonk", "t1_", "catch2", "strapOff", "tie", "crater", "sl1_", "butt", "orb_", "faceplant", "starHome", "go", "sling", "throw", "huff", "lbl"]
     story = {
         "title": "First Star",
         "bpm": 96,
@@ -311,6 +418,7 @@ def main() -> None:
         "melody": {
             "night": {"wave": "bell", "gain": 0.45},
             "tinker": {"wave": "bell", "gain": 0.5},
+            "fight": {"wave": "bell", "gain": 0.45},
             "build": {"wave": "bell", "gain": 0.5},
             "hush": {"wave": "bell", "gain": 0.35},
             "wonder": {"wave": "bell", "gain": 0.5},
@@ -353,9 +461,21 @@ def main() -> None:
             "lap": round(E["bonk2"] - E["sling2"], 3),
         },
         "flights": F,
+        "equation": {
+            "tiles": {k: {"s": v[0], "w": v[1], "h": v[2]} for k, v in EQ.items()},
+            "dial": DIAL,
+            "leapTo": LEAP_TO,
+            "takeoff": TAKEOFF,
+            "leap": LEAP,
+            "rJump": R_JUMP,
+            "vEscThrow": round(P.v_esc(P.R + P.OVERHEAD[1]), 3),
+            "vEscSlingUp": round(P.v_esc(math.hypot(*P.sling_release(s2, "up")[0])), 3),
+            "formula": FORMULA,
+            "typeCps": TYPE_CPS,
+        },
         "audit": {
             "impacts": impacts,
-            "holds": ["open", "gaze0", "admire", "gazeUp", "title", "titleOut", "rub1", "proud2", "think", "sigh1", "stand3", "puzzled", "pullOut", "lblOrbit", "upLaugh", "gazeSky", "idea", "set", "recede", "starHome", "pushEnd", "sitEnd", "bareHead", "shrug", "wink", "end"],
+            "holds": ["open", "gaze0", "admire", "gazeUp", "title", "titleOut", "rub1", "eqRead", "strain", "tiptoe", "shrug1", "proud2", "deflate", "standF", "think", "sigh1", "stand3", "puzzled", "pullOut", "lblOrbit", "upLaugh", "eqStare", "lookBack", "eqType", "eqFlip", "fist", "gazeSky", "idea", "set", "recede", "starHome", "pushEnd", "sitEnd", "bareHead", "shrug", "wink", "end"],
             "declared": [[0, 2.0, "fade in on the night sky"], [E["cutWide"] - 0.1, E["cutWide"] + 0.2, "cut to the far side of the world"], [E["pushEnd"] - 0.1, E["pushEnd"] + 0.2, "cut home"]],
         },
     }

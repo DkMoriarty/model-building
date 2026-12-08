@@ -3,6 +3,7 @@ import {all, ThreadGenerator} from '@motion-canvas/core';
 import {frameAuditor} from '../../first_light/audit';
 import {finaleAct, orbitAct} from '../acts/finale';
 import {openingAct} from '../acts/opening';
+import {buildEquation} from '../acts/equation';
 import {triesAct} from '../acts/tries';
 import {at, duration} from '../cues';
 import {buildWorld, StarStage} from '../world';
@@ -18,6 +19,7 @@ import {buildWorld, StarStage} from '../world';
  */
 export default makeScene2D(function* (view) {
   const stage = buildWorld(view);
+  buildEquation(stage);
   stage.spawn(
     frameAuditor(stage, duration, [
       [at('bonk2'), at('upLaugh') + 0.6, 'flat on his face: the rotated rig puts his feet where his head was; checked by eye'],

@@ -68,3 +68,22 @@ export const physics = cues.physics as unknown as {
   rise3: number;
   lap: number;
 };
+
+export interface Tile {
+  s: number;
+  w: number;
+  h: number;
+}
+/** The equation v < sqrt(2GM/r) as tiles on the ground, and its numbers (tools/first_star_timeline.py). */
+export const equation = (cues as unknown as {equation: unknown}).equation as {
+  tiles: Record<'v' | 'cmp' | 'rhs', Tile>;
+  dial: number;
+  leapTo: number;
+  takeoff: number;
+  leap: {dist: number; rise: number; T: number; vx: number; vy: number};
+  rJump: {dist: number; rise: number; T: number; vx: number; vy: number};
+  vEscThrow: number;
+  vEscSlingUp: number;
+  formula: string;
+  typeCps: number;
+};

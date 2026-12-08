@@ -143,6 +143,7 @@ def fly(
     catch: tuple[float, float] | None = None,
     bounce: bool = True,
     stop_on_ground: bool = False,
+    rad: float = STAR_R,
 ) -> Flight:
     """Integrate one flight from t0 for at most `until` seconds.
 
@@ -185,7 +186,7 @@ def fly(
                 fl.events.append({"kind": "catch", "t": round(t0 + t, 5), "speed": round(math.hypot(*v), 2), "at": to_px(p)})
                 fl.path.append(to_px(p))
                 return fl
-            if r <= R + STAR_R:
+            if r <= R + rad:
                 n = up_dir(p)
                 vn = v[0] * n[0] + v[1] * n[1]
                 if vn < 0:
@@ -194,7 +195,7 @@ def fly(
                     bounces += 1
                     if stop_on_ground or not bounce or speed < 0.8:
                         resting = True
-                        p = (n[0] * (R + STAR_R), n[1] * (R + STAR_R))
+                        p = (n[0] * (R + rad), n[1] * (R + rad))
                         v = (0.0, 0.0)
                         fl.events.append({"kind": "rest", "t": round(t0 + t, 5), "at": to_px(p)})
                         fl.rest = to_px(p)
@@ -204,7 +205,7 @@ def fly(
                     vn2 = -REST_E * vn
                     vt2 = GRIP * vt
                     v = (n[0] * vn2 + ft[0] * vt2, n[1] * vn2 + ft[1] * vt2)
-                    p = (n[0] * (R + STAR_R), n[1] * (R + STAR_R))
+                    p = (n[0] * (R + rad), n[1] * (R + rad))
         frame += 1
         fl.path.append(to_px(p))
         if resting:
@@ -274,6 +275,22 @@ def sling_orbit(t0: float, s: float) -> Flight:
     head = surf_point(s, HEAD_C)
     period = 2 * math.pi * math.sqrt(math.hypot(*p) ** 3 / GM)
     return fly("orbit", t0, p, (d[0] * V_SLING, d[1] * V_SLING), period + 3.0, head=head, head_armed_after=period * 0.5)
+
+
+def tile_drop(name: str, t0: float, s: float, h: float, drop: float) -> Flight:
+    """An equation tile (height h) falls straight down from `drop` metres and
+    stops dead on the ground (heavy, no bounce). The path is the tile's centre."""
+    p = surf_point(s, drop + h / 2)
+    return fly(name, t0, p, (0.0, 0.0), 4.0, stop_on_ground=True, rad=h / 2)
+
+
+def leap(dist: float, rise: float) -> dict:
+    """Spark's angry leap over the v and < tiles: a ballistic hop of the pelvis
+    (flat-ground approximation: over 2 m the surface turns 6 degrees and g
+    changes by 0.1 %), `rise` metres up, `dist` along the ground."""
+    vy = math.sqrt(2 * G_SURF * rise)
+    T = 2 * vy / G_SURF
+    return {"dist": dist, "rise": rise, "T": round(T, 4), "vx": round(dist / T, 3), "vy": round(vy, 3)}
 
 
 def run_plan(s_start: float, t_go: float, s_release: float) -> dict:
