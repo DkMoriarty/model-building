@@ -64,3 +64,16 @@ a study or a mistake teaches something.
 - Sounds for a fight with an object: heavy thud + crash on contact, an oof
   just after, small thuds for every hop landing, a grind for the strain.
 
+### FIRST STAR: hardcore maths (user: "too basic... primes, quadratic, integral... funny"; "move one number and the result gets chaotic")
+- "Basic" meant one equation, one idea. What lands: several branches of
+  maths, each a *physical* gag whose punchline is a true theorem (i as a
+  quarter turn, primes as unbreakable blocks, Riemann's rearrangement as
+  chaos, an endless curve with finite area).
+- Let the maths fail the character before it saves him: the flat-g
+  quadratic is honestly wrong on a 20 m world, and that is the comedy and
+  the reason for the integral.
+- Assert every theorem shown in the timeline (factorisation product,
+  partial sums of each rearrangement, D < 0) so a number can't drift.
+- Typed text and flying glyphs need their own lead times: spawn reaction
+  poses instead of yielding them when a fixed-interval sequence follows.
+

@@ -61,7 +61,7 @@ export const physics = cues.physics as unknown as {
   socketDeg: number;
   spin: number;
   jog: number;
-  spots: Record<'home' | 's1' | 's2' | 's3' | 's4' | 'sRelease' | 'sGo' | 'sCut' | 'sStop', number>;
+  spots: Record<'home' | 's1' | 's2' | 's3' | 'ser' | 's4' | 'sRelease' | 'sGo' | 'sCut' | 'sStop', number>;
   run: {phases: RunPhase[]; release: number; stop: number; sStop: number};
   rise1: number;
   rise2: number;
@@ -76,7 +76,7 @@ export interface Tile {
 }
 /** The equation v < sqrt(2GM/r) as tiles on the ground, and its numbers (tools/first_star_timeline.py). */
 export const equation = (cues as unknown as {equation: unknown}).equation as {
-  tiles: Record<'v' | 'cmp' | 'rhs', Tile>;
+  tiles: Record<'v' | 'cmp' | 'gm' | 'rhs', Tile>;
   dial: number;
   leapTo: number;
   takeoff: number;
@@ -86,4 +86,19 @@ export const equation = (cues as unknown as {equation: unknown}).equation as {
   vEscSlingUp: number;
   formula: string;
   typeCps: number;
+  primes: number[];
+  gm: number;
+  quad: string;
+  quadApex: number;
+  quadTop: number;
+  gTop: number;
+  ask: string[];
+  askCps: number;
+  series: {p: number; q: number; terms: number[]; sum: number}[];
+  r0: number;
+  area: number;
+  tail: number[];
+  result: string;
+  pDropT: number;
+  pRowH: number;
 };

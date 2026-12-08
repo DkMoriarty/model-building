@@ -31,7 +31,7 @@ and every number on screen is the number the picture obeys.
 ## Want → try → result → reaction (C1-C10)
 
 (Times below are from before the equation layer; from 0:19 on, every beat
-is later. With the equation the film runs 134 s; the escape is at 1:54.)
+is later. With the maths the film runs 169 s; the escape is at 2:28.)
 
 | time | want / goal in frame | try → result | reaction | new want |
 | --- | --- | --- | --- | --- |
@@ -48,38 +48,30 @@ is later. With the equation the film runs 134 s; the escape is at 1:54.)
 | 1:27 | **bookend:** cut home, the opening framing; the star back in its place | he feels for his goggles: gone with the star; a shrug | the star winks | — |
 | 1:32 | **open loop** | another star flares and comes down, straight at him | arms up; cut to black | episode 4 |
 
-## The equation he plays with and fights (added on the user's request)
+## The maths he plays with, bends and fights (user's requests)
 
 *"Make him play with equations, its parameters, and how the equation and
-his fights unfold."* The law that decides the film, escape speed, becomes
-three heavy tiles that fall out of the star's empty place after the first
-bonk and land ahead of him (`tile_*` flights, dropped from 7 m):
+his fights unfold"*, then *"too basic: hardcore maths, primes, quadratics,
+integrals, bending them, messing with them; funnier"*, and *"how a series
+expands; move one number from here to there and the result gets chaotic"*.
 
-    [ v ]  [ < ]  [ √(2GM/r) ]
+Every piece is true maths, and every number on screen is the number the
+picture obeys (all computed or asserted in `tools/first_star_timeline.py`).
 
-v is his throw; the right side is escape speed for the release point; the
-< glows red while v is less, which is exactly when whatever he throws
-comes back. Every number on a tile is the number the flights obey.
-
-| time | beat | what the equation shows |
+| time | set piece | the maths |
 | --- | --- | --- |
-| 0:19 | a glint in the ring; three tiles fall and land with thuds; the < lights red (buzz) | 5.0 < 19.0 |
-| 0:27 | **plays with v:** turns the v tile's dial, 5 → 6 → 7 → 8 → 9 (ratchet ticks); 10 won't go (his arm's limit), it strains and springs back | 9.0 (red while straining) |
-| 0:32 | **plays with r:** star held straight up, then a jump (0.4 m, planned hop); the right side is read live from the star's height | 19.0 → 18.8 at the top → 19.0: hardly anything |
-| 0:38 | shrug; throws at 9 anyway (try 2), catches it, proud... | |
-| 0:43 | ...glances at the equation: still red (buzz); he deflates | 9.0 < 19.0 |
-| 0:45 | **the fight:** leaps the tiles (ballistic hop, rise 0.9 m, feet clear by ≥ 24 cm, checked per frame), kicks the planet's side: it doesn't move; ow, hops holding his foot (0.12 m hops) | |
-| 0:50 | shoves it: it pushes back just as hard (Newton's third law), he skids back and sits down; leaps back | |
-| 1:02 | sling throw | 13.5 < 19.4 (higher release, r = 20.85 m) |
-| 1:10 | sitting by the crater: still red (buzz), the sigh | |
-| 1:18 | sideways sling | 13.5 < 19.2 |
-| 1:32 | after the orbit bonk, he stands in front of the equation, looks back along his world, runs on the spot | |
-| 1:36 | the idea types itself above the tiles: `v = v_run + ω·r = 5.9 + 13.5 = 19.4`; the < turns over into a gold > (ding) | 19.4 > 19.2 |
-| 1:40 | a fist pump; then the run and the escape prove it | |
+| 0:18 | four tiles fall out of the empty ring: **v < √(2GM/r)**, with **GM = 3920** as its own block | escape speed; the < is red while v is less |
+| 0:26 | **parameters:** he turns v like a dial, 5 → 9 (his arm's limit; 10 won't go), then jumps with the star held high to change r | √(2GM/r) read live from the star's height: 19.0 → 18.8 → 19.0 |
+| 0:37 | **QUADRATIC:** a panel: h = 1.7 + 9t − 4.9t², apex 5.8 m. He throws; the real flight, traced live, punches out through the top of the plot | on a 20 m world g weakens with height: real apex 8.0 m; label "g up there: 5.0" |
+| 0:46 | "when does it reach the sky (100 m)?" 4.9t² − 9t + 98.3 = 0, D = −1845.7, t = 0.92 ± 4.38i s. The **i** jumps out and multiplies him by i four times: a quarter turn each, floating and see-through | i, i² = −1, i³ = −i, i⁴ = 1 (multiplying by i is a 90° turn) |
+| 1:00 | **PRIMES:** he kicks GM: 3920 bursts into 2·2·2·2·5·7·7. A cheer. A 7 drops; he stamps to break it further: it won't. Ow, hops. The primes fly home: still 3920 | 3920 = 2⁴·5·7²; primes can't be split; the product is unchanged |
+| 1:28 | **SERIES:** 1 − ½ + ⅓ − ¼ + … = 0.693. He flicks one term along; the whole series rearranges itself: 1.040. Again: 0.347. He slaps at it: 1.243, 0.000, 1.386, 0.144. Sweeps it back: 0.693 | Riemann: p positives then q negatives sums to ln 2 + ½ ln(p/q); asserted against 200 000-term partial sums |
+| 1:59 | **INTEGRAL:** g = GM/r² drawn from r₀ out; he runs on the spot and every step paints area; faster and faster (r = 300, 10³, 10⁴, 10⁵ m) and the count stops at 183.6 | ∫ GM/r² dr from r₀ to ∞ = GM/r₀: endless curve, finite area; ½v² = 183.6 → v = 19.2 |
+| 2:11 | v = v_run + ω·r = 5.9 + 13.5 = 19.4; the < turns over into a gold >; fist pump | then the run proves it (2:28) |
 
 Layout (arc m, centre / width / height): v 6.6 / 0.6 / 0.4, < 7.1 / 0.35 /
-0.3, √ block 8.95 / 1.4 / 0.6. Clear of every flight: the sling throw lands
-at 4.9, the orbit passes over at 1.35 m, his faceplant reaches 6.0.
+0.3, GM 8.35 / 0.5 / 0.35, √ 9.4 / 1.4 / 0.6. Clear of every flight; the
+leaps over v and < are ballistic and the feet clearance is checked per frame.
 
 ## Set-ups and pay-offs
 
@@ -97,8 +89,10 @@ at 4.9, the orbit passes over at 1.35 m, his faceplant reaches 6.0.
 - The red < (0:21) → red again after every try → turned over into a gold
   > by his own idea (1:39) → proved by the escape (1:54; the ESCAPE label
   repeats the same numbers).
-- He fights the planet's side of the equation (kick, shove) and loses; he
-  wins by changing his own side.
+- He fights the planet's number (GM) and loses: its primes won't break and
+  the product doesn't change. He wins by changing his own side (v).
+- The quadratic fails him (the star punches out of it; the sky is imaginary)
+  → the integral, which knows g gets weaker, gives the true answer.
 
 ## Physics (all asserted in `tools/first_star_plans.py`)
 

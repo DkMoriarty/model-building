@@ -4,7 +4,7 @@ import {Pose} from '../../components/StickFigure';
 import {smoke} from '../../first_light/components/Fx';
 import {at, equation, flights, physics, syncTo} from '../cues';
 import {axes, checkHand, CROUCH, holdStar, reachAt, SIT, slingAngle, slingPos, slingPose, STAND} from '../kit';
-import {eqDial, eqDrop, eqFight, eqNo, eqSet} from './equation';
+import {eqDial, eqDrop, eqFight, eqImaginary, eqNo, eqSeries, eqSet, quadPanel} from './equation';
 import {camTo, flightAt, followRoll, frameBoth, holdCam, label, onFlight, PX, showLabel, StarStage, STAR_GOLD, surf, worldOf} from '../world';
 
 const SP = physics.spots;
@@ -102,6 +102,7 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   yield* fig.walkTo(SP.s2 * PX, {steps: 4, arriveAt: at('arrive2'), settle: false});
   yield* pickUp(s, 'pick2', restOf('throw1'));
   yield* eqDial(s);
+  s.spawn(quadPanel(s));
   yield* syncTo('lookUp2', 0);
   yield* fig.pose({head: -34, torso: -4}, 0.4, easeInOutCubic);
   yield* waitFor(0.25);
@@ -122,7 +123,7 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   yield* fig.pose({rightShoulder: -170, rightElbow: -10, leftShoulder: 20}, 0.3, easeOutCubic);
   yield* syncTo('lblRise2', 0);
   const apex2 = t2.events.find(e => e.kind === 'apex')!;
-  const r2 = label(s, () => new Vector2(apex2.at[0], apex2.at[1]), '', `9 m/s → up ${physics.rise2.toFixed(1)} m`, [260, 0]);
+  const r2 = label(s, () => new Vector2(apex2.at[0], apex2.at[1]), '', `9 m/s → up ${physics.rise2.toFixed(1)} m, not ${(equation.quadApex - physics.overhead[1]).toFixed(1)}!  g up there: ${equation.gTop.toFixed(1)}`, [300, 0]);
   s.spawn(showLabel(r2, 2.2));
   s.spawn(apexMark(s, new Vector2(apex2.at[0], apex2.at[1]), rel2));
   // ---- hands up for the catch: both hands meet it where it left.
@@ -144,6 +145,7 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   yield* fig.pose(PROUD, 0.25, easeOutBack);
   yield* waitFor(0.6);
   yield* fig.pose(HOLD_STAR, 0.4, easeInOutSine);
+  yield* eqImaginary(s);
   yield* eqFight(s);
 
   // ---------------------------------------- try 3: the goggles sling
@@ -215,8 +217,9 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   holdCam(s);
   yield* syncTo('stand3', 0);
   yield* all(fig.pose(STAND, 0.5, easeInOutSine), fig.y(yStand, 0.5, easeInOutSine));
+  yield* eqSeries(s);
   yield* syncTo('walk3', 0);
-  yield* fig.walkTo(SP.s3 * PX, {steps: 1, duration: 0.4, settle: false});
+  yield* fig.walkTo(SP.s3 * PX, {steps: 2, arriveAt: at('arrive3'), settle: false});
   yield* pickUp(s, 'pick3', hit);
   s.strap('held');
   s.strapHand(() => s.starPos().add(axes(s).up.scale(-physics.slingL * PX)));
