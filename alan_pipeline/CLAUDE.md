@@ -27,8 +27,11 @@ Non-negotiables (details in the handover, §6):
 - Check work with stills (`node scripts/render.mjs --project=space_duel --at=80,125`)
   before full renders.
 
-**Next task (maths-symbol film from the user's zip):** read
-`docs/HANDOVER_MATHS_SYMBOL_FILM.md`.
+**Maths films:** follow `.claude/skills/maths-symbol-story/` on top of
+`storyline-to-film`: symbols are the cast, every value on screen is asserted in
+`tools/<ep>_maths.py` (sympy). Reference decode: `docs/references/maths_zip_decode.md`.
+Current: FIRST TURN (`docs/episodes/first_turn.md`, `tools/first_turn_maths.py`);
+history in `docs/HANDOVER_MATHS_SYMBOL_FILM.md`.
 
 Episodes: `space_duel` (The Entangled Blade) and `first_light` (FIRST LIGHT,
 episode 1 of the Spark series; treatment in `docs/episodes/first_light.md`)
