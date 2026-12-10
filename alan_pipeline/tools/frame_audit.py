@@ -137,8 +137,8 @@ def main() -> None:
     name = video.stem
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    story = json.loads(Path(args.story).read_text())
-    cues = json.loads(Path(args.cues).read_text())
+    story = json.loads(Path(args.story).read_text(encoding="utf-8"))
+    cues = json.loads(Path(args.cues).read_text(encoding="utf-8"))
     events = {k: float(v) for k, v in cues["events"].items()}
     lines = cues["lines"]
     # An episode may declare its own impact events and holds in story.json.
