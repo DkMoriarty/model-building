@@ -26,6 +26,10 @@ Non-negotiables (details in the handover, §6):
   with `npm run audio:space`. Never hand-edit `cues.json`.
 - Check work with stills (`node scripts/render.mjs --project=space_duel --at=80,125`)
   before full renders.
+- A change local in time (one beat, label or move): don't re-render the film.
+  `python tools/patch_render.py --episode <ep> --from <s> --to <s>` renders
+  only that window (strict probe still runs) and patches it into the video.
+  Full renders only when the change spans the film (rig, camera, timing).
 
 **Maths films:** follow `.claude/skills/maths-symbol-story/` on top of
 `storyline-to-film`: symbols are the cast, every value on screen is asserted in
