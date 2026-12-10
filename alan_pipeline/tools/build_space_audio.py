@@ -787,6 +787,123 @@ def engine_track(track: dict, n: int) -> tuple[np.ndarray, np.ndarray]:
     return out_l, out_r
 
 
+
+# ----------------------------------------------- blades, clocks, tension bed
+# Original synthesis in the character of the reference reels (heard as
+# spectrograms): a blade's upward "shing" with stepped high partials, hard
+# clicks, a steady clock, and a bed of pulsing sub + held metal hum + a grainy
+# swell that rises to a whoosh. Nothing is sampled from the references.
+
+
+def blade_ring(n: int, base: float, glide: float = 0.0, decay: float = 2.2) -> np.ndarray:
+    """A long blade's ring: stiff-bar partials, slightly detuned pairs (beating)."""
+    t = np.arange(n) / SR
+    f_mul = 1 + glide * (1 - np.exp(-t * 18))
+    out = np.zeros(n)
+    for ratio, amp, d in [(1, 1.0, 1.0), (2.76, 0.6, 1.6), (5.40, 0.38, 2.4), (8.93, 0.22, 3.4)]:
+        for det in (-0.0025, 0.0025):
+            ph = 2 * np.pi * np.cumsum(base * ratio * (1 + det) * f_mul) / SR
+            out += amp * 0.5 * np.sin(ph + RNG.uniform(0, 6)) * np.exp(-decay * d * t)
+    return out
+
+
+def sfx_shing(length: float = 1.4) -> np.ndarray:
+    """Blade drawn: a scrape that brightens upward, then the ring left hanging."""
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    draw = 0.32
+    scrape = RNG.normal(0, 1, n)
+    lo = np.clip(t / draw, 0, 1)
+    # Two bands, the upper one fading in as the blade clears: reads as rising.
+    band = spectral_filter(scrape, 1800, 3200) * (1 - lo) + spectral_filter(scrape, 3200, 6000) * lo
+    band *= np.where(t < draw, (t / draw) ** 0.6, np.exp(-(t - draw) * 30))
+    ring = blade_ring(n, 1180 * (1 + RNG.uniform(-0.03, 0.03)), glide=0.12, decay=1.6)
+    ring *= np.clip((t - draw * 0.7) / 0.03, 0, 1)
+    return (band * 0.32 + ring * 0.2) * 0.9
+
+
+def sfx_swish(length: float = 0.38) -> np.ndarray:
+    """A blade cutting air: short, fast, rising then gone."""
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    noise = RNG.normal(0, 1, n)
+    e = np.sin(np.pi * np.clip(t / length, 0, 1)) ** 3
+    k = np.clip(t / length, 0, 1)
+    body = spectral_filter(noise, 500, 1800) * (1 - k) + spectral_filter(noise, 1800, 5200) * k
+    return body * e * 0.55
+
+
+def sfx_clang(length: float = 1.8) -> np.ndarray:
+    """Blades meet: a hard click, a short bright crack, two blades ringing apart."""
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    click = spectral_filter(RNG.normal(0, 1, n), 2000, 9000) * np.exp(-t * 220)
+    crack = spectral_filter(RNG.normal(0, 1, n), 600, 4000) * np.exp(-t * 45) * 0.5
+    rings = blade_ring(n, 760 * (1 + RNG.uniform(-0.04, 0.04)), decay=2.6) + 0.7 * blade_ring(n, 1010 * (1 + RNG.uniform(-0.04, 0.04)), decay=3.0)
+    thump = np.sin(2 * np.pi * (90 + 120 * np.exp(-t * 40)) * t) * np.exp(-t * 18) * 0.6
+    attack = np.clip(t / 0.0006, 0, 1)
+    return (click * 0.7 + crack + rings * 0.22 + thump) * attack * 0.75
+
+
+def sfx_tock(length: float = 0.12, high: bool = True) -> np.ndarray:
+    """One clock beat: a dry wooden knock with a small metal edge (tick high, tock low)."""
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    f = 2300 if high else 1700
+    knock = spectral_filter(RNG.normal(0, 1, n), 900, 5000) * np.exp(-t * 260)
+    tone = np.sin(2 * np.pi * f * t) * np.exp(-t * 150) * 0.5 + np.sin(2 * np.pi * f * 0.5 * t) * np.exp(-t * 90) * 0.3
+    attack = np.clip(t / 0.001, 0, 1)  # 1 ms: a knock, not a digital spike
+    return (knock + tone) * attack * 0.4
+
+
+def sfx_ticking(length: float = 4.0, rate0: float = 2.0, rate1: float | None = None) -> np.ndarray:
+    """A clock running, tick-tock, optionally speeding up (rate in ticks per second)."""
+    n = int(length * SR)
+    out = np.zeros(n)
+    r1 = rate0 if rate1 is None else rate1
+    t, k = 0.0, 0
+    while t < length:
+        beat = sfx_tock(high=(k % 2 == 0)) * (0.85 + 0.15 * RNG.uniform())
+        i = int(t * SR)
+        m = min(len(beat), n - i)
+        out[i:i + m] += beat[:m]
+        rate = rate0 + (r1 - rate0) * (t / length)
+        t += 1 / rate
+        k += 1
+    return out
+
+
+def sfx_tension(length: float = 8.0, root: float = 55.0) -> np.ndarray:
+    """The rising bed: a pulsing sub, a held metal hum a fifth over the octave,
+    and a grainy swell that thickens and rises into a closing whoosh."""
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    k = t / length
+    # Sub pulse: root + octave, throbbing faster as it rises (1.5 -> 4 Hz).
+    pulse_rate = 1.5 + 2.5 * k ** 2
+    pulse = 0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(pulse_rate) / SR) ** 2
+    sub_ph = 2 * np.pi * root * t
+    sub = (np.sin(sub_ph) + 0.5 * np.sin(2 * sub_ph)) * pulse
+    # Metal hum: a held ring at 5x the root (a fifth above two octaves), slowly beating.
+    hum = blade_ring(n, root * 5.0, decay=0.0) * (0.4 + 0.6 * k)
+    hum = spectral_filter(hum, 150, 2500)
+    # Grain: noise in short bursts, denser and higher as it builds.
+    noise = RNG.normal(0, 1, n)
+    blocks = n // 480 + 1  # 10 ms grains
+    kb = np.arange(blocks) / blocks
+    grain_gate = (RNG.uniform(0, 1, blocks) < 0.25 + 0.7 * kb).astype(float)
+    grain_gate = smooth(np.repeat(grain_gate, 480)[:n], 0.004)
+    grain = (spectral_filter(noise, 600, 2200) * (1 - k) + spectral_filter(noise, 2200, 6000) * k) * grain_gate
+    # A rising tone under the grain, an octave and a half over the length.
+    f = root * 4 * 2 ** (1.5 * k)
+    rise = np.sin(2 * np.pi * np.cumsum(f) / SR) * k ** 2
+    # The closing whoosh: a swell that peaks just before the end, then cuts.
+    swell = np.exp(-((k - 0.97) / 0.06) ** 2)
+    whoosh = spectral_filter(noise, 300, 5000) * swell
+    fade = np.clip(t / 0.8, 0, 1) * np.clip((length - t) / 0.05, 0, 1)
+    return (sub * 0.42 + hum * 0.12 + grain * (0.05 + 0.18 * k) + rise * 0.1 + whoosh * 0.45) * fade
+
+
 SFX = {
     "clash": lambda e: sfx_clash(),
     "whoosh": lambda e: sfx_whoosh(),
@@ -794,6 +911,12 @@ SFX = {
     "thrust": lambda e: sfx_thrust(e.get("length", 2.0)),
     "boom": lambda e: sfx_boom(),
     "riser": lambda e: sfx_riser(e.get("length", 3.0)),
+    "shing": lambda e: sfx_shing(e.get("length", 1.4)),
+    "swish": lambda e: sfx_swish(e.get("length", 0.38)),
+    "clang": lambda e: sfx_clang(e.get("length", 1.8)),
+    "tock": lambda e: sfx_tock(high=e.get("high", True)),
+    "ticking": lambda e: sfx_ticking(e.get("length", 4.0), e.get("rate", 2.0), e.get("rate1")),
+    "tension": lambda e: sfx_tension(e.get("length", 8.0), e.get("root", 55.0)),
     "hum": lambda e: sfx_hum(e.get("length", 1.5)),
     "spin": lambda e: sfx_spin(e.get("length", 4.0)),
     "shimmer": lambda e: sfx_shimmer(e.get("length", 8.0)),
