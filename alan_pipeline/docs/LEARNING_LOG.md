@@ -119,3 +119,10 @@ a study or a mistake teaches something.
   story, swells that cut on the hit (or into a designed silence), dips after
   big hits, a root per act, and a thump of the pulse on every action cue,
   so the music moves exactly with the figure. No melody unless asked.
+- Then: "so rusty, I need exactly like the Alan Becker silence then build
+  up, not constant cirrr". A bed that never stops reads as hiss, and beating
+  metal partials read as rust. The score is now **silence + build-ups only**:
+  outside a swell nothing plays but the action's own sounds; a swell starts
+  from zero, rises (pulse speeding up, a clean sine tone and its fifth
+  rising 1.5 octaves, soft grain only near the top, a whoosh) and cuts
+  instantly on the hit. Thumps on actions only inside a build.

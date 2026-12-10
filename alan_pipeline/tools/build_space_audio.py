@@ -1064,74 +1064,48 @@ def add_melody(left: np.ndarray, right: np.ndarray, t0: float, t1: float, prog: 
 
 
 def build_bed(story: dict, n: int) -> np.ndarray:
-    """The score as one continuous bed that follows the action (no melody).
+    """The score as silence and build-ups (no melody, no constant drone).
 
     story["bed"] = {
-      "keys":   [[t, level], ...]   base intensity 0..1, linear between keys
-      "roots":  [[t, hz], ...]      the drone's root; glides 1 s to each new one
-      "swells": [[t0, t1], ...]     rise into t1, then cut (a hit or a silence)
-      "dips":   [[t, depth], ...]   after a big hit: drop by depth, recover 1.6 s
-      "accents":[[t, weight], ...]  a thump of the pulse on an action
+      "swells": [[t0, t1], ...]     silence, then a build that rises into t1 and cuts
+      "roots":  [[t, hz], ...]      the build's root at that time
+      "accents":[[t, weight], ...]  thumps of the pulse on actions inside a build
     }
-    Layers: a sub drone with overtones (phone-audible), a held metal hum
-    a fifth over two octaves, grain whose density and brightness follow the
-    level, and in swells a rising tone and a closing whoosh.
+    Outside a swell the bed is silent: only the action's own sounds play.
+    Inside one: a low pulse that throbs faster and harder, a clean tone that
+    rises an octave and a half (root, fifth), soft grain that thickens, and a
+    whoosh into the cut. The cut is instant, so the hit lands in the clear.
     """
     bed = story["bed"]
     t = np.arange(n) / SR
-    kt, kv = zip(*bed["keys"])
-    level = np.interp(t, kt, kv)
-    # Swells: ramp up to 1 over the window, then cut to the level after.
     swell = np.zeros(n)
     for t0, t1 in bed.get("swells", []):
-        a, b = int(t0 * SR), min(n, int(t1 * SR))
-        if b > a:
-            swell[a:b] = np.maximum(swell[a:b], np.linspace(0, 1, b - a) ** 1.6)
-    I = np.clip(level + (1 - level) * swell, 0, 1)
-    # Dips after hits.
-    dip = np.ones(n)
-    for td, depth in bed.get("dips", []):
-        a = int(td * SR)
-        m = min(n - a, int(1.6 * SR))
-        if m > 0:
-            dip[a:a + m] = np.minimum(dip[a:a + m], 1 - depth * (1 - np.linspace(0, 1, m)) ** 2)
-    I = I * dip
-    # Root: step changes smoothed over a second.
+        i0, i1 = int(t0 * SR), min(n, int(t1 * SR))
+        if i1 > i0:
+            swell[i0:i1] = np.maximum(swell[i0:i1], np.linspace(0, 1, i1 - i0) ** 1.8)
+    I = swell
     rt, rv = zip(*bed["roots"])
     root = np.array(rv)[np.clip(np.searchsorted(rt, t, side="right") - 1, 0, len(rv) - 1)]
-    root = smooth(root, 1.0)
-    # Accents: decaying thumps on actions (sharper attack, 0.35 s tail).
     acc = np.zeros(n)
-    tail = np.exp(-np.arange(int(0.6 * SR)) / SR / 0.12)
-    tail[: int(0.008 * SR)] *= np.linspace(0, 1, int(0.008 * SR))
+    tail = np.exp(-np.arange(int(0.5 * SR)) / SR / 0.1)
+    tail[: int(0.006 * SR)] *= np.linspace(0, 1, int(0.006 * SR))
     for ta, w in bed.get("accents", []):
         add(acc, ta, tail, w)
-    # Sub drone, pulsing faster as intensity grows, with thumps on actions.
-    pulse_rate = 0.8 + 3.2 * I
-    pulse = 0.6 + 0.4 * np.sin(2 * np.pi * np.cumsum(pulse_rate) / SR) ** 2
+    # Pulse: from a slow breath to a fast throb as the build rises.
+    pulse_rate = 1.0 + 5.0 * I ** 1.5
+    pulse = 0.35 + 0.65 * np.sin(np.pi * np.cumsum(pulse_rate) / SR) ** 2
     ph = 2 * np.pi * np.cumsum(root) / SR
-    sub = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.35 * np.sin(3 * ph) + 0.25 * np.sin(4 * ph))
-    sub = sub * (0.25 + 0.4 * I) * pulse * (1 + 1.8 * acc)
-    sub = spectral_filter(sub, 35, 1200)  # below 35 Hz only eats headroom
-    # Metal hum: stiff-bar partials over 5x root, detuned pairs beating slowly.
-    hum = np.zeros(n)
-    for ratio, amp in [(1, 1.0), (2.76, 0.5), (5.40, 0.25)]:
-        for det in (-0.002, 0.002):
-            hum += amp * 0.5 * np.sin(2 * np.pi * np.cumsum(root * 5 * ratio * (1 + det)) / SR)
-    hum = spectral_filter(hum, 150, 2500) * (0.08 + 0.2 * I)
-    # Grain: 10 ms noise grains, density and brightness rise with I.
-    noise = RNG.normal(0, 1, n)
-    blocks = n // 480 + 1
-    Ib = I[::480][:blocks]
-    Ib = np.pad(Ib, (0, blocks - len(Ib)), mode="edge")
-    gate = smooth(np.repeat((RNG.uniform(0, 1, blocks) < 0.1 + 0.8 * Ib).astype(float), 480)[:n], 0.004)
-    grain = (spectral_filter(noise, 600, 2200) * (1 - I) + spectral_filter(noise, 2200, 5500) * I) * gate * (0.02 + 0.22 * I ** 1.5)
-    # Inside swells: a tone rising an octave and a half, and a closing whoosh.
-    rise = np.sin(2 * np.pi * np.cumsum(root * 4 * 2 ** (1.5 * swell)) / SR) * swell ** 2 * 0.2
-    whoosh = spectral_filter(RNG.normal(0, 1, n), 300, 5000) * np.clip((swell - 0.85) / 0.15, 0, 1) ** 2 * 0.4
-    mono = sub * 0.42 + hum + grain + rise + whoosh
-    # Width: the grain and hum a touch apart left/right; the sub centred.
-    side = (np.roll(grain, 431) - grain) * 0.5 + (np.roll(hum, 211) - hum) * 0.3
+    sub = np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph) + 0.25 * np.sin(4 * ph)
+    sub = spectral_filter(sub * I ** 1.2 * pulse * (1 + 1.5 * acc), 35, 1200) * 0.5
+    # A clean rising tone: root x4 and its fifth, sine only (no beating metal).
+    up = 2 ** (1.5 * I)
+    tone = (np.sin(2 * np.pi * np.cumsum(root * 4 * up) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(root * 6 * up) / SR)) * I ** 2 * 0.2
+    # Soft grain: smoothed, mid band, only near the top of the build.
+    noise = spectral_filter(RNG.normal(0, 1, n), 500, 3500)
+    grain = noise * smooth(np.abs(spectral_filter(RNG.normal(0, 1, n), 0, 30)), 0.02) * I ** 3 * 0.5
+    whoosh = spectral_filter(RNG.normal(0, 1, n), 300, 4500) * np.clip((I - 0.8) / 0.2, 0, 1) ** 2 * 0.35
+    mono = sub + tone + grain + whoosh
+    side = (np.roll(grain + whoosh, 431) - (grain + whoosh)) * 0.4
     return np.stack([mono + side, mono - side], axis=1) * 0.9
 
 

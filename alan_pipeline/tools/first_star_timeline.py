@@ -587,21 +587,25 @@ def main() -> None:
         (E["pushEnd"], 0.2), (E["flare2"], 0.3), (duration - 1.5, 0.15), (duration, 0.0),
     ]
     bed_swells = [
+        (E["throw1"], E["bonk1"]),          # the lob comes back down
+        (E["iPop"], E["iLand"]),            # the i's spin him round
         (E["walkF"], E["kick"]),            # into the kick
         (E["tie"], E["sling1"]),            # wind-up to the sling
         (E["apex3"], E["crater"]),          # the star comes down on him
         (E["serFlick2"], E["serReset"]),    # the series goes wild
         (E["intIn"], E["intStall"]),        # the run to infinity
         (E["cutWide"], E["go"] - 0.5),      # into the silence before GO
+        (E["pushIn"], E["bonk2"]),          # the orbit comes round to his head
         (E["sling3"], E["stopRun"]),        # the escape run
     ]
+    in_swell = lambda t: any(a <= t <= b for a, b in bed_swells)
     big = ["land", "bonk1", "kick", "stomp", "crater", "bonk2", "serReset", "go", "starHome"]
     bed_dips = [(E[k], 0.75 if k in ("crater", "kick", "bonk1", "bonk2") else 0.5) for k in big]
     # Roots (Hz): A for home, G for the fight, E low for the low point, B for the run.
     bed_roots = [(0, 55.0), (E["walkF"], 49.0), (E["hopBack"], 52.0), (E["crater"], 41.2),
                  (E["sling2"], 55.0), (E["cutWide"], 49.0), (E["go"], 61.7), (E["starHome"], 55.0)]
     hits = set(["eqLand", "kick", "hopLand", "hopBackLand", "rLand", "hop0", "hop1", "hop2", "iHit", "iLand", "pLand", "stomp", "fused", "serReset", "quadBurst", "dial", "grabDial", "snap", "eqFlip", "land", "fall_", "pick", "bonk", "t1_", "catch2", "strapOff", "tie", "crater", "sl1_", "butt", "orb_", "faceplant", "starHome", "go", "sling", "throw", "huff", "lbl"])
-    bed_accents = [(t, 0.9 if any(k.startswith(h) for h in hits) else 0.35) for k, t in E.items() if 0 < t < duration]
+    bed_accents = [(t, 0.9 if any(k.startswith(h) for h in hits) else 0.4) for k, t in E.items() if 0 < t < duration and in_swell(t)]
 
     # One continuous score: every stretch of the film has music under it.
     M = [
@@ -627,7 +631,7 @@ def main() -> None:
         "events": E,
         "sfx": S,
         "music": M,
-        "bed": {"keys": bed_keys, "swells": bed_swells, "dips": bed_dips, "roots": bed_roots, "accents": bed_accents},
+        "bed": {"swells": bed_swells, "roots": bed_roots, "accents": bed_accents},
         "musicGain": 2.2,
         "musicLowpass": 4000,
         # The sound owns the two bonks and the crater.
