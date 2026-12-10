@@ -883,7 +883,8 @@ def sfx_tension(length: float = 8.0, root: float = 55.0) -> np.ndarray:
     pulse_rate = 1.5 + 2.5 * k ** 2
     pulse = 0.55 + 0.45 * np.sin(2 * np.pi * np.cumsum(pulse_rate) / SR) ** 2
     sub_ph = 2 * np.pi * root * t
-    sub = (np.sin(sub_ph) + 0.5 * np.sin(2 * sub_ph)) * pulse
+    # Overtones 3x and 4x carry the throb on a phone speaker, which drops the sub.
+    sub = (np.sin(sub_ph) + 0.5 * np.sin(2 * sub_ph) + 0.35 * np.sin(3 * sub_ph) + 0.25 * np.sin(4 * sub_ph)) * pulse
     # Metal hum: a held ring at 5x the root (a fifth above two octaves), slowly beating.
     hum = blade_ring(n, root * 5.0, decay=0.0) * (0.4 + 0.6 * k)
     hum = spectral_filter(hum, 150, 2500)
@@ -901,7 +902,8 @@ def sfx_tension(length: float = 8.0, root: float = 55.0) -> np.ndarray:
     swell = np.exp(-((k - 0.97) / 0.06) ** 2)
     whoosh = spectral_filter(noise, 300, 5000) * swell
     fade = np.clip(t / 0.8, 0, 1) * np.clip((length - t) / 0.05, 0, 1)
-    return (sub * 0.42 + hum * 0.12 + grain * (0.05 + 0.18 * k) + rise * 0.1 + whoosh * 0.45) * fade
+    # Everything above the sub grows with k, so the bed rises in the phone band.
+    return (sub * 0.38 + hum * (0.1 + 0.18 * k) + grain * (0.06 + 0.3 * k) + rise * 0.22 + whoosh * 0.5) * fade
 
 
 SFX = {

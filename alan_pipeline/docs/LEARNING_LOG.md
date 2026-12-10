@@ -99,3 +99,18 @@ a study or a mistake teaches something.
   exactly at the chest (so arms and head stay where poses put them); the
   base leans by half the torso angle and the top by 1.5x, so crouches and
   slumps read as a bent back, like the reference.
+
+## Sound grammar from the reference reels (FIRST STAR sound pass)
+
+- Read the reels as spectrograms: a pulsing sub bed under everything, a held
+  metal hum, plucked mids, broadband swishes and clicks, a grainy swell that
+  thickens into a whoosh. New original sfx: `shing`, `swish`, `clang`,
+  `tock`, `ticking` (can accelerate), `tension` (the rising bed).
+- The pattern: a bed rises into each big hit and **cuts on it**; a clock
+  ticks while he thinks or the maths runs; fast moves swish; decisive
+  "draw" moments (goggles off, the inequality flip) ring like a blade.
+- Where a designed silence precedes the hit, end the bed and the clock where
+  the silence starts: the drop is the drama.
+- A bed must rise in the phone band (300 Hz-4 kHz), not just in the sub:
+  overtones of the pulse, and hum/grain/rise gains that grow with progress.
+  Check the band level per half second across the build.

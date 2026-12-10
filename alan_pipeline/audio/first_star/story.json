@@ -1931,6 +1931,139 @@
    "at": "fall2",
    "length": 1.3,
    "gain": 0.55
+  },
+  {
+   "type": "tension",
+   "at": "walkF",
+   "length": 3.691,
+   "root": 55.0,
+   "gain": 0.55
+  },
+  {
+   "type": "swish",
+   "at": "hopGo",
+   "gain": 0.5
+  },
+  {
+   "type": "clang",
+   "at": "kick",
+   "gain": 0.45
+  },
+  {
+   "type": "swish",
+   "at": "refuse",
+   "gain": 0.35
+  },
+  {
+   "type": "swish",
+   "at": "iHit0",
+   "offset": -0.12,
+   "gain": 0.4
+  },
+  {
+   "type": "swish",
+   "at": "iHit1",
+   "offset": -0.12,
+   "gain": 0.4
+  },
+  {
+   "type": "swish",
+   "at": "iHit2",
+   "offset": -0.12,
+   "gain": 0.4
+  },
+  {
+   "type": "swish",
+   "at": "iHit3",
+   "offset": -0.12,
+   "gain": 0.4
+  },
+  {
+   "type": "ticking",
+   "at": "think",
+   "length": 1.3,
+   "rate": 2.0,
+   "gain": 0.5
+  },
+  {
+   "type": "shing",
+   "at": "strapOff",
+   "gain": 0.4
+  },
+  {
+   "type": "tension",
+   "at": "tie",
+   "length": 2.2,
+   "root": 49.0,
+   "gain": 0.45
+  },
+  {
+   "type": "swish",
+   "at": "serSlap0",
+   "offset": -0.1,
+   "gain": 0.4
+  },
+  {
+   "type": "swish",
+   "at": "serSlap1",
+   "offset": -0.1,
+   "gain": 0.4
+  },
+  {
+   "type": "swish",
+   "at": "serSlap2",
+   "offset": -0.1,
+   "gain": 0.4
+  },
+  {
+   "type": "swish",
+   "at": "serSlap3",
+   "offset": -0.1,
+   "gain": 0.4
+  },
+  {
+   "type": "clang",
+   "at": "serReset",
+   "gain": 0.22
+  },
+  {
+   "type": "tension",
+   "at": "intIn",
+   "length": 4.45,
+   "root": 55.0,
+   "gain": 0.45
+  },
+  {
+   "type": "ticking",
+   "at": "lookBack",
+   "length": 1.4,
+   "rate": 2.5,
+   "gain": 0.45
+  },
+  {
+   "type": "shing",
+   "at": "eqFlip",
+   "gain": 0.55
+  },
+  {
+   "type": "tension",
+   "at": "cutWide",
+   "length": 3.583,
+   "root": 55.0,
+   "gain": 0.6
+  },
+  {
+   "type": "ticking",
+   "at": "set",
+   "length": 1.8,
+   "rate": 3.0,
+   "rate1": 11.0,
+   "gain": 0.55
+  },
+  {
+   "type": "swish",
+   "at": "go",
+   "gain": 0.6
   }
  ],
  "music": [
@@ -1988,6 +2121,21 @@
  "musicGain": 2.2,
  "musicLowpass": 4000,
  "musicDuck": [
+  [
+   56.8778,
+   60.5685,
+   -4
+  ],
+  [
+   119.9009,
+   124.3509,
+   -4
+  ],
+  [
+   142.0049,
+   145.5882,
+   -6
+  ],
   [
    16.1414,
    16.791400000000003,

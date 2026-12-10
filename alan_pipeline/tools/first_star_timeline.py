@@ -537,6 +537,41 @@ def main() -> None:
     ev("end", E["fall2"] + 1.3)
     duration = round(E["end"] + 1.2, 1)
 
+    # ---- Sound design pass: blades, clocks and rising beds (the reference
+    # reels' grammar, in our own synthesis). A bed rises into each big hit
+    # and cuts on it; clocks tick while he thinks or the maths runs; fast
+    # moves swish; the decisive "draw" moments ring like a blade.
+    def span(a: str, b: str) -> float:
+        return round(E[b] - E[a], 3)
+
+    # The primes fight: a bed from the walk-in, cut dead on the kick.
+    sfx("tension", "walkF", length=span("walkF", "kick"), root=55.0, gain=0.55)
+    sfx("swish", "hopGo", gain=0.5)
+    sfx("clang", "kick", gain=0.45)
+    sfx("swish", "refuse", gain=0.35)
+    # The i hits: each quarter turn swishes round.
+    for k in range(4):
+        sfx("swish", f"iHit{k}", offset=-0.12, gain=0.4)
+    # He thinks: a clock; the goggles come off like a blade drawn.
+    sfx("ticking", "think", length=span("think", "goggles"), rate=2.0, gain=0.5)
+    sfx("shing", "strapOff", gain=0.4)
+    # Try 3 winds up: a short bed from the tie into the sling.
+    sfx("tension", "tie", length=span("tie", "sling1"), root=49.0, gain=0.45)
+    # Riemann: every slap is a swish; the sweep back rings once.
+    for k in range(4):
+        sfx("swish", f"serSlap{k}", offset=-0.1, gain=0.4)
+    sfx("clang", "serReset", gain=0.22)
+    # The integral: a bed under the run to infinity, cut where it stalls.
+    sfx("tension", "intIn", length=span("intIn", "intStall"), root=55.0, gain=0.45)
+    sfx("ticking", "lookBack", length=span("lookBack", "eqType"), rate=2.5, gain=0.45)
+    # The flip: the inequality turns like a drawn blade.
+    sfx("shing", "eqFlip", gain=0.55)
+    # The climax: wide shot to GO, bed and a clock that runs away, both cut on GO.
+    # Both stop as the half-second silence before GO starts: the drop, then GO.
+    sfx("tension", "cutWide", length=round(span("cutWide", "go") - 0.5, 3), root=55.0, gain=0.6)
+    sfx("ticking", "set", length=round(span("set", "go") - 0.5, 3), rate=3.0, rate1=11.0, gain=0.55)
+    sfx("swish", "go", gain=0.6)
+
     # One continuous score: every stretch of the film has music under it.
     M = [
         {"section": "night", "from": 0, "to": E["titleOut"]},
@@ -564,7 +599,7 @@ def main() -> None:
         "musicGain": 2.2,
         "musicLowpass": 4000,
         # The sound owns the two bonks and the crater.
-        "musicDuck": [[E["bonk1"] - 0.05, E["bonk1"] + 0.6, -8], [E["crater"] - 0.05, E["crater"] + 1.0, -8], [E["bonk2"] - 0.05, E["bonk2"] + 0.8, -8]],
+        "musicDuck": [[E["walkF"], E["kick"], -4], [E["intIn"], E["intStall"], -4], [E["cutWide"], E["go"] - 0.5, -6], [E["bonk1"] - 0.05, E["bonk1"] + 0.6, -8], [E["crater"] - 0.05, E["crater"] + 1.0, -8], [E["bonk2"] - 0.05, E["bonk2"] + 0.8, -8]],
         "melody": {
             "night": {"wave": "bell", "gain": 0.45},
             "tinker": {"wave": "bell", "gain": 0.5},
