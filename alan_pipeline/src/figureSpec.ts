@@ -23,6 +23,8 @@ export interface FigureSpec {
   stroke: number;
   /** Arms as one continuous stroke, shoulder to hand (the reference build). */
   singleStrokeArms?: boolean;
+  /** Torso and neck as one stroke that curves with the lean. */
+  curvedSpine?: boolean;
 }
 
 /** Base biped: 4.85 H tall, segments within the measured 1.0-1.2 H band. */
@@ -69,6 +71,7 @@ export const CHUNKY: FigureSpec = {
   shin: 0.67,
   stroke: 0.145,
   singleStrokeArms: true,
+  curvedSpine: true,
 };
 
 /** Pixel proportions for StickFigure from a spec. */

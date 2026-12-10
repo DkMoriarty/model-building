@@ -13,7 +13,7 @@ export interface Spark {
 }
 
 export function createSpark(props: StickFigureProps = {}, spec: FigureSpec = BIPED): Spark {
-  const body = new StickFigure({color: SPARK_COLOR, proportions: proportionsOf(spec), lineWidth: strokeOf(spec), singleStrokeArms: spec.singleStrokeArms ?? false, ...props});
+  const body = new StickFigure({color: SPARK_COLOR, proportions: proportionsOf(spec), lineWidth: strokeOf(spec), singleStrokeArms: spec.singleStrokeArms ?? false, curvedSpine: spec.curvedSpine ?? false, ...props});
   const H = spec.H;
   const stroke = strokeOf(spec);
   const goggles = createSignal(0);

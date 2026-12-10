@@ -65,6 +65,11 @@ export interface StickFigureProps extends NodeProps {
    * at the elbow (the reference build), instead of two capped segments.
    */
   singleStrokeArms?: boolean;
+  /**
+   * Draw torso and neck as one stroke that curves into an arc as the torso
+   * leans (half the lean is spread along the back), instead of a rigid stick.
+   */
+  curvedSpine?: boolean;
 }
 
 /** Measured default: the BIPED spec (docs/STYLE_BIBLE.md, section 2). */
@@ -155,6 +160,7 @@ export class StickFigure extends Node {
     proportions,
     pose,
     singleStrokeArms = false,
+    curvedSpine = false,
     ...props
   }: StickFigureProps = {}) {
     super(props);
@@ -239,15 +245,19 @@ export class StickFigure extends Node {
         new Node({
           rotation: () => this.joints.head(),
           children: [
-            new Line({
-              points: [
-                [0, 0],
-                [0, -p.neck],
-              ],
-              stroke,
-              lineWidth,
-              lineCap: 'round',
-            }),
+            ...(curvedSpine
+              ? []
+              : [
+                  new Line({
+                    points: [
+                      [0, 0],
+                      [0, -p.neck],
+                    ],
+                    stroke,
+                    lineWidth,
+                    lineCap: 'round',
+                  }),
+                ]),
             head,
           ],
         }),
@@ -257,21 +267,52 @@ export class StickFigure extends Node {
     const torso = new Node({
       rotation: () => this.joints.torso(),
       children: [
-        new Line({
-          points: [
-            [0, 0],
-            [0, -p.torso],
-          ],
-          stroke,
-          lineWidth,
-          lineCap: 'round',
-        }),
+        ...(curvedSpine
+          ? []
+          : [
+              new Line({
+                points: [
+                  [0, 0],
+                  [0, -p.torso],
+                ],
+                stroke,
+                lineWidth,
+                lineCap: 'round',
+              }),
+            ]),
         chest,
       ],
     });
 
+    // The curved spine, in the pelvis frame. It ends exactly at the chest
+    // (rotate((0, -torso), lean)), where the arms and neck attach, along a
+    // circular arc whose chord points along the lean: the base leans by half
+    // and the top by one and a half, so a crouch reads as a bent back.
+    const spineLine = curvedSpine
+      ? new Line({
+          points: () => {
+            const a = this.joints.torso();
+            const b = a * 0.5;
+            const rad = (b * Math.PI) / 180;
+            const pts: Vector2[] = [];
+            for (let i = 0; i <= 8; i++) {
+              const u = i / 8;
+              const len = Math.abs(rad) < 1e-4 ? p.torso * u : (p.torso * Math.sin(rad * u)) / Math.sin(rad);
+              pts.push(new Vector2(0, -len).rotate(a - b + b * u));
+            }
+            const top = pts[8];
+            pts.push(top.add(new Vector2(0, -p.neck).rotate(a + this.joints.head())));
+            return pts;
+          },
+          stroke,
+          lineWidth,
+          lineCap: 'round',
+          lineJoin: 'round',
+        })
+      : null;
+
     // Legs first so the torso/arms draw on top of them.
-    this.add([leftLeg.root, rightLeg.root, torso]);
+    this.add([leftLeg.root, rightLeg.root, ...(spineLine ? [spineLine] : []), torso]);
 
     this.bones = {
       torso,

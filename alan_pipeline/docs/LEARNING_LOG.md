@@ -95,3 +95,7 @@ a study or a mistake teaches something.
   hinge. Fist nodes stay for props and reach checks.
 - A changed rig shows up as `reach ... misses` in the probe: fix each one
   (here: one fig.y left off his stand height after a walk).
+- `curvedSpine`: torso + neck as one stroke along a circular arc that ends
+  exactly at the chest (so arms and head stay where poses put them); the
+  base leans by half the torso angle and the top by 1.5x, so crouches and
+  slumps read as a bent back, like the reference.
