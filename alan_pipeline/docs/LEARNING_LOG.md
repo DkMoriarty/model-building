@@ -77,3 +77,21 @@ a study or a mistake teaches something.
 - Typed text and flying glyphs need their own lead times: spawn reaction
   poses instead of yielding them when a fixed-interval sequence follows.
 
+
+## Figure build: the reference look (FIRST STAR)
+
+- The user wanted Spark "exactly" like the reference figure: bigger head,
+  thicker line, arms as one stroke. Measured off the reel (standing frame):
+  head ring 98 px outer, stroke 13-14 px, 311 px head-top to soles, raised arm
+  131 px shoulder to hand. That is 3.24 H tall, limbs 1.34 H each, stroke
+  0.145 H. New spec `CHUNKY` in `src/figureSpec.ts`; BIPED is unchanged, so
+  approved episodes keep their look.
+- Pick H from what the story needs the figure to reach, not from height
+  alone: the quadratic on screen uses a 1.70 m release, so H = 94 (the
+  figure grew 12%). Then re-measure HEAD_C / HEAD_R in the planner; the
+  bonk flight moves with the bigger head.
+- `singleStrokeArms`: one Line through shoulder, elbow and hand, corner
+  radius 0.6 x the shorter segment, so the arm bends like a noodle, not a
+  hinge. Fist nodes stay for props and reach checks.
+- A changed rig shows up as `reach ... misses` in the probe: fix each one
+  (here: one fig.y left off his stand height after a walk).

@@ -1,7 +1,7 @@
 import {Circle, Gradient, Line, Node, Txt, View2D} from '@motion-canvas/2d';
 import {createSignal, easeInOutCubic, easeOutCubic, SimpleSignal, ThreadGenerator, Vector2} from '@motion-canvas/core';
 import {Pose} from '../components/StickFigure';
-import {BIPED, strokeOf, withAlpha} from '../figureSpec';
+import {BIPED, CHUNKY, strokeOf, withAlpha} from '../figureSpec';
 import {buildStage, Stage, toAbs} from '../first_light/stage';
 import {prng} from '../space_duel/physics';
 import {Typography} from '../styles';
@@ -93,7 +93,7 @@ export interface StarStage extends Stage {
 }
 
 export function buildWorld(view: View2D): StarStage {
-  const base = buildStage(view, 'FIRST STAR');
+  const base = buildStage(view, 'FIRST STAR', CHUNKY);
   const s = base as StarStage;
   // No room here: drop the lamp pool and the floor line.
   for (const c of [...s.back.children()]) c.remove();
@@ -309,7 +309,7 @@ export function buildWorld(view: View2D): StarStage {
     const savedPose = Object.fromEntries(Object.keys(pose).map(k => [k, spark.joints[k as keyof Pose]()]));
     spark.setPose(pose);
     spark.y(0);
-    const sole = strokeOf(BIPED) * 0.5 * Math.abs(spark.scale.y());
+    const sole = strokeOf(CHUNKY) * 0.5 * Math.abs(spark.scale.y());
     const footY = (n: Node) => n.absolutePosition().transformAsPoint(mount.worldToLocal()).y;
     const lowest = Math.max(footY(spark.bones.leftFoot), footY(spark.bones.rightFoot));
     const y = FLOOR - sole - lowest;

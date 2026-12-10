@@ -176,7 +176,7 @@ export function* triesAct(s: StarStage): ThreadGenerator {
   const hang = slingAngle(at('spin1'), at('sling1'), 'up');
   s.starPos(() => slingPos(s, hang(s.time())));
   s.strapHand(() => worldOf(s, fig.bones.rightFist));
-  yield* fig.pose(SLING, 0.4, easeInOutSine);
+  yield* all(fig.pose(SLING, 0.4, easeInOutSine), fig.y(yStand, 0.4, easeInOutSine));
   // ---- spin: omega grows to 27 rad/s; release on the up-swing.
   yield* syncTo('spin1', 0);
   lookAt(s, () => s.starPos(), 0.3);

@@ -1,7 +1,7 @@
 import {Circle, Line, Node} from '@motion-canvas/2d';
 import {createSignal, SimpleSignal} from '@motion-canvas/core';
 import {StickFigure, StickFigureProps} from '../../components/StickFigure';
-import {BIPED, proportionsOf, strokeOf} from '../../figureSpec';
+import {BIPED, FigureSpec, proportionsOf, strokeOf} from '../../figureSpec';
 
 export const SPARK_COLOR = '#2ec4b6';
 
@@ -12,10 +12,10 @@ export interface Spark {
   goggles: SimpleSignal<number, void>;
 }
 
-export function createSpark(props: StickFigureProps = {}): Spark {
-  const body = new StickFigure({color: SPARK_COLOR, proportions: proportionsOf(BIPED), ...props});
-  const H = BIPED.H;
-  const stroke = strokeOf(BIPED);
+export function createSpark(props: StickFigureProps = {}, spec: FigureSpec = BIPED): Spark {
+  const body = new StickFigure({color: SPARK_COLOR, proportions: proportionsOf(spec), lineWidth: strokeOf(spec), singleStrokeArms: spec.singleStrokeArms ?? false, ...props});
+  const H = spec.H;
+  const stroke = strokeOf(spec);
   const goggles = createSignal(0);
   // Lenses sit on the front of the head (the rig faces +x), so they also show
   // which way Spark is looking.

@@ -1,7 +1,7 @@
 import {Circle, Gradient, Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
 import {createSignal, SimpleSignal, ThreadGenerator, useLogger, usePlayback, useTime, Vector2, Vector2Signal} from '@motion-canvas/core';
 import {JOINTS, Pose, StickFigure} from '../components/StickFigure';
-import {BIPED, FIGURE_SCALE, strokeOf, withAlpha} from '../figureSpec';
+import {BIPED, FIGURE_SCALE, FigureSpec, strokeOf, withAlpha} from '../figureSpec';
 import {Typography} from '../styles';
 import {BEAD, Wire} from './components/Circuit';
 import {createSpark, Spark} from './components/Spark';
@@ -39,7 +39,7 @@ export interface Stage {
   runner(until: number): ThreadGenerator;
 }
 
-export function buildStage(view: View2D, titleText = 'FIRST LIGHT'): Stage {
+export function buildStage(view: View2D, titleText = 'FIRST LIGHT', spec: FigureSpec = BIPED): Stage {
   view.fill('#060609');
   const time = createSignal(0);
   const cam = Vector2.createSignal(Vector2.zero);
@@ -90,7 +90,7 @@ export function buildStage(view: View2D, titleText = 'FIRST LIGHT'): Stage {
   world.add([back, props, cast, fx]);
   view.add(world);
 
-  const spark = createSpark({scale: FIGURE_SCALE});
+  const spark = createSpark({scale: FIGURE_SCALE}, spec);
   cast.add(spark.body);
 
   const title = new Node({
@@ -218,7 +218,7 @@ export function checkReach(s: Stage, what: string, end: Node, target: Vector2, t
 
 /** Put the lower foot on the floor (standing poses). */
 export function plant(s: Stage, fig: StickFigure, floor = FLOOR): void {
-  const sole = strokeOf(BIPED) * 0.5 * Math.abs(fig.scale.y());
+  const sole = fig.stroke * 0.5 * Math.abs(fig.scale.y());
   const lowest = Math.max(worldOf(s, fig.bones.leftFoot).y, worldOf(s, fig.bones.rightFoot).y);
   fig.y(fig.y() + floor - sole - lowest);
 }

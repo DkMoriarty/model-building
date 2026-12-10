@@ -11,6 +11,7 @@ import {
   ThreadGenerator,
   TimingFunction,
   useTime,
+  Vector2,
 } from '@motion-canvas/core';
 import {BIPED, proportionsOf, strokeOf} from '../figureSpec';
 import {Colors} from '../styles';
@@ -59,6 +60,11 @@ export interface StickFigureProps extends NodeProps {
   lineWidth?: number;
   proportions?: Partial<Proportions>;
   pose?: Pose;
+  /**
+   * Draw each arm as one continuous stroke, shoulder to hand, bending softly
+   * at the elbow (the reference build), instead of two capped segments.
+   */
+  singleStrokeArms?: boolean;
 }
 
 /** Measured default: the BIPED spec (docs/STYLE_BIBLE.md, section 2). */
@@ -129,6 +135,8 @@ export class StickFigure extends Node {
   public readonly joints: Record<Joint, SimpleSignal<number, this>>;
   public readonly color: SimpleSignal<string, this>;
   public readonly proportions: Proportions;
+  /** Limb and head-ring stroke weight in px (unscaled). */
+  public readonly stroke: number;
 
   /** Bone nodes, exposed for attaching props (weapons, effects) to a limb. */
   public readonly bones: {
@@ -146,11 +154,13 @@ export class StickFigure extends Node {
     lineWidth = strokeOf(BIPED),
     proportions,
     pose,
+    singleStrokeArms = false,
     ...props
   }: StickFigureProps = {}) {
     super(props);
     const p = {...DEFAULT_PROPORTIONS, ...proportions};
     this.proportions = p;
+    this.stroke = lineWidth;
     this.color = createSignal(color) as SimpleSignal<string, this>;
 
     const initial = {...IDLE, ...pose};
@@ -176,22 +186,37 @@ export class StickFigure extends Node {
       midJoint: Joint,
       upper: number,
       lower: number,
-    ): {root: Node; end: Node} => {
+      single = false,
+    ): {root: Node; end: Node; stroke?: Line} => {
       const end = new Node({y: lower});
       const mid = new Node({
         y: upper,
         rotation: () => this.joints[midJoint](),
-        children: [bone(lower), end],
+        children: single ? [end] : [bone(lower), end],
       });
       const root = new Node({
         rotation: () => this.joints[rootJoint](),
-        children: [bone(upper), mid],
+        children: single ? [mid] : [bone(upper), mid],
       });
-      return {root, end};
+      if (!single) return {root, end};
+      // One path through shoulder, elbow and hand, in the parent's frame; the
+      // elbow corner is rounded so the arm reads as a single bent stroke.
+      const a = () => this.joints[rootJoint]();
+      const elbow = () => new Vector2(0, upper).rotate(a());
+      const hand = () => elbow().add(new Vector2(0, lower).rotate(a() + this.joints[midJoint]()));
+      const line = new Line({
+        points: () => [Vector2.zero, elbow(), hand()],
+        radius: Math.min(upper, lower) * 0.6,
+        stroke,
+        lineWidth,
+        lineCap: 'round',
+        lineJoin: 'round',
+      });
+      return {root, end, stroke: line};
     };
 
-    const leftArm = limb('leftShoulder', 'leftElbow', p.upperArm, p.forearm);
-    const rightArm = limb('rightShoulder', 'rightElbow', p.upperArm, p.forearm);
+    const leftArm = limb('leftShoulder', 'leftElbow', p.upperArm, p.forearm, singleStrokeArms);
+    const rightArm = limb('rightShoulder', 'rightElbow', p.upperArm, p.forearm, singleStrokeArms);
     const leftLeg = limb('leftHip', 'leftKnee', p.thigh, p.shin);
     const rightLeg = limb('rightHip', 'rightKnee', p.thigh, p.shin);
 
@@ -209,6 +234,8 @@ export class StickFigure extends Node {
       children: [
         leftArm.root,
         rightArm.root,
+        ...(leftArm.stroke ? [leftArm.stroke] : []),
+        ...(rightArm.stroke ? [rightArm.stroke] : []),
         new Node({
           rotation: () => this.joints.head(),
           children: [

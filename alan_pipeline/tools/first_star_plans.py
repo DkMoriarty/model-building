@@ -24,7 +24,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-PX = 150.0  # world pixels per metre (Spark: 1.45 m = 217 px)
+PX = 150.0  # world pixels per metre (Spark: 1.62 m = 244 px)
 FLOOR = 300.0  # stage floor (world px): the top of the planet
 R = 20.0  # planet radius, m
 G_SURF = 9.8  # surface gravity, m/s^2
@@ -38,10 +38,10 @@ REST_E = 0.35  # restitution of the star on the ground
 HEAD_E = 0.45  # ... and on Spark's head
 GRIP = 0.5  # tangential speed kept in a ground bounce
 
-# Spark, measured from the rig (BIPED, scale 0.8, STAND pose), in metres
+# Spark, measured from the rig (CHUNKY, scale 0.8, STAND pose), in metres
 # above the soles.
-HEAD_C = 1.307
-HEAD_R = 0.149
+HEAD_C = 1.407
+HEAD_R = 0.251
 OVERHEAD = (0.15, 1.70)  # the hand at release for an overhead throw (forward, up)
 SLING_C = (0.35, 0.85)  # the hand that spins the sling (forward, up)
 SLING_L = 0.5  # strap length, m

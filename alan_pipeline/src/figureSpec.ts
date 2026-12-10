@@ -21,6 +21,8 @@ export interface FigureSpec {
   shin: number;
   /** Limb + head-ring stroke weight as a fraction of H. */
   stroke: number;
+  /** Arms as one continuous stroke, shoulder to hand (the reference build). */
+  singleStrokeArms?: boolean;
 }
 
 /** Base biped: 4.85 H tall, segments within the measured 1.0-1.2 H band. */
@@ -47,6 +49,26 @@ export const LONG_BIPED: FigureSpec = {
   forearm: 1.2,
   thigh: 1.25,
   shin: 1.4,
+};
+
+/**
+ * Chunky reference build, measured off the user's reference reel (a standing
+ * frame: head ring 98 px outer, stroke 13-14 px, head top to soles 311 px,
+ * raised arm shoulder-to-hand 131 px): 3.24 H tall, a big open-ring head,
+ * arms as long as legs (1.34 H), heavy line (0.145 H). H = 94 so the raised
+ * hand still reaches 1.70 m, the release height the quadratic on screen uses:
+ * the head is 1.68x BIPED's and the line 1.75x; he stands 1.62 m.
+ */
+export const CHUNKY: FigureSpec = {
+  H: 94,
+  neck: 0.06,
+  torso: 0.84,
+  upperArm: 0.67,
+  forearm: 0.67,
+  thigh: 0.67,
+  shin: 0.67,
+  stroke: 0.145,
+  singleStrokeArms: true,
 };
 
 /** Pixel proportions for StickFigure from a spec. */
