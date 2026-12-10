@@ -114,3 +114,8 @@ a study or a mistake teaches something.
 - A bed must rise in the phone band (300 Hz-4 kHz), not just in the sub:
   overtones of the pulse, and hum/grain/rise gains that grow with progress.
   Check the band level per half second across the build.
+- The user dropped the melodic score ("that piano"): the score is now the
+  bed itself (`story["bed"]`, `build_bed`). Level keys per stretch of
+  story, swells that cut on the hit (or into a designed silence), dips after
+  big hits, a root per act, and a thump of the pulse on every action cue,
+  so the music moves exactly with the figure. No melody unless asked.

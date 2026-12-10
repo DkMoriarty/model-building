@@ -545,7 +545,6 @@ def main() -> None:
         return round(E[b] - E[a], 3)
 
     # The primes fight: a bed from the walk-in, cut dead on the kick.
-    sfx("tension", "walkF", length=span("walkF", "kick"), root=55.0, gain=0.55)
     sfx("swish", "hopGo", gain=0.5)
     sfx("clang", "kick", gain=0.45)
     sfx("swish", "refuse", gain=0.35)
@@ -556,21 +555,53 @@ def main() -> None:
     sfx("ticking", "think", length=span("think", "goggles"), rate=2.0, gain=0.5)
     sfx("shing", "strapOff", gain=0.4)
     # Try 3 winds up: a short bed from the tie into the sling.
-    sfx("tension", "tie", length=span("tie", "sling1"), root=49.0, gain=0.45)
     # Riemann: every slap is a swish; the sweep back rings once.
     for k in range(4):
         sfx("swish", f"serSlap{k}", offset=-0.1, gain=0.4)
     sfx("clang", "serReset", gain=0.22)
     # The integral: a bed under the run to infinity, cut where it stalls.
-    sfx("tension", "intIn", length=span("intIn", "intStall"), root=55.0, gain=0.45)
     sfx("ticking", "lookBack", length=span("lookBack", "eqType"), rate=2.5, gain=0.45)
     # The flip: the inequality turns like a drawn blade.
     sfx("shing", "eqFlip", gain=0.55)
     # The climax: wide shot to GO, bed and a clock that runs away, both cut on GO.
     # Both stop as the half-second silence before GO starts: the drop, then GO.
-    sfx("tension", "cutWide", length=round(span("cutWide", "go") - 0.5, 3), root=55.0, gain=0.6)
     sfx("ticking", "set", length=round(span("set", "go") - 0.5, 3), rate=3.0, rate1=11.0, gain=0.55)
     sfx("swish", "go", gain=0.6)
+
+    # ---- The score: one bed that follows the action (no melody). Levels
+    # per stretch of story, swells into the big hits that cut on them, dips
+    # after them, and a thump of the pulse on every action cue.
+    bed_keys = [
+        (0, 0.12), (E["fall"], 0.3), (E["land"], 0.35), (E["titleOut"], 0.22),   # night: the star falls
+        (E["eqGlint"], 0.32), (E["strain"], 0.45), (E["shrug1"], 0.25),          # the tiles, the dial
+        (E["quadIn"], 0.3), (E["throw2"], 0.45), (E["proud2"], 0.3),             # the quadratic
+        (E["quadAsk"], 0.35), (E["iHit3"], 0.55), (E["dizzy"], 0.25),            # i
+        (E["walkF"], 0.4), (E["kick"], 0.6), (E["stomp"], 0.5), (E["slump"], 0.2), (E["walkBack"], 0.25),
+        (E["think"], 0.3), (E["sling1"], 0.55), (E["apex3"], 0.45),              # the sling
+        (E["crater"], 0.5), (E["sigh1"], 0.12), (E["serIn"], 0.2),               # the low point
+        (E["serFlick1"], 0.35), (E["serSlap3"], 0.6), (E["serBack"], 0.2),       # Riemann chaos
+        (E["spin2"], 0.35), (E["sling2"], 0.4), (E["pullOut"], 0.3), (E["bonk2"], 0.4), (E["upLaugh"], 0.2),
+        (E["eqStare"], 0.25), (E["intResult"], 0.35), (E["eqFlip"], 0.5), (E["fist"], 0.55),
+        (E["jog1"], 0.45), (E["gazeSky"], 0.3), (E["jog2"], 0.45), (E["cutWide"], 0.4),
+        (E["go"], 0.75), (E["stopRun"], 0.65), (E["lblEscape"], 0.55), (E["starHome"], 0.4),
+        (E["pushEnd"], 0.2), (E["flare2"], 0.3), (duration - 1.5, 0.15), (duration, 0.0),
+    ]
+    bed_swells = [
+        (E["walkF"], E["kick"]),            # into the kick
+        (E["tie"], E["sling1"]),            # wind-up to the sling
+        (E["apex3"], E["crater"]),          # the star comes down on him
+        (E["serFlick2"], E["serReset"]),    # the series goes wild
+        (E["intIn"], E["intStall"]),        # the run to infinity
+        (E["cutWide"], E["go"] - 0.5),      # into the silence before GO
+        (E["sling3"], E["stopRun"]),        # the escape run
+    ]
+    big = ["land", "bonk1", "kick", "stomp", "crater", "bonk2", "serReset", "go", "starHome"]
+    bed_dips = [(E[k], 0.75 if k in ("crater", "kick", "bonk1", "bonk2") else 0.5) for k in big]
+    # Roots (Hz): A for home, G for the fight, E low for the low point, B for the run.
+    bed_roots = [(0, 55.0), (E["walkF"], 49.0), (E["hopBack"], 52.0), (E["crater"], 41.2),
+                 (E["sling2"], 55.0), (E["cutWide"], 49.0), (E["go"], 61.7), (E["starHome"], 55.0)]
+    hits = set(["eqLand", "kick", "hopLand", "hopBackLand", "rLand", "hop0", "hop1", "hop2", "iHit", "iLand", "pLand", "stomp", "fused", "serReset", "quadBurst", "dial", "grabDial", "snap", "eqFlip", "land", "fall_", "pick", "bonk", "t1_", "catch2", "strapOff", "tie", "crater", "sl1_", "butt", "orb_", "faceplant", "starHome", "go", "sling", "throw", "huff", "lbl"])
+    bed_accents = [(t, 0.9 if any(k.startswith(h) for h in hits) else 0.35) for k, t in E.items() if 0 < t < duration]
 
     # One continuous score: every stretch of the film has music under it.
     M = [
@@ -596,10 +627,11 @@ def main() -> None:
         "events": E,
         "sfx": S,
         "music": M,
+        "bed": {"keys": bed_keys, "swells": bed_swells, "dips": bed_dips, "roots": bed_roots, "accents": bed_accents},
         "musicGain": 2.2,
         "musicLowpass": 4000,
         # The sound owns the two bonks and the crater.
-        "musicDuck": [[E["walkF"], E["kick"], -4], [E["intIn"], E["intStall"], -4], [E["cutWide"], E["go"] - 0.5, -6], [E["bonk1"] - 0.05, E["bonk1"] + 0.6, -8], [E["crater"] - 0.05, E["crater"] + 1.0, -8], [E["bonk2"] - 0.05, E["bonk2"] + 0.8, -8]],
+        "musicDuck": [[E["bonk1"] - 0.05, E["bonk1"] + 0.6, -8], [E["crater"] - 0.05, E["crater"] + 1.0, -8], [E["bonk2"] - 0.05, E["bonk2"] + 0.8, -8]],
         "melody": {
             "night": {"wave": "bell", "gain": 0.45},
             "tinker": {"wave": "bell", "gain": 0.5},
