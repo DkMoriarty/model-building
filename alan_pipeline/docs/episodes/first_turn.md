@@ -154,3 +154,29 @@ real cues. ⟶ = the open loop a beat leaves the viewer holding.
   the active line; labels typed at 14 cps with a tick each.
 - **Length:** 10:40 at 60 fps is 38,400 frames. The render runs overnight on
   this machine, or in the cloud.
+
+## As built (2026-12-27): SPARK vs MATH, 4:35
+
+The full story now runs end to end; title card **SPARK vs MATH** (episode id
+`first_turn`). Compressed from the 10:40 plan to 4:35 so every beat stays
+tight; nothing in the beat sheet was cut except the camera's "pull Spark
+round the circle" (5.1 is i hopping round the circle while Spark walks
+along the line).
+
+- Spark is the CHUNKY figure (big head, thick line, single-stroke arms,
+  curved spine). The falling 1 and the closing 0/0 aim at his measured head
+  while he looks up (`HEAD_DX`, `HEAD_TOP` in the timeline; the scene checks
+  the contact to 4 px).
+- Acts: `acts/line.ts` (I), `acts/turn.ts` (II and the midpoint),
+  `acts/hunger.ts` (III, IV, V), shared moves in `acts/kit.ts` (the
+  quarter-turn pivot, LIE / HANG / BOW poses, the e^{…} glyph).
+- ×i is shown literally: every touch of i turns Spark 90° about his middle
+  (1, i, −1, −i, 1), the fourth dumps him on his back.
+- The plane: the floor falls away (ground fades), the real line becomes the
+  x axis and the rest of the film happens in the complex plane.
+- The spiral is the real partial sums of Σ (iπ)ⁿ/n! (each step the last one
+  turned 90° and shrunk), labelled with the asserted values, ending on −1.
+- Score: no melody. Silence, and build-ups (`story["bed"]`) that cut on the
+  hit; clang when infinity bites the halving wall and when the ≠ slams in,
+  shing when e is forged and when the identity locks, ticking under every
+  running counter (√2, harmonic, doubling, compounding, the spiral).

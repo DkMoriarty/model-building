@@ -151,7 +151,9 @@ def values() -> dict:
     v["spiral"] = {"terms": terms, "sums": spiral, "labels": [cfmt(complex(*p)) for p in spiral[:12]]}
     assert v["spiral"]["labels"][1] == "1.00 + 3.14i"
     # The angles: θ = π/2 lands on i (i's home), θ = π on −1.
-    v["theta"] = [["0", "1"], ["π/2", "i"], ["π", "−1"], ["2π", "1"]]
+    v["theta"] = [["0", "1"], ["π/2", "i"], ["π", "−1"], ["3π/2", "−i"], ["2π", "1"]]
+    for th, val in zip([0, sp.pi / 2, sp.pi, 3 * sp.pi / 2, 2 * sp.pi], [1, I, -1, -I, 1]):
+        assert sp.simplify(sp.exp(I * th) - val) == 0
     # The five constants of the hook: 0, 1, i, e, π.
     v["euler"] = "e^{iπ} + 1 = 0"
     # ∞ · 0 is undefined (an indeterminate form): ∞ chokes on the 0.

@@ -23,14 +23,18 @@ FPS = 60
 
 # ---- the world (px). Flat stage, floor at y = 300 (first_light stage).
 FLOOR = 300.0
-PX = 124.0  # px per metre: Spark stands 217 px = 1.75 m
+PX = 139.4  # px per metre: Spark (CHUNKY) stands 244 px = 1.75 m
 G = 9.81 * PX  # 1216.6 px/s^2
 U = 200.0  # px per unit on the number line
 # Reference scale (docs/references/maths_zip_decode.md): a digit's cap height is 0.42 of
 # the figure's height. Spark is 217 px, so a digit is 91 px: a sans face at 130 px.
 GLYPH = 130  # font size of a physical number
 GLYPH_H = 0.70 * GLYPH  # cap height of a digit (sans face)
-HEAD_TOP = 85.0  # top of Spark's head when standing (checked in the scene)
+# Looking up (head -34°, torso -3°), facing +x, Spark's head centre sits at (-28.6, 97.4) from his
+# feet's x (CHUNKY, measured in the scene; the scene checks it). Head radius 37.7 px.
+HEAD_R = 37.7
+HEAD_DX = -28.6
+HEAD_TOP = 97.4 - HEAD_R  # top of his head while he looks up at what falls
 X_INF = 40 * U  # where infinity sleeps: 40 on the line
 STAIR_X = 10.75 * U  # left edge of the Gauss staircase (just right of 10)
 CELL = 2.2  # px per unit cell of the staircase: 100 columns = 220 px, about Spark's height
@@ -110,7 +114,7 @@ def main() -> None:
     # ===================================================== I. THE LINE
     # 1.1 the 1 drops on his head
     ev("lookUp1", E["titleOut"] + 0.5)
-    drop1 = path_fall("drop1", E["lookUp1"] + 0.9, (0.0, -560.0), (0.0, 0.0), HEAD_TOP - GLYPH_H / 2)
+    drop1 = path_fall("drop1", E["lookUp1"] + 0.9, (HEAD_DX, -560.0), (0.0, 0.0), HEAD_TOP - GLYPH_H / 2)
     PATHS["drop1"] = drop1
     ev("drop1", drop1["t0"])
     sfx("whistle", "drop1", length=drop1["T"], gain=0.35)
@@ -352,21 +356,340 @@ def main() -> None:
     ev("iSit", E["iSink2"] + 0.9)
     sfx("tink", "iSit", gain=0.3)
     ev("crouchLook", E["iSit"] + 0.7)
-    ev("act1End", E["crouchLook"] + 2.5)
-    duration = round(E["act1End"] + 1.5, 1)
-    ev("end", duration - 0.5)
+    ev("act1End", E["crouchLook"] + 2.0)
 
-    music = [
-        {"section": "wonder", "from": 0, "to": E["hushCO"]},
-        {"section": "hush", "from": E["hushCO"], "to": E["cutOne"]},
-        {"section": "night", "from": E["cutOne"], "to": E["titleOut"]},
-        {"section": "tinker", "from": E["titleOut"], "to": E["pullOut"]},
-        {"section": "wonder", "from": E["pullOut"], "to": E["backAway"]},
-        {"section": "tinker2", "from": E["backAway"], "to": E["ask"]},
-        {"section": "build", "from": E["ask"], "to": E["rootCrack"]},
-        {"section": "hush", "from": E["rootCrack"], "to": duration},
+    # ===================================================== II. THE TURN
+    # Spark reaches for i; every touch of i turns him a quarter turn about his middle.
+    PIV = (420.0, 175.0)  # the pivot he turns about (his middle; he stands at x = 420)
+    ev("reachI", E["act1End"] + 0.9)
+    ev("iTo", E["reachI"] + 0.6)  # i floats to his hand
+    sfx("shimmer", "iTo", length=0.8, gain=0.25)
+    for k in range(4):
+        ev(f"tap{k}", (E["iTo"] + 1.2) if k == 0 else E[f"turned{k - 1}"] + (1.6 if k < 3 else 1.3))
+        sfx("tink", f"tap{k}", gain=0.5)
+        sfx("swish", f"tap{k}", offset=0.05, gain=0.45)
+        ev(f"turned{k}", E[f"tap{k}"] + 0.45)
+        sfx("thud", f"turned{k}", gain=0.35)
+        ev(f"ipow{k}", E[f"turned{k}"] + 0.25)
+        sfx("pop", f"ipow{k}", gain=0.3)
+    ev("wobble", E["turned3"] + 0.5)
+    ev("flop", E["wobble"] + 0.9)  # i⁴ = 1: back where he started... and he falls over, dizzy
+    sfx("whistle", "flop", length=0.35, gain=0.25)
+    ev("flopLand", E["flop"] + 0.4)
+    sfx("thud", "flopLand", gain=0.7)
+    sfx("oof", "flopLand", offset=0.03, gain=0.8)
+    ev("dizzy", E["flopLand"] + 0.5)
+    sfx("laugh", "dizzy", offset=0.3, seed=8, gain=0.35)
+    # Lying on his back he looks up: the turn points UP. A second line, turned 90°.
+    ev("lookUp2", E["dizzy"] + 2.0)
+    ev("vAxis", E["lookUp2"] + 1.0)
+    sfx("shing", "vAxis", gain=0.5)
+    for k in range(4):
+        ev(f"vTick{k}", E["vAxis"] + 0.45 + 0.15 * k)
+        sfx("tick", f"vTick{k}", gain=0.35)
+    ev("floorGo", E["vTick3"] + 0.6)  # the floor falls away: the plane floods out
+    sfx("riser", "floorGo", length=1.4, gain=0.25)
+    ev("grid", E["floorGo"] + 1.4)
+    sfx("boom", "grid", gain=0.4)
+    ev("getUp2", E["grid"] + 0.8)
+    ev("iClimb", E["getUp2"] + 1.2)
+    sfx("whoosh", "iClimb", gain=0.3)
+    ev("iHome", E["iClimb"] + 0.8)
+    sfx("tink", "iHome", gain=0.6)
+    sfx("ding", "iHome", offset=0.05, gain=0.45)
+    ev("iHop", E["iHome"] + 0.7)
+    sfx("boing", "iHop", gain=0.35)
+    ev("laugh2", E["iHop"] + 0.35)
+    sfx("laugh", "laugh2", seed=3, gain=0.5)
+    # Half a quarter turn: (1+i)/√2 tilts him 45°; squared, 90°.
+    ev("wIn", E["laugh2"] + 1.8)
+    ev("tilt45", E["wIn"] + typed("wIn", M["w"]["line"], cps=14) + 0.3)
+    sfx("swish", "tilt45", gain=0.35)
+    ev("tilt90", E["tilt45"] + 1.0)
+    sfx("swish", "tilt90", gain=0.4)
+    ev("tiltBack", E["tilt90"] + 1.0)
+    sfx("thud", "tiltBack", gain=0.35)
+    # 1 + i: the corner; its length is √2, and √2 never ends.
+    ev("corner", E["tiltBack"] + 1.0)
+    sfx("pop", "corner", gain=0.35)
+    ev("diag", E["corner"] + 0.6)
+    sfx("click", "diag", gain=0.35)
+    ev("rootTwo", E["diag"] + 0.7)
+    sfx("pop", "rootTwo", gain=0.35)
+    ev("pour", E["rootTwo"] + 1.0)
+    SQ2 = M["sqrt2"]
+    sfx("rattle", "pour", length=3.2, gain=0.35)
+    sfx("ticking", "pour", length=3.0, rate=6.0, rate1=16.0, gain=0.4)
+    ev("buried", E["pour"] + 2.6)
+    sfx("thud", "buried", gain=0.7)
+    sfx("oof", "buried", offset=0.03, gain=0.7)
+    ev("digOut", E["buried"] + 1.6)
+    sfx("thud", "digOut", gain=0.3)
+    # Far down the line, infinity stirs.
+    ev("infStir", E["digOut"] + 1.6)
+    sfx("tension", "infStir", length=2.6, root=41.2, gain=0.4)
+    ev("infEye", E["infStir"] + 1.2)
+    sfx("tock", "infEye", high=False, gain=0.5)
+
+    # ===================================================== MIDPOINT: the cheat
+    ev("proofIn", E["infEye"] + 2.0)
+    CH = M["cheat"]["steps"]
+    t = E["proofIn"]
+    for k, line_ in enumerate(CH):
+        ev(f"step{k}", t)
+        t += typed(f"step{k}", line_, cps=14) + 0.35
+    ev("bow", t + 0.2)
+    sfx("whoosh", "bow", gain=0.25)
+    ev("glowBad", E["bow"] + 1.2)  # −1 = 1 glows...
+    sfx("tension", "glowBad", length=1.6, root=36.7, gain=0.45)
+    ev("collapse", E["glowBad"] + 1.6)  # ... and the world folds onto itself
+    sfx("crash", "collapse", gain=0.6)
+    sfx("boom", "collapse", gain=0.7)
+    ev("iFade", E["collapse"] + 0.7)
+    sfx("sigh", "iFade", length=1.0, gain=0.3)
+    ev("infGrow", E["iFade"] + 1.2)
+    sfx("boom", "infGrow", gain=0.5)
+    ev("iPoint", E["infGrow"] + 1.8)  # fading i points at the false step
+    sfx("tink", "iPoint", gain=0.4)
+    ev("badCrack", E["iPoint"] + 0.8)
+    sfx("crack", "badCrack", gain=0.8)
+    sfx("glitch", "badCrack", gain=0.3)
+    RULE = M["cheat"]["rule"]
+    ev("rule", E["badCrack"] + 0.7)
+    ev("rip", E["rule"] + typed("rule", RULE, cps=18, gain=0.22) + 0.8)
+    sfx("whoosh", "rip", gain=0.4)
+    ev("slam", E["rip"] + 0.55)
+    sfx("clang", "slam", gain=0.6)
+    sfx("shing", "slam", offset=0.05, gain=0.35)
+    ev("snapBack", E["slam"] + 0.4)
+    sfx("whoosh", "snapBack", gain=0.4)
+    ev("iBack", E["snapBack"] + 0.6)
+    sfx("tink", "iBack", gain=0.5)
+    ev("lookEach", E["iBack"] + 0.8)
+    ev("lookRight", E["lookEach"] + 1.7)
+
+    # ===================================================== III. THE HUNGER
+    X_STOP = 1700.0  # where infinity stops, facing them
+    X_NEAR = 1250.0  # after it eats the harmonic tower
+    ev("roll", E["lookRight"] + 0.6)
+    sfx("tension", "roll", length=3.6, root=41.2, gain=0.4)
+    sfx("roll", "roll", length=3.6, gain=0.3)
+    ev("rollStop", E["roll"] + 3.6)
+    sfx("thud", "rollStop", gain=0.7)
+    sfx("boom", "rollStop", gain=0.4)
+    ev("brace", E["rollStop"] + 0.6)
+    # 3.2 the counting sum, and the rumour that it is −1/12
+    HAND2 = (330.0, 70.0)
+    MOUTH2 = (X_STOP - 120.0, FLOOR - 150.0)
+    ev("sumUp", E["brace"] + 1.2)
+    ev("thrS", E["sumUp"] + 0.9)
+    sfx("swish", "thrS", gain=0.5)
+    thrS = throw_to("throwS", E["thrS"], HAND2, MOUTH2, 1.4, spin=120)
+    PATHS["throwS"] = thrS
+    ev("eatS", E["thrS"] + thrS["T"])
+    sfx("clang", "eatS", gain=0.4)
+    sfx("boom", "eatS", gain=0.45)
+    ev("zetaUp", E["eatS"] + 1.0)
+    ev("thrZ", E["zetaUp"] + 1.3)
+    sfx("swish", "thrZ", gain=0.5)
+    thrZ = throw_to("throwZ", E["thrZ"], HAND2, MOUTH2, 1.4, spin=-140)
+    PATHS["throwZ"] = thrZ
+    ev("eatZ", E["thrZ"] + thrZ["T"])
+    sfx("clang", "eatZ", gain=0.4)
+    sfx("boom", "eatZ", gain=0.45)
+    ev("zetaTruth", E["eatZ"] + 0.7)
+    sfx("pop", "zetaTruth", gain=0.3)
+    # 3.3 the harmonic tower: it grows ever more slowly... and is eaten all the same
+    ev("harmIn", E["zetaTruth"] + 2.6)
+    HARM = M["harmonic"]
+    for k in range(len(HARM)):
+        ev(f"harm{k}", E["harmIn"] + 0.6 + 1.1 * k)
+        sfx("blip", f"harm{k}", gain=0.35)
+    sfx("ticking", "harmIn", length=round(E["harm3"] - E["harmIn"], 3), rate=3.0, rate1=9.0, gain=0.4)
+    ev("infAdvance", E["harm3"] + 1.2)
+    sfx("roll", "infAdvance", length=1.0, gain=0.3)
+    ev("eatH", E["infAdvance"] + 1.0)
+    sfx("crash", "eatH", gain=0.55)
+    sfx("boom", "eatH", gain=0.55)
+    ev("gulpH", E["eatH"] + 0.6)
+    ev("despair", E["gulpH"] + 0.8)
+    sfx("sigh", "despair", length=1.0, gain=0.5)
+    # 3.4 i's idea: halve, and halve again. Infinitely many pieces, a wall of height 2.
+    ev("iIdea", E["despair"] + 1.8)
+    sfx("ding", "iIdea", gain=0.4)
+    HALF = M["halves"]
+    for k in range(len(HALF)):
+        ev(f"half{k}", E["iIdea"] + 0.8 + 0.55 * (1 - 0.82 ** k) / 0.18)
+        sfx("tink", f"half{k}", gain=round(0.5 - 0.04 * k, 2))
+    ev("wallTwo", E[f"half{len(HALF) - 1}"] + 0.6)
+    sfx("ding", "wallTwo", gain=0.5)
+    ev("lunge", E["wallTwo"] + 1.4)
+    sfx("whoosh", "lunge", gain=0.5)
+    ev("bite", E["lunge"] + 0.5)
+    sfx("clang", "bite", gain=0.75)
+    sfx("thud", "bite", gain=0.6)
+    ev("bounce", E["bite"] + 0.1)
+    ev("recoil", E["bite"] + 0.8)
+    sfx("thud", "recoil", gain=0.4)
+    ev("win1", E["recoil"] + 0.4)
+    sfx("laugh", "win1", seed=5, gain=0.55)
+    # 3.5 infinity doubles
+    ev("dbl", E["win1"] + 2.2)
+    DBL = M["doubling"]
+    for k in range(len(DBL)):
+        ev(f"dbl{k}", E["dbl"] + 0.32 * k)
+        sfx("blip", f"dbl{k}", gain=round(0.3 + 0.02 * k, 2))
+    sfx("ticking", "dbl", length=round(0.32 * len(DBL), 3), rate=3.0, rate1=8.0, gain=0.4)
+    ev("dblDone", E[f"dbl{len(DBL) - 1}"] + 0.6)
+    sfx("boom", "dblDone", gain=0.5)
+    ev("gulp2", E["dblDone"] + 0.8)
+    # 3.6 Spark forges e: compounding finer and finer stops at 2.71828...
+    ev("forge", E["gulp2"] + 1.6)
+    COMP = M["compound"]
+    for k in range(len(COMP)):
+        ev(f"comp{k}", E["forge"] + 0.5 + 0.9 * k)
+        sfx("blip", f"comp{k}", gain=0.35)
+        sfx("tock", f"comp{k}", gain=0.3)
+    sfx("ticking", "forge", length=round(E[f"comp{len(COMP) - 1}"] - E["forge"], 3), rate=2.5, rate1=7.0, gain=0.35)
+    ev("eForged", E[f"comp{len(COMP) - 1}"] + 0.9)
+    sfx("shing", "eForged", gain=0.7)
+    ev("eHold", E["eForged"] + 1.2)
+    # 3.7 eˣ: growth is food. Infinity eats it, swells, and the blast knocks him down.
+    ev("expUp", E["eHold"] + 1.0)
+    ev("thrE", E["expUp"] + 0.8)
+    sfx("swish", "thrE", gain=0.6)
+    MOUTH3 = (X_NEAR - 150.0, FLOOR - 160.0)
+    thrE = throw_to("throwE", E["thrE"], HAND2, MOUTH3, 1.1, spin=200)
+    PATHS["throwE"] = thrE
+    ev("eatE", E["thrE"] + thrE["T"])
+    sfx("boom", "eatE", gain=0.6)
+    ev("swell", E["eatE"] + 0.5)
+    ev("blast", E["swell"] + 0.8)
+    sfx("crash", "blast", gain=0.8)
+    sfx("boom", "blast", gain=0.8)
+    ev("knocked", E["blast"] + 0.5)
+    sfx("thud", "knocked", gain=0.75)
+    sfx("oof", "knocked", offset=0.02, gain=0.9)
+    ev("expLabel", E["knocked"] + 0.7)
+    ev("low", E["expLabel"] + 1.4)
+
+    # ===================================================== IV. THE FIRST TURN
+    ev("iToE", E["low"] + 2.4)  # i climbs into e's exponent
+    sfx("whoosh", "iToE", gain=0.3)
+    ev("eix", E["iToE"] + 0.7)
+    sfx("ding", "eix", gain=0.5)
+    ev("circle", E["eix"] + 1.0)
+    sfx("shimmer", "circle", length=2.4, gain=0.35)
+    ev("circleDone", E["circle"] + 2.4)
+    ev("unitLbl", E["circleDone"] + 0.2)
+    sfx("pop", "unitLbl", gain=0.3)
+    ev("fist", E["unitLbl"] + 1.4)
+    sfx("laugh", "fist", seed=7, gain=0.4)
+    # infinity lunges and swallows the real line; Spark drops and catches the circle at −i
+    ev("swallow", E["fist"] + 1.6)
+    sfx("tension", "swallow", length=1.4, root=36.7, gain=0.45)
+    ev("lineGone", E["swallow"] + 1.4)
+    sfx("crash", "lineGone", gain=0.7)
+    HANG = (0.0, FLOOR + U)  # the bottom of the unit circle, −i
+    drop_h = 480.0  # arms up, his hands start 480 px above the circle's bottom (−i) and fall freely to it
+    T_drop = math.sqrt(2 * drop_h / G)
+    ev("drop", E["lineGone"] + 0.2)
+    sfx("whistle", "drop", length=T_drop, gain=0.35)
+    ev("catch", E["drop"] + T_drop)
+    sfx("thud", "catch", gain=0.7)
+    sfx("oof", "catch", offset=0.02, gain=0.8)
+    ev("dangle", E["catch"] + 0.8)
+    # i drives the angle: θ = π/2 lands on i; θ = π spirals step by step onto −1
+    ev("theta", E["dangle"] + 1.6)
+    sfx("swish", "theta", gain=0.4)
+    ev("atI", E["theta"] + 1.2)
+    sfx("tink", "atI", gain=0.5)
+    ev("spiral", E["atI"] + 1.6)
+    SP = M["spiral"]
+    NSP = 12
+    tt = E["spiral"]
+    for k in range(1, NSP):
+        dt = max(0.28, 1.25 * 0.8 ** (k - 1))
+        tt += dt
+        ev(f"sp{k}", tt)
+        sfx("tick", f"sp{k}", gain=0.4)
+        sfx("blip", f"sp{k}", gain=0.3)
+    sfx("ticking", "spiral", length=round(E[f"sp{NSP - 1}"] - E["spiral"], 3), rate=2.0, rate1=12.0, gain=0.45)
+    ev("minusOne", E[f"sp{NSP - 1}"] + 0.6)
+    sfx("clang", "minusOne", gain=0.6)
+    sfx("boom", "minusOne", gain=0.5)
+    # −1 is real: the line snaps back out of infinity; he climbs up onto it.
+    ev("lineBack", E["minusOne"] + 1.0)
+    sfx("whoosh", "lineBack", gain=0.5)
+    ev("climbUp", E["lineBack"] + 0.8)
+    sfx("thud", "climbUp", gain=0.4)
+    ev("standUp", E["climbUp"] + 1.2)
+    ev("hush4", E["standUp"] + 0.5)  # silence...
+    ev("addOne", E["hush4"] + 1.0)  # ... his first toy: + 1
+    sfx("tink", "addOne", gain=0.6)
+    ev("lockE", E["addOne"] + 0.6)
+    sfx("shing", "lockE", gain=0.6)
+    sfx("ding", "lockE", offset=0.05, gain=0.6)
+    ev("zeroGlow", E["lockE"] + 1.3)
+    sfx("shimmer", "zeroGlow", length=1.0, gain=0.3)
+    # infinity lunges for the 0... and chokes: ∞ · 0 is undefined.
+    ev("lunge2", E["zeroGlow"] + 1.2)
+    sfx("whoosh", "lunge2", gain=0.6)
+    ev("gulp0", E["lunge2"] + 0.5)
+    sfx("thud", "gulp0", gain=0.6)
+    ev("choke", E["gulp0"] + 0.6)
+    sfx("glitch", "choke", gain=0.45)
+    sfx("buzz", "choke", gain=0.4)
+    ev("chokeLbl", E["choke"] + 0.4)
+    sfx("pop", "chokeLbl", gain=0.3)
+    ev("untwist", E["chokeLbl"] + 1.6)
+    sfx("spin", "untwist", length=1.2, gain=0.4)
+    ev("isCircle", E["untwist"] + 1.2)
+    sfx("ding", "isCircle", gain=0.5)
+    ev("cheer4", E["isCircle"] + 0.5)
+    sfx("laugh", "cheer4", seed=9, gain=0.55)
+
+    # ===================================================== V. BOOKEND
+    ROUND = M["theta"]  # 0 → 1, π/2 → i, π → −1, 2π → 1
+    ev("roundGo", E["cheer4"] + 1.8)
+    for k in range(len(ROUND)):
+        ev(f"rnd{k}", E["roundGo"] + 0.9 * k)
+        sfx("tink", f"rnd{k}", gain=round(0.35 + 0.03 * k, 2))
+    ev("together", E[f"rnd{len(ROUND) - 1}"] + 0.8)
+    ev("lookUp5", E["together"] + 1.4)
+    drop5 = path_fall("drop5", E["lookUp5"] + 0.6, (420.0 - HEAD_DX, -560.0), (0.0, 0.0), HEAD_TOP - GLYPH_H / 2)
+    PATHS["drop5"] = drop5
+    ev("drop5", drop5["t0"])
+    sfx("whistle", "drop5", length=drop5["T"], gain=0.35)
+    ev("bonk5", drop5["t0"] + drop5["T"])
+    sfx("thud", "bonk5", gain=0.7)
+    sfx("tink", "bonk5", gain=0.8)
+    sfx("oof", "bonk5", offset=0.05, gain=0.9)
+    ev("black", E["bonk5"] + 0.9)
+    duration = round(E["black"] + 1.2, 1)
+    ev("end", duration - 0.3)
+
+    # Score: silence, and build-ups that cut on the hit (no melody, no constant drone).
+    bed_swells = [
+        (E["drop1"] - 0.6, E["bonk1"]), (E["pullOut"], E["infGlint"]), (E["shove"], E["eat3"]),
+        (E["run0"], E["stuck"]), (E["rage"] - 1.2, E["rootCrack"]),
+        (E["wobble"], E["flopLand"]), (E["lookUp2"], E["grid"]), (E["pour"], E["buried"]), (E["infStir"], E["infEye"]),
+        (E["glowBad"], E["collapse"]), (E["iPoint"], E["badCrack"]), (E["rip"] - 0.6, E["slam"]),
+        (E["roll"], E["rollStop"]), (E["sumUp"], E["eatS"]), (E["harmIn"], E["eatH"]), (E["iIdea"], E["bite"]),
+        (E["dbl"], E["dblDone"]), (E["forge"], E["eForged"]), (E["expUp"], E["blast"]),
+        (E["swallow"], E["catch"]), (E["spiral"], E["minusOne"]), (E["zeroGlow"], E["gulp0"]), (E["lookUp5"], E["bonk5"]),
     ]
-    impacts = ["lock", "crack", "bonk", "land", "pick", "place", "join", "plusPop", "eqPop", "two", "tick", "add", "ten", "stairDone", "lock100", "dims", "halve", "gauss", "thr", "eat", "burp", "stuck", "climb", "snap", "minus", "neg", "row", "nine", "sq", "fold", "squareUp", "geq", "try", "rage", "rootCrack", "iOut", "iLand", "iUp", "iSit"]
+    for (a_, b_), (c_, d_) in zip(bed_swells, bed_swells[1:]):
+        assert a_ < b_ <= c_, f"bed swells overlap at {b_:.2f} / {c_:.2f}"
+    in_swell = lambda t: any(a_ <= t <= b_ for a_, b_ in bed_swells)
+    bed_roots = [(0, 55.0), (E["rootCrack"], 49.0), (E["glowBad"], 36.7), (E["roll"], 41.2), (E["iIdea"], 49.0),
+                 (E["expUp"], 36.7), (E["swallow"], 41.2), (E["spiral"], 55.0), (E["lookUp5"], 55.0)]
+    impacts = ["lock", "crack", "bonk", "land", "pick", "place", "join", "plusPop", "eqPop", "two", "tick", "add", "ten", "stairDone", "lock100", "dims", "halve", "gauss", "thr", "eat", "burp", "stuck", "climb", "snap", "minus", "neg", "row", "nine", "sq", "fold", "squareUp", "geq", "try", "rage", "rootCrack", "iOut", "iLand", "iUp", "iSit",
+               "tap", "turned", "ipow", "flopLand", "vAxis", "vTick", "grid", "iHome", "iHop", "tilt", "corner", "diag", "rootTwo", "buried", "infEye",
+               "step", "collapse", "badCrack", "slam", "snapBack", "iBack", "rollStop", "eatS", "eatZ", "harm", "eatH", "half", "wallTwo", "bite", "recoil",
+               "dbl", "comp", "eForged", "eatE", "blast", "knocked", "eix", "lineGone", "catch", "atI", "sp", "minusOne", "lineBack", "climbUp", "addOne",
+               "lockE", "gulp0", "choke", "isCircle", "rnd", "bonk5"]
+    bed_accents = [(t, 0.9 if any(k.startswith(h) for h in impacts) else 0.4) for k, t in E.items() if 0 < t < duration and in_swell(t)]
     story = {
         "title": "First Turn",
         "bpm": 100,
@@ -376,15 +699,16 @@ def main() -> None:
         "lines": [],
         "events": E,
         "sfx": S,
-        "music": music,
+        "music": [{"section": "hush", "from": 0, "to": duration}],
+        "bed": {"swells": bed_swells, "roots": bed_roots, "accents": bed_accents},
         "musicGain": 2.2,
         "musicLowpass": 4000,
-        "musicDuck": [[E["bonk1"] - 0.05, E["bonk1"] + 0.6, -8], [E["crack"] - 0.05, E["crack"] + 1.2, -6], [E["stuck"] - 0.05, E["stuck"] + 0.6, -8]],
-        "melody": {k: {"wave": "bell", "gain": g} for k, g in [("wonder", 0.5), ("hush", 0.35), ("night", 0.45), ("tinker", 0.5), ("tinker2", 0.5), ("build", 0.5)]},
+        "musicDuck": [[E["bonk1"] - 0.05, E["bonk1"] + 0.6, -8], [E["crack"] - 0.05, E["crack"] + 1.2, -6], [E["stuck"] - 0.05, E["stuck"] + 0.6, -8], [E["bite"] - 0.05, E["bite"] + 0.8, -8], [E["blast"] - 0.05, E["blast"] + 1.0, -8], [E["bonk5"] - 0.05, E["bonk5"] + 0.8, -8]],
         # Silence before infinity breaks, and before the result of 1 + 1.
-        "silences": [{"from": E["hushCO"], "to": E["crack"]}, {"from": E["eqPop"] + 0.2, "to": E["two"]}],
+        "silences": [{"from": E["hushCO"], "to": E["crack"]}, {"from": E["eqPop"] + 0.2, "to": E["two"]}, {"from": E["knocked"] + 0.8, "to": E["iToE"]}, {"from": E["hush4"], "to": E["addOne"]}, {"from": E["black"], "to": duration}],
         "maths": {
-            **{k: M[k] for k in ("gauss", "fold", "tries", "ipow")},
+            **{k: M[k] for k in ("gauss", "fold", "tries", "ipow", "w", "sqrt2", "cheat", "harmonic", "halves", "zeta", "compound", "e", "doubling", "spiral", "theta", "euler", "choke")},
+            "nsp": NSP,
             "lock": LOCK,
             "gaussLine": G_LINE,
             "rectLine": R_LINE,
@@ -396,11 +720,15 @@ def main() -> None:
             "foldLine": "(−2)² = 2² = 4",
             "geqLine": "x² ≥ 0",
         },
-        "world": {"floor": FLOOR, "px": PX, "g": round(G, 3), "U": U, "glyph": GLYPH, "glyphH": GLYPH_H, "headTop": HEAD_TOP, "xInf": X_INF, "stairX": STAIR_X, "cell": CELL, "stairC": list(STAIR_C), "x1": X1, "x2": X2, "hand": list(hand), "mouth": list(mouth), "addT": ADD_T},
+        "world": {"floor": FLOOR, "px": PX, "g": round(G, 3), "U": U, "glyph": GLYPH, "glyphH": GLYPH_H, "headTop": HEAD_TOP, "headR": HEAD_R, "headDx": HEAD_DX, "xInf": X_INF, "stairX": STAIR_X, "cell": CELL, "stairC": list(STAIR_C), "x1": X1, "x2": X2, "hand": list(hand), "mouth": list(mouth), "addT": ADD_T, "piv": list(PIV), "hand2": list(HAND2), "mouth2": list(MOUTH2), "mouth3": list(MOUTH3), "xStop": X_STOP, "xNear": X_NEAR, "hang": list(HANG), "dropH": drop_h, "tDrop": round(T_drop, 4)},
         "flights": PATHS,
         "audit": {
             "impacts": impacts,
-            "holds": ["open", "locked", "hushCO", "cutOne", "title", "titleOut", "lookUp1", "rub1", "admire", "glint2", "laugh1", "ten", "gaussIn", "puzzle", "rectLine", "aha", "pullOut", "infGlint", "infBreath", "infEq1", "infEq2", "notNum", "backAway", "atNeg", "sq4", "folded", "unfold", "ask", "scan", "slump1", "crouchLook", "act1End", "end"],
+            "holds": ["open", "locked", "hushCO", "cutOne", "title", "titleOut", "lookUp1", "rub1", "admire", "glint2", "laugh1", "ten", "gaussIn", "puzzle", "rectLine", "aha", "pullOut", "infGlint", "infBreath", "infEq1", "infEq2", "notNum", "backAway", "atNeg", "sq4", "folded", "unfold", "ask", "scan", "slump1", "crouchLook", "act1End", "reachI", "iTo", "wobble", "dizzy", "lookUp2", "floorGo", "getUp2", "iClimb", "laugh2", "wIn", "tiltBack", "pour", "digOut", "infStir",
+                      "proofIn", "bow", "glowBad", "iFade", "infGrow", "iPoint", "rule", "rip", "lookEach", "lookRight", "roll", "brace", "sumUp", "zetaUp", "zetaTruth",
+                      "harmIn", "infAdvance", "gulpH", "despair", "iIdea", "bounce", "win1", "gulp2", "forge", "eHold", "expUp", "swell", "expLabel", "low", "iToE",
+                      "circle", "circleDone", "unitLbl", "fist", "swallow", "drop", "dangle", "theta", "spiral", "standUp", "hush4", "zeroGlow", "lunge", "lunge2",
+                      "chokeLbl", "untwist", "cheer4", "roundGo", "together", "lookUp5", "black", "end"],
             "declared": [
                 [0, 2.6, "cold open: five symbols circle on black"],
                 [E["crack"], E["walkIn"] + 0.6, "infinity shatters, then a smash cut to black and a single 1"],

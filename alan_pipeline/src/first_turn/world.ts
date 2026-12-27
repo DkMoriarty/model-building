@@ -2,7 +2,7 @@ import {Circle, Gradient, Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d
 import {createSignal, easeInOutCubic, SimpleSignal, ThreadGenerator, useLogger, Vector2} from '@motion-canvas/core';
 import {JOINTS, Pose} from '../components/StickFigure';
 import {EqRow, NumberLine, numberLine, RED} from '../components/maths';
-import {BIPED, strokeOf} from '../figureSpec';
+import {CHUNKY, strokeOf} from '../figureSpec';
 import {buildStage, FLOOR, Limb, reach, Stage} from '../first_light/stage';
 import {world as W} from './cues';
 
@@ -46,7 +46,7 @@ export interface TurnStage extends Stage {
 }
 
 export function buildTurn(view: View2D): TurnStage {
-  const s = buildStage(view, 'FIRST TURN') as TurnStage;
+  const s = buildStage(view, 'SPARK vs MATH', CHUNKY) as TurnStage;
   view.fill('#000000');
   (s.title.children()[1] as Line).stroke('#ffffff');
   for (const c of [...s.back.children()]) c.remove();
@@ -125,7 +125,7 @@ export function buildTurn(view: View2D): TurnStage {
     const savedPose = Object.fromEntries(JOINTS.map(k => [k, fig.joints[k]()])) as Pose;
     fig.setPose(pose);
     fig.y(0);
-    const sole = strokeOf(BIPED) * 0.5 * Math.abs(fig.scale.y());
+    const sole = strokeOf(CHUNKY) * 0.5 * Math.abs(fig.scale.y());
     const lowest = Math.max(s.at(fig.bones.leftFoot).y, s.at(fig.bones.rightFoot).y);
     const y = FLOOR - sole - lowest;
     fig.setPose(savedPose);
@@ -146,7 +146,7 @@ export function buildTurn(view: View2D): TurnStage {
   };
   s.check = (what, n, p, tol = 8) => {
     const miss = s.at(n).sub(p).magnitude;
-    if (miss > tol) useLogger().warn(`contact: ${what} misses by ${miss.toFixed(0)} px`);
+    if (miss > tol) useLogger().warn(`contact: ${what} misses by ${miss.toFixed(0)} px (at ${s.at(n).x.toFixed(1)}, ${s.at(n).y.toFixed(1)})`);
   };
   void RED;
   return s;

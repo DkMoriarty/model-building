@@ -31,6 +31,20 @@ const extra = cues as unknown as {
     squares: string[];
     foldLine: string;
     geqLine: string;
+    w: {line: string; deg: number};
+    sqrt2: string;
+    cheat: {steps: string[]; bad: number; rule: string};
+    harmonic: [number, string][];
+    halves: string[];
+    zeta: {claim: string; truth: string};
+    compound: [number, string][];
+    e: string;
+    doubling: number[];
+    spiral: {terms: [number, number][]; sums: [number, number][]; labels: string[]};
+    theta: [string, string][];
+    euler: string;
+    choke: string;
+    nsp: number;
   };
   world: {
     floor: number;
@@ -40,6 +54,8 @@ const extra = cues as unknown as {
     glyph: number;
     glyphH: number;
     headTop: number;
+    headR: number;
+    headDx: number;
     xInf: number;
     stairX: number;
     cell: number;
@@ -49,6 +65,15 @@ const extra = cues as unknown as {
     hand: [number, number];
     mouth: [number, number];
     addT: Record<string, number>;
+    piv: [number, number];
+    hand2: [number, number];
+    mouth2: [number, number];
+    mouth3: [number, number];
+    xStop: number;
+    xNear: number;
+    hang: [number, number];
+    dropH: number;
+    tDrop: number;
   };
 };
 export const flights = extra.flights;

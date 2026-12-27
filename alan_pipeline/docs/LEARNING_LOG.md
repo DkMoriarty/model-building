@@ -126,3 +126,20 @@ a study or a mistake teaches something.
   from zero, rises (pulse speeding up, a clean sine tone and its fifth
   rising 1.5 octaves, soft grain only near the top, a whoosh) and cuts
   instantly on the hit. Thumps on actions only inside a build.
+
+## 2026-12-27: SPARK vs MATH (FIRST TURN finished)
+
+- **Aim falls at the head the figure has in that beat.** A rig change (CHUNKY)
+  moved the head; and a figure looking up has its head 29 px behind and 9 px
+  lower than when standing. Measure the head in the looking-up pose, put it
+  in the timeline (`HEAD_DX`, `HEAD_TOP`), and check the contact tight (4 px),
+  never with a loose 40 px tolerance.
+- **Turning a figure about its middle** (a pivot, not the pelvis) is a
+  turner: bind `rotation` to an angle and `position` to pivot + offset rotated
+  by it (`acts/kit.ts`). Lying down is the same turner at ±90° with the pivot
+  dropped to the floor. Facing −x, a fall onto the back is +90°.
+- **Long read-outs grow one way.** A counter whose text grows (√2's digits)
+  must be left-aligned (`offset: [-1, 0]`) from a fixed x, or it runs off both
+  edges of the frame.
+- **Never leave a big character half in frame.** After a camera move, put a
+  large body (∞ at 2.2×) wholly inside the frame or wholly out.

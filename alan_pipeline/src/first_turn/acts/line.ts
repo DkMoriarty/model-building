@@ -1,5 +1,5 @@
 import {Circle, Line, Node, Rect, Txt} from '@motion-canvas/2d';
-import {all, createSignal, easeInCubic, easeInOutCubic, easeInOutSine, easeOutBack, easeOutCubic, linear, ThreadGenerator, Vector2, waitFor} from '@motion-canvas/core';
+import {all, createSignal, SimpleSignal, easeInCubic, easeInOutCubic, easeInOutSine, easeOutBack, easeOutCubic, linear, ThreadGenerator, Vector2, waitFor} from '@motion-canvas/core';
 import {alive, GOLD, glyph, hop, INK, land, MATH_FONT, popIn, popOut, ride, RED, SHADE, squash, typeText, VIOLET} from '../../components/maths';
 import {SIT_Y} from '../../first_light/stage';
 import {at, flights, maths, syncTo, world as W} from '../cues';
@@ -23,7 +23,18 @@ const MID = 1.6;
 const camY = (z: number) => FLOOR - 324 / z;
 const ON_FLOOR = FLOOR - GH / 2;
 
-export function* lineAct(s: TurnStage): ThreadGenerator {
+/** What act I hands on to the rest of the film. */
+export interface Cast {
+  iNode: Node;
+  inf: Node;
+  infBody: Txt;
+  eyeL: Circle;
+  eyeR: Circle;
+  gulp: SimpleSignal<number, void>;
+  breath: SimpleSignal<number, void>;
+}
+
+export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   const fig = s.spark.body;
   const T = () => s.time();
   const yS = s.standY(STAND);
@@ -56,7 +67,7 @@ export function* lineAct(s: TurnStage): ThreadGenerator {
   yield* syncTo('lookUp1', 0);
   yield* fig.pose({head: -34, torso: -3}, 0.45, easeInOutSine);
   yield* syncTo('bonk1', 0);
-  s.check('the falling 1 on his head', fig.bones.head, new Vector2(0, W.headTop + 16), 40);
+  s.check('the falling 1 on his head', fig.bones.head, new Vector2(W.headDx, W.headTop + W.headR), 4);
   s.spawn(shakeFx(s, 12, 0.3));
   s.spawn(squash(one, 0.35, 0.3));
   yield* fig.pose({head: 34, torso: 16, leftShoulder: 40, leftElbow: -30, rightShoulder: 30, rightElbow: -30}, 0.08, easeOutCubic);
@@ -556,7 +567,9 @@ export function* lineAct(s: TurnStage): ThreadGenerator {
   yield* syncTo('crouchLook', 0);
   yield* all(fig.pose({...CROUCH, head: -26, torso: 34}, 0.7, easeInOutCubic), fig.y(yC, 0.7, easeInOutCubic));
   yield* syncTo('act1End', 0);
+  s.spawn(mark.opacity(0, 0.6));
   yield* fig.pose({head: -16}, 0.8, easeInOutSine);
+  Object.assign(cast, {iNode, inf, infBody, eyeL, eyeR, gulp, breath});
   void head;
   void easeInOutSine;
 }
