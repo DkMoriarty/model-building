@@ -213,8 +213,8 @@ def main() -> None:
 
     # 1.4 Gauss: 1 + 2 + ... + 100 as a staircase; a flipped copy makes 100 x 101
     G_LINE = "1 + 2 + 3 + … + 100"
-    ev("gaussIn", E["ten"] + 1.8)
-    ev("stairUp", E["gaussIn"] + drawn("gaussIn", G_LINE) + 0.3)
+    ev("writeGauss", E["ten"] + 1.8)
+    ev("stairUp", E["writeGauss"] + drawn("writeGauss", G_LINE) + 0.3)
     sfx("roll", "stairUp", length=1.8, gain=0.2)
     for k in range(10):
         sfx("tick", "stairUp", offset=round(0.18 * k, 2), gain=0.25)
@@ -529,12 +529,12 @@ def main() -> None:
     sfx("boom", "eatZ", gain=0.45)
     ev("zetaTruth", E["eatZ"] + 0.7)
     # 3.3 the harmonic tower: it grows ever more slowly... and is eaten all the same
-    ev("harmIn", E["zetaTruth"] + 2.6)
+    ev("writeHarm", E["zetaTruth"] + 2.6)
     HARM = M["harmonic"]
     HARM_LINE = "1 + ½ + ⅓ + ¼ + …"
-    D_H = drawn("harmIn", HARM_LINE)
+    D_H = drawn("writeHarm", HARM_LINE)
     for k in range(len(HARM)):
-        ev(f"harm{k}", E["harmIn"] + D_H + 0.4 + 1.1 * k)
+        ev(f"harm{k}", E["writeHarm"] + D_H + 0.4 + 1.1 * k)
         sfx("blip", f"harm{k}", gain=0.35)
     sfx("ticking", "harm0", length=round(E["harm3"] - E["harm0"], 3), rate=3.0, rate1=9.0, gain=0.4)
     ev("infAdvance", E["harm3"] + 1.2)
@@ -708,7 +708,7 @@ def main() -> None:
         (E["run0"], E["stuck"]), (E["rage"] - 1.2, E["rootCrack"]),
         (E["wobble"], E["flopLand"]), (E["lookUp2"], E["grid"]), (E["pour"], E["buried"]), (E["infStir"], E["infEye"]),
         (E["glowBad"], E["collapse"]), (E["iPoint"], E["badCrack"]), (E["rip"] - 0.6, E["slam"]),
-        (E["roll"], E["rollStop"]), (E["sumUp"], E["eatS"]), (E["harmIn"], E["eatH"]), (E["iIdea"], E["bite"]),
+        (E["roll"], E["rollStop"]), (E["sumUp"], E["eatS"]), (E["writeHarm"], E["eatH"]), (E["iIdea"], E["bite"]),
         (E["dbl"], E["dblDone"]), (E["forge"], E["eForged"]), (E["expUp"], E["blast"]),
         (E["swallow"], E["catch"]), (E["spiral"], E["minusOne"]), (E["zeroGlow"], E["gulp0"]), (E["lookUp5"], E["bonk5"]),
     ]
@@ -717,9 +717,9 @@ def main() -> None:
     in_swell = lambda t: any(a_ <= t <= b_ for a_, b_ in bed_swells)
     bed_roots = [(0, 55.0), (E["rootCrack"], 49.0), (E["glowBad"], 36.7), (E["roll"], 41.2), (E["iIdea"], 49.0),
                  (E["expUp"], 36.7), (E["swallow"], 41.2), (E["spiral"], 55.0), (E["lookUp5"], 55.0)]
-    impacts = ["lock", "crack", "bonk", "land", "pick", "place", "join", "plusPop", "eqPop", "two", "tick", "add", "ten", "stairDone", "lock100", "dims", "halve", "gauss", "thr", "eat", "burp", "stuck", "climb", "snap", "minus", "neg", "row", "nine", "sq", "fold", "squareUp", "geq", "try", "rage", "rootCrack", "iOut", "iLand", "iUp", "iSit",
+    impacts = ["lock", "crack", "bonk", "land", "pick", "place", "join", "two", "tick", "add", "ten", "stairDone", "lock100", "dims", "halve", "gauss", "thr", "eat", "burp", "stuck", "climb", "snap", "minus", "neg", "row", "nine", "sq", "fold", "squareUp", "geq", "try", "rage", "rootCrack", "iOut", "iLand", "iUp", "iSit",
                "tap", "turned", "ipow", "flopLand", "vAxis", "vTick", "grid", "iHome", "iHop", "tilt", "corner", "diag", "rootTwo", "buried", "infEye",
-               "step", "collapse", "badCrack", "slam", "snapBack", "iBack", "rollStop", "eatS", "eatZ", "harm", "eatH", "half", "wallTwo", "bite", "recoil",
+               "collapse", "badCrack", "slam", "snapBack", "iBack", "rollStop", "eatS", "eatZ", "harm", "eatH", "half", "wallTwo", "bite", "recoil",
                "dbl", "comp", "eForged", "eatE", "blast", "knocked", "eix", "lineGone", "catch", "atI", "sp", "minusOne", "lineBack", "climbUp", "addOne",
                "lockE", "gulp0", "choke", "isCircle", "rnd", "bonk5"]
     bed_accents = [(t, 0.9 if any(k.startswith(h) for h in impacts) else 0.4) for k, t in E.items() if 0 < t < duration and in_swell(t)]
@@ -761,9 +761,9 @@ def main() -> None:
         "flights": PATHS,
         "audit": {
             "impacts": impacts,
-            "holds": ["open", "locked", "hushCO", "cutOne", "title", "titleOut", "lookUp1", "rub1", "admire", "glint2", "laugh1", "ten", "gaussIn", "puzzle", "rectLine", "aha", "pullOut", "infGlint", "infBreath", "infEq1", "infEq2", "notNum", "backAway", "atNeg", "sq4", "folded", "unfold", "ask", "scan", "slump1", "crouchLook", "act1End", "reachI", "iTo", "wobble", "dizzy", "lookUp2", "floorGo", "getUp2", "iClimb", "laugh2", "wIn", "tiltBack", "pour", "digOut", "infStir",
+            "holds": ["open", "locked", "hushCO", "cutOne", "title", "titleOut", "lookUp1", "rub1", "admire", "glint2", "laugh1", "ten", "writeGauss", "puzzle", "rectLine", "aha", "pullOut", "infGlint", "infBreath", "infEq1", "infEq2", "notNum", "backAway", "atNeg", "sq4", "folded", "unfold", "ask", "scan", "slump1", "crouchLook", "act1End", "reachI", "iTo", "wobble", "dizzy", "lookUp2", "floorGo", "getUp2", "iClimb", "laugh2", "wIn", "tiltBack", "pour", "digOut", "infStir",
                       "proofIn", "bow", "glowBad", "iFade", "infGrow", "iPoint", "rule", "rip", "lookEach", "lookRight", "roll", "brace", "sumUp", "zetaUp", "zetaTruth",
-                      "harmIn", "infAdvance", "gulpH", "despair", "iIdea", "bounce", "win1", "gulp2", "forge", "eHold", "expUp", "swell", "expLabel", "low", "iToE",
+                      "writeHarm", "infAdvance", "gulpH", "despair", "iIdea", "bounce", "win1", "gulp2", "forge", "eHold", "expUp", "swell", "expLabel", "low", "iToE",
                       "circle", "circleDone", "unitLbl", "fist", "swallow", "drop", "dangle", "theta", "spiral", "standUp", "hush4", "zeroGlow", "lunge", "lunge2",
                       "chokeLbl", "untwist", "cheer4", "roundGo", "together", "lookUp5", "black", "end"],
             "declared": [

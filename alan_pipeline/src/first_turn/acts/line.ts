@@ -215,7 +215,7 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   const copy = new Node({position: [cx, cy], opacity: 0});
   copy.add(new Line({points: stairPts(n, cx, cy), closed: true, fill: SHADE, stroke: '#bdbdbd', lineWidth: 2}));
   s.props.add([stair, copy]);
-  yield* syncTo('gaussIn', 0);
+  yield* syncTo('writeGauss', 0);
   s.spawn(camGo(s, () => new Vector2(2190, FLOOR - 324 / 1.5), 1.5, 1.2));
   s.spawn(fig.pose({head: 10}, 0.4));
   s.eqAt(() => new Vector2(2150, FLOOR - 420));

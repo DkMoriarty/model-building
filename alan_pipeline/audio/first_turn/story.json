@@ -58,7 +58,7 @@
   "add9": 35.1526,
   "add10": 35.4926,
   "ten": 35.9926,
-  "gaussIn": 37.7926,
+  "writeGauss": 37.7926,
   "stairUp": 42.5966,
   "stairDone": 44.3966,
   "puzzle": 44.7966,
@@ -207,7 +207,7 @@
   "thrZ": 239.4453,
   "eatZ": 240.8453,
   "zetaTruth": 241.5453,
-  "harmIn": 244.1453,
+  "writeHarm": 244.1453,
   "harm0": 248.3693,
   "harm1": 249.4693,
   "harm2": 250.5693,
@@ -597,7 +597,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 0.619,
    "length": 0.221,
    "gain": 0.5,
@@ -605,7 +605,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 0.959,
    "length": 0.221,
    "gain": 0.5,
@@ -613,7 +613,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 1.299,
    "length": 0.221,
    "gain": 0.5,
@@ -621,7 +621,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 1.639,
    "length": 0.221,
    "gain": 0.5,
@@ -629,7 +629,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 1.979,
    "length": 0.221,
    "gain": 0.5,
@@ -637,7 +637,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 2.319,
    "length": 0.221,
    "gain": 0.5,
@@ -645,7 +645,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 2.611,
    "length": 0.133,
    "gain": 0.5,
@@ -653,7 +653,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 2.863,
    "length": 0.221,
    "gain": 0.5,
@@ -661,7 +661,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 3.203,
    "length": 0.221,
    "gain": 0.5,
@@ -669,7 +669,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 3.543,
    "length": 0.221,
    "gain": 0.5,
@@ -677,7 +677,7 @@
   },
   {
    "type": "scratch",
-   "at": "gaussIn",
+   "at": "writeGauss",
    "offset": 3.883,
    "length": 0.221,
    "gain": 0.5,
@@ -2734,7 +2734,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 0.619,
    "length": 0.221,
    "gain": 0.5,
@@ -2742,7 +2742,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 0.959,
    "length": 0.221,
    "gain": 0.5,
@@ -2750,7 +2750,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 1.299,
    "length": 0.221,
    "gain": 0.5,
@@ -2758,7 +2758,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 1.639,
    "length": 0.221,
    "gain": 0.5,
@@ -2766,7 +2766,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 1.979,
    "length": 0.221,
    "gain": 0.5,
@@ -2774,7 +2774,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 2.319,
    "length": 0.221,
    "gain": 0.5,
@@ -2782,7 +2782,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 2.659,
    "length": 0.221,
    "gain": 0.5,
@@ -2790,7 +2790,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 2.999,
    "length": 0.221,
    "gain": 0.5,
@@ -2798,7 +2798,7 @@
   },
   {
    "type": "scratch",
-   "at": "harmIn",
+   "at": "writeHarm",
    "offset": 3.291,
    "length": 0.133,
    "gain": 0.5,
@@ -3805,7 +3805,7 @@
    ],
    [
     244.1453,
-    0.9
+    0.4
    ],
    [
     248.3693,
@@ -9581,8 +9581,6 @@
    "pick",
    "place",
    "join",
-   "plusPop",
-   "eqPop",
    "two",
    "tick",
    "add",
@@ -9628,7 +9626,6 @@
    "rootTwo",
    "buried",
    "infEye",
-   "step",
    "collapse",
    "badCrack",
    "slam",
@@ -9678,7 +9675,7 @@
    "glint2",
    "laugh1",
    "ten",
-   "gaussIn",
+   "writeGauss",
    "puzzle",
    "rectLine",
    "aha",
@@ -9727,7 +9724,7 @@
    "sumUp",
    "zetaUp",
    "zetaTruth",
-   "harmIn",
+   "writeHarm",
    "infAdvance",
    "gulpH",
    "despair",

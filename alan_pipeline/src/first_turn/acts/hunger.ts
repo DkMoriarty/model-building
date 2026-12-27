@@ -138,7 +138,7 @@ export function* hungerAct(s: TurnStage, c: Cast, P: Plane): ThreadGenerator {
   s.spawn(fig.pose({...STAND, head: 16, torso: 6}, 0.4));
 
   // ================================================= 3.3 the harmonic tower
-  yield* syncTo('harmIn', 0);
+  yield* syncTo('writeHarm', 0);
   const TX = 1050;
   const th = createSignal(0);
   const tower = new Rect({x: TX, width: 90, height: () => th(), y: () => FLOOR - th() / 2, fill: '#e6e6e6', radius: 4});
