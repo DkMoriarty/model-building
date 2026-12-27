@@ -1,11 +1,10 @@
 import {Circle, Line, Node, Txt} from '@motion-canvas/2d';
 import {all, easeInCubic, easeInOutCubic, easeInOutSine, easeOutBack, easeOutCubic, linear, ThreadGenerator, Vector2, waitFor} from '@motion-canvas/core';
-import {EqRow, glyph, hop, INK, MATH_FONT, MUTED, popIn, popOut, squash, typeText} from '../../components/maths';
+import {glyph, hop, INK, MATH_FONT, MUTED, popIn, popOut, squash, typeText} from '../../components/maths';
 import {at, Cue, maths, syncTo, world as W} from '../cues';
 import {camGo, CHEER, FLOOR, holdCam, LAUGH, RECOIL, STAND, THINK, TurnStage, U} from '../world';
 import {Cast} from './line';
 import {chips, shakeFx} from './fx';
-import {LEAD, write} from './hand';
 import {arcTrace, BOW, leftText, LIE, turner, Turner} from './kit';
 
 /**
@@ -32,8 +31,6 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   const yS = s.standY(STAND);
   const PIV = new Vector2(W.piv[0], W.piv[1]);
   const tr = turner(s);
-  // While the turner owns his position, a side-step moves its pivot.
-  const TX = {get: () => fig.x(), set: (v: number) => tr.px(tr.px() + v - fig.x())};
   plane.turn = tr;
   const say = (text: string, cheer = false, size?: number) =>
     s.spawn(
@@ -57,10 +54,8 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   yield* iNode.position(iRest, 0.6, easeInOutSine);
   fig.x(W.piv[0]);
   tr.bind(PIV);
-  // i's own discoveries leave i's dot.
-  s.pens.i = () => iNode.position().add(new Vector2(0, -52 * iNode.scale.y()));
-  s.by('i');
-  s.eqAt(() => new Vector2(PIV.x, FLOOR - 470));
+  // Tagged on the pin he spins about.
+  s.eqOn(() => PIV, 250);
   const lines = ['1 · i = i', 'i · i = −1', '−1 · i = −i', '−i · i = 1'];
   for (let k = 0; k < 4; k++) {
     yield* syncTo(`tap${k}` as Cue, 0.2);
@@ -151,7 +146,7 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   yield* syncTo('iHome', 0);
   s.spawn(squash(iNode, 0.3, 0.35));
   s.spawn(popIn(homeDot, 0.2));
-  s.eqAt(() => new Vector2(80, FLOOR - 470));
+  s.eqOn(() => iHomeAt.add(new Vector2(0, -60)), 150);
   say('i = (0, 1)');
   yield* syncTo('iHop', 0);
   s.spawn(hop(iNode, 40, 0.34));
@@ -161,8 +156,8 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
 
   // ================================================= 2.7 half a quarter turn
   yield* syncTo('wIn', 0);
-  const xw = fig.x();
-  yield* write(s, s.eq, maths.w.line, {home: s.eqHome, keepY: true, xs: TX, anchorX: xw - 240, backX: xw, lead: 0.9});
+  s.spawn(s.eq.type(maths.w.line, 14));
+  yield* fig.pose(THINK, 0.4, easeInOutSine);
   yield* syncTo('tilt45', 0);
   s.spawn(arcTrace(s, PIV, 150, 0, -45, 0.4));
   s.spawn(fig.pose({...STAND, leftShoulder: -60, rightShoulder: 40}, 0.3));
@@ -195,13 +190,24 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   yield* popIn(r2, 0.3);
   // The digits pour out of the √2 and never stop; they bury him.
   yield* syncTo('pour', 0);
-  s.eqAt(() => new Vector2(140, FLOOR - 470));
+  // The digits are counted off the √2 they pour out of.
+  s.eqOn(() => r2.position().add(new Vector2(0, -30)), 160);
   s.spawn(fig.pose({...RECOIL, head: -20}, 0.3));
   const digits = maths.sqrt2;
   const src = new Vector2(U / 2 - 20, FLOOR - U / 2 - 30);
   const pile: Txt[] = [];
   const nD = digits.length;
   const span = at('buried') - at('pour');
+  s.spawn(
+    (function* () {
+      for (let j = 0; j < nD; j++) {
+        s.eq.set(`√2 = ${digits.slice(0, j + 1)}…`);
+        yield* waitFor(span / nD);
+      }
+      yield* waitFor(1.2);
+      yield* s.eq.clear(0.5);
+    })(),
+  );
   for (let j = 0; j < nD; j++) {
     const ch = digits[j];
     const g = glyph(ch, 44, INK, {position: src, opacity: 1}) as Txt;
@@ -254,30 +260,42 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   // ================================================= M.1 the cheat
   yield* syncTo('proofIn', 0);
   s.spawn(s.eq.clear());
-  s.cam(new Vector2(120, 40));
+  s.cam(new Vector2(-60, 40));
   s.zoom(0.95);
   s.spawn(diag.opacity(0.35, 0.3));
   s.spawn(all(cLab.opacity(0, 0.3), r2.opacity(0, 0.3)));
   const steps = maths.cheat.steps;
-  // He writes the proof by hand, a line at a time, standing just right of it.
-  tr.px(560);
-  const XP = fig.x();
-  const LX = -150;
+  const LX = -760;
+  const rows: Txt[] = [];
+  let badEq: Txt | null = null;
+  const SLAB = 0.3;
   const proof = new Node({});
   s.fx.add(proof);
-  const rowsE: EqRow[] = [];
   for (let k = 0; k < steps.length; k++) {
     const y = -300 + 92 * k;
-    const row = new EqRow(proof, T, t => s.spawn(t), 64);
-    const home = new Vector2(LX + row.width(steps[k]) / 2, y);
-    row.node.position(home);
-    rowsE.push(row);
+    // Nobody writes the proof: each line is a heavy slab that drops out of the dark
+    // and slams onto the one below, and Spark flinches at every slam.
+    yield* syncTo(`step${k}` as Cue, SLAB);
+    const slab = new Node({y: -700});
+    proof.add(slab);
+    if (k === maths.cheat.bad) {
+      // The false step: its "=" is a node of its own (Spark rips it out later).
+      badEq = leftText(slab, LX, y, 64);
+      const rest = leftText(slab, LX + 48, y, 64);
+      rows.push(rest);
+      badEq.text(steps[k].slice(0, 1));
+      rest.text(steps[k].slice(1));
+    } else {
+      const t = leftText(slab, LX, y, 64);
+      rows.push(t);
+      t.text(steps[k]);
+    }
+    yield* slab.y(0, SLAB, easeInCubic);
     yield* syncTo(`step${k}` as Cue, 0);
-    yield* write(s, row, steps[k], {home: () => home, keepY: true, xs: TX, anchorX: XP, lead: k ? 0.6 : LEAD});
+    s.spawn(shakeFx(s, 6 + 2 * k, 0.2));
+    s.spawn(chips(s, new Vector2(LX + 40, y + 30), INK, 5, 160));
+    s.spawn(fig.pose(k === 0 ? {...RECOIL, head: -20} : {...STAND, head: -12 + 4 * k, torso: -4}, 0.2, easeOutCubic));
   }
-  const badE = rowsE[maths.cheat.bad];
-  // The false step's "=" is its first glyph (Spark rips it out later).
-  const badEq: Txt = badE.glyphs[0];
   yield* syncTo('bow', 0);
   yield* fig.pose(BOW, 0.4, easeInOutCubic);
   yield* waitFor(0.4);
@@ -285,11 +303,14 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
 
   // ================================================= M.2 −1 = 1, and the world folds
   yield* syncTo('glowBad', 0);
-  // He writes the conclusion big, proudly.
-  const bigRow = new EqRow(s.fx, T, t => s.spawn(t), 150);
-  yield* write(s, bigRow, '−1 = 1', {home: () => new Vector2(-60, -440), keepY: true, xs: TX, anchorX: XP, lead: 0.6});
-  const big = bigRow.node;
-  s.spawn(all(...bigRow.glyphs.map(g => all(g.shadowColor('#ffffff', 0), g.shadowBlur(40, 1.0)))));
+  // The false line pulls itself up out of the proof and swells, glowing: it is true now.
+  const bY = -300 + 92 * maths.cheat.bad;
+  const big = glyph('−1 = 1', 150, INK, {position: [LX + 200, bY], scale: 0.43, opacity: 1, shadowColor: '#ffffff', shadowBlur: 0});
+  s.fx.add(big);
+  s.spawn(rows[maths.cheat.bad].opacity(0.3, 0.2));
+  s.spawn(badEq!.opacity(0.3, 0.2));
+  yield* all(big.position(new Vector2(-60, -440), 0.3, easeOutCubic), big.scale(1, 0.3, easeOutBack));
+  s.spawn(big.shadowBlur(40, 1.2));
   s.spawn(fig.pose(LAUGH, 0.3));
   yield* syncTo('collapse', 0);
   s.whiteout.opacity(0.8);
@@ -314,7 +335,7 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   yield* syncTo('iPoint', 0);
   s.cam(new Vector2(-60, 40));
   s.zoom(0.95);
-  const badRow = badE.node;
+  const badRow = rows[maths.cheat.bad];
   const badY = -300 + 92 * maths.cheat.bad;
   iNode.position(new Vector2(LX + 520, badY + 30));
   s.spawn(all(iNode.rotation(-25, 0.3, easeOutCubic), iNode.opacity(0.6, 0.3)));
@@ -329,35 +350,35 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   proof.add(crack);
   s.spawn(shakeFx(s, 14, 0.35));
   s.spawn(chips(s, new Vector2(LX + 220, badY), INK, 8, 260));
-  s.spawn(all(badRow.rotation(-3, 0.08).to(3, 0.08).to(-2, 0.08), all(...badE.glyphs.map(g => g.fill(MUTED, 0.2)))));
+  s.spawn(all(badRow.rotation(-3, 0.08).to(3, 0.08).to(-2, 0.08), badRow.fill(MUTED, 0.2)));
   yield* crack.end(1, 0.25, easeOutCubic);
   s.spawn(big.opacity(0, 0.4));
+  s.spawn(all(badRow.opacity(1, 0.3), badEq!.opacity(1, 0.3)));
   yield* syncTo('rule', 0);
-  // i writes the rule the proof broke.
-  const rule = new EqRow(proof, T, t => s.spawn(t), 50);
-  rule.node.position(new Vector2(-450 + rule.width(maths.cheat.rule) / 2, -300 + 92 * steps.length + 30));
-  s.writer(rule, 'i');
-  yield* rule.type(maths.cheat.rule, 18);
+  // The rule it broke is tagged on the crack, small and quiet.
+  s.eqAt(() => new Vector2(LX + 330, -300 + 92 * steps.length + 30));
+  yield* s.eq.show(maths.cheat.rule);
 
   // ================================================= M.4 Spark rips the = out and slams in ≠
   yield* syncTo('rip', 0.3);
   yield* fig.pose({...STAND, rightShoulder: -150, rightElbow: -10, torso: -8}, 0.3, easeOutCubic);
   yield* syncTo('rip', 0);
-  const eqG = badEq;
+  const eqG = badEq!;
   const eqAt0 = eqG.position();
   const fist = () => s.at(fig.bones.rightFist);
   s.spawn(fig.pose({...STAND, rightShoulder: 30, rightElbow: -90, torso: 10}, 0.3, easeInCubic));
-  eqG.position(() => fist().sub(badRow.position()).add(new Vector2(-20, -30)));
+  eqG.position(() => fist().sub(proof.position()).add(new Vector2(-20, -30)));
   yield* waitFor(at('slam') - at('rip') - 0.25);
   eqG.text('≠');
   s.spawn(fig.pose({...STAND, rightShoulder: -140, rightElbow: -10, torso: -10}, 0.2, easeOutCubic));
   eqG.position(eqG.position());
   yield* eqG.position(eqAt0, 0.25, easeInCubic);
   yield* syncTo('slam', 0);
+  s.spawn(s.eq.clear());
   s.spawn(shakeFx(s, 16, 0.35));
   s.spawn(squash(eqG, 0.4, 0.35));
   s.spawn(crack.opacity(0, 0.4));
-  s.spawn(all(...badE.glyphs.map(g => g.fill(INK, 0.3))));
+  s.spawn(badRow.fill(INK, 0.3));
   yield* syncTo('snapBack', 0);
   s.whiteout.opacity(0.4);
   s.spawn(s.whiteout.opacity(0, 0.4, easeOutCubic));

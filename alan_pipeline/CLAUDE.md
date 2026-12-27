@@ -34,7 +34,7 @@ Non-negotiables (details in the handover, §6):
 **Maths films:** follow `.claude/skills/maths-symbol-story/` on top of
 `storyline-to-film`: symbols are the cast, every value on screen is asserted in
 `tools/<ep>_maths.py` (sympy). Reference decode: `docs/references/maths_zip_decode.md`.
-Current: FIRST TURN, titled SPARK vs MATH, complete at 5:38, Spark draws every symbol by hand (acts/hand.ts) (`docs/episodes/first_turn.md`, `tools/first_turn_maths.py`; acts in `src/first_turn/acts/`);
+Current: FIRST TURN, titled SPARK vs MATH, complete at 4:36; no one writes: maths shows as small live readouts pinned to what Spark handles (`Readout`) (`docs/episodes/first_turn.md`, `tools/first_turn_maths.py`; acts in `src/first_turn/acts/`);
 history in `docs/HANDOVER_MATHS_SYMBOL_FILM.md`.
 
 Episodes: `space_duel` (The Entangled Blade) and `first_light` (FIRST LIGHT,

@@ -1,4 +1,4 @@
-import {Line, Node, Txt, TxtProps} from '@motion-canvas/2d';
+import {Circle, Line, Node, Txt, TxtProps} from '@motion-canvas/2d';
 import {all, createSignal, easeInCubic, easeOutBack, easeOutCubic, SimpleSignal, ThreadGenerator, Vector2, waitFor} from '@motion-canvas/core';
 
 /**
@@ -211,14 +211,6 @@ const adv = (ch: string) => ADV[ch] ?? 0.56;
 export class EqRow {
   public readonly node: Node;
   private chars: Txt[] = [];
-  /**
-   * Who writes the row: a world point (a fingertip, i, infinity's mouth). With
-   * a pen, no glyph appears in the air: each one leaves the pen with a chalk
-   * streak and flies to its place. onWrite(d) runs when a row of d seconds of
-   * writing starts (the writer's arm moves for that long).
-   */
-  public pen: (() => Vector2) | null = null;
-  public onWrite: ((d: number) => void) | null = null;
   public constructor(
     parent: Node,
     private readonly time: () => number,
@@ -243,25 +235,6 @@ export class EqRow {
     this.node.add(t);
     return t;
   }
-  /** Lay out a line without showing it (for a hand to draw): the old line falls, the new glyphs wait unseen. */
-  public place(text: string, size = this.size): {t: Txt; ch: string}[] {
-    const out: {t: Txt; ch: string}[] = [];
-    for (const [k, {ch, x}] of this.layout(text, size).entries()) {
-      if (ch === ' ') continue;
-      const t = this.make(ch, x, size, k);
-      this.chars.push(t);
-      out.push({t, ch});
-    }
-    return out;
-  }
-  /** The row's width at a size (for left-aligned rows). */
-  public width(text: string, size = this.size): number {
-    return [...text].reduce((a, ch) => a + adv(ch) * size, 0);
-  }
-  /** The glyphs on the row now. */
-  public get glyphs(): Txt[] {
-    return this.chars;
-  }
   /** Knock the current line off: the glyphs tip and fall away. */
   public *clear(d = 0.3): ThreadGenerator {
     const old = this.chars;
@@ -279,13 +252,7 @@ export class EqRow {
   /** Replace the line: the old one falls, the new glyphs hop in left to right. */
   public *show(text: string, size = this.size, stagger = 0.025): ThreadGenerator {
     yield* this.clear();
-    const lay = this.layout(text, size);
-    if (this.pen) {
-      // Written, not popped: a steady hand, at most ~1.1 s for a long row.
-      stagger = Math.max(stagger, Math.min(0.07, 1.1 / lay.length));
-      this.onWrite?.(lay.length * stagger);
-    }
-    for (const [k, {ch, x}] of lay.entries()) {
+    for (const [k, {ch, x}] of this.layout(text, size).entries()) {
       if (ch === ' ') continue;
       const t = this.make(ch, x, size, k);
       this.chars.push(t);
@@ -295,7 +262,6 @@ export class EqRow {
   /** Type the line one key at a time: character i lands at i/cps (the key ticks). */
   public *type(text: string, cps: number, size = this.size): ThreadGenerator {
     yield* this.clear(0.2);
-    if (this.pen) this.onWrite?.(text.length / cps);
     for (const {ch, x} of this.layout(text, size)) {
       if (ch !== ' ') {
         const t = this.make(ch, x, size, this.chars.length);
@@ -307,26 +273,6 @@ export class EqRow {
   }
   private *arrive(t: Txt, delay: number): ThreadGenerator {
     if (delay > 0) yield* waitFor(delay);
-    if (this.pen) {
-      const slot = t.position();
-      // The pen is a world point; rows live in world-aligned layers (no extra transform).
-      const from = this.pen().sub(this.node.position());
-      const streak = new Line({points: [from, from], stroke: '#ffffff', lineWidth: 2.5, lineCap: 'round', opacity: 0.45});
-      this.node.add(streak);
-      t.position(from);
-      t.scale(0.15);
-      t.opacity(1);
-      this.spawn(
-        (function* () {
-          yield* streak.points([from, slot], 0.16, easeOutCubic);
-          yield* streak.opacity(0, 0.2);
-          streak.remove();
-        })(),
-      );
-      yield* all(t.position(slot, 0.2, easeOutCubic), t.scale(1, 0.2, easeOutCubic));
-      yield* squash(t, 0.25, 0.2);
-      return;
-    }
     const y = t.y();
     t.y(y - 50);
     t.opacity(1);
@@ -340,5 +286,95 @@ export class EqRow {
       yield* hop(t, 26, 0.28);
     })());
     yield* waitFor(0);
+  }
+}
+
+/**
+ * A readout, the way the reference films label physics: small, thin, quiet,
+ * pinned to the thing it measures by a hairline, and live: its value changes
+ * as the action changes it. It never types and never hops; it fades in, ticks
+ * over to new values, and fades out. Screen size stays steady at any zoom.
+ */
+export class Readout {
+  public readonly node: Node;
+  private readonly txt: Txt;
+  private readonly leader: Line;
+  private target: () => Vector2 = () => this.node.position();
+  private shown = false;
+  public constructor(
+    parent: Node,
+    private readonly spawn: (t: ThreadGenerator) => void,
+    zoom: () => number,
+    px = 30,
+  ) {
+    this.node = new Node({opacity: 0});
+    const fs = () => px / Math.max(0.3, zoom());
+    this.txt = new Txt({text: '', fontSize: fs, fill: INK, fontFamily: MATH_FONT, opacity: 0.92});
+    // Hairline from just under the text down to the thing measured.
+    this.leader = new Line({
+      points: () => {
+        const to = this.target().sub(this.node.position());
+        const from = new Vector2(0, fs() * 0.75);
+        return to.y > from.y + 6 ? [from, to.add(new Vector2(0, -4))] : [from, from];
+      },
+      stroke: INK,
+      lineWidth: () => 1.6 / Math.max(0.3, zoom()),
+      opacity: 0.45,
+      endArrow: false,
+    });
+    const dot = new Circle({size: () => 6 / Math.max(0.3, zoom()), fill: INK, opacity: 0.6, position: () => this.target().sub(this.node.position())});
+    this.node.add([this.leader, dot, this.txt]);
+    parent.add(this.node);
+  }
+  /** Pin the readout `lift` px above a moving point; the hairline runs down to it. */
+  public on(target: () => Vector2, lift = 70): void {
+    this.target = target;
+    this.node.position(() => target().add(new Vector2(0, -lift)));
+  }
+  /** Float the readout at a point with no hairline (the point is itself). */
+  public at(p: () => Vector2): void {
+    this.target = p;
+    this.node.position(p);
+  }
+  /** Change the value now (live updates, every frame if need be). */
+  public set(text: string): void {
+    this.txt.text(text);
+    if (!this.shown) {
+      this.shown = true;
+      this.node.opacity(1);
+    }
+  }
+  /** Show a value: fades up the first time, ticks over after that. */
+  public *show(text: string, _size?: number): ThreadGenerator {
+    void _size;
+    if (this.shown && this.node.opacity() > 0.5) {
+      this.txt.text(text);
+      this.spawn(this.txt.opacity(0.45, 0.05).to(0.92, 0.14));
+      yield* waitFor(0);
+      return;
+    }
+    this.shown = true;
+    this.txt.text(text);
+    this.txt.y(8);
+    this.spawn(all(this.node.opacity(1, 0.25, easeOutCubic), this.txt.y(0, 0.25, easeOutCubic)));
+    yield* waitFor(0);
+  }
+  /** Same as show, but holds for as long as the old typing took (keeps the beat). */
+  public *type(text: string, cps: number, size?: number): ThreadGenerator {
+    yield* this.show(text, size);
+    yield* waitFor(text.length / cps);
+  }
+  public *clear(d = 0.25): ThreadGenerator {
+    this.shown = false;
+    this.spawn(this.node.opacity(0, d));
+    yield* waitFor(0);
+  }
+  /** "That's it": the value brightens for a moment (no hopping). */
+  public *wave(): ThreadGenerator {
+    this.spawn(all(this.txt.shadowColor('#ffffff', 0), this.txt.shadowBlur(18, 0.15).to(0, 0.5)));
+    yield* waitFor(0);
+  }
+  public text(): string {
+    return this.txt.text();
   }
 }

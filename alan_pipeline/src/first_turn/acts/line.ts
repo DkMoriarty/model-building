@@ -1,11 +1,10 @@
 import {Circle, Line, Node, Rect, Txt} from '@motion-canvas/2d';
 import {all, createSignal, SimpleSignal, easeInCubic, easeInOutCubic, easeInOutSine, easeOutBack, easeOutCubic, linear, ThreadGenerator, Vector2, waitFor} from '@motion-canvas/core';
-import {alive, EqRow, GOLD, glyph, hop, INK, land, MATH_FONT, popIn, popOut, ride, RED, SHADE, squash, typeText, VIOLET} from '../../components/maths';
+import {alive, GOLD, glyph, hop, INK, land, MATH_FONT, popIn, popOut, ride, RED, SHADE, squash, typeText, VIOLET} from '../../components/maths';
 import {SIT_Y} from '../../first_light/stage';
 import {at, flights, maths, syncTo, world as W} from '../cues';
 import {both, camGo, CHEER, CROUCH, FLOOR, holdCam, LAUGH, RECOIL, SIT, SLUMP, STAND, THINK, TurnStage, U} from '../world';
 import {chips, shakeFx} from './fx';
-import {drawMarks, nodeMarks, putDown, write} from './hand';
 
 /**
  * Act I, THE LINE (12 - 118 s). A 1 falls on Spark's head; two 1s make a 2;
@@ -138,15 +137,10 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   const two = glyph('2', GS, GOLD, {position: [x1 + 400, ON_FLOOR], opacity: 0});
   s.props.add([plus, eqs, two]);
   [plus, eqs, two].forEach((g, k) => life(g, 4, 3 + k));
-  // He crouches and draws a + between them with his finger...
   yield* syncTo('plusPop', 0);
-  yield* drawMarks(s, nodeMarks([{t: plus, ch: '+', size: GS}]), {lead: 0.7});
-  s.spawn(squash(plus, 0.2, 0.25));
-  // ... and an = after the second 1.
+  yield* all(popIn(plus), fig.pose(STAND, 0.3, easeInOutSine));
   yield* syncTo('eqPop', 0);
-  yield* drawMarks(s, nodeMarks([{t: eqs, ch: '=', size: GS}]), {lead: 0.7});
-  s.spawn(squash(eqs, 0.2, 0.25));
-  yield* putDown(s, 0.3);
+  yield* popIn(eqs);
   // A held breath (silence), the answer hidden...
   yield* fig.pose({head: 14, torso: 6}, 0.3, easeInOutSine);
   yield* syncTo('two', 0);
@@ -168,9 +162,6 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   yield* syncTo('rowUp', 0);
   const row = [one, plus, one2, eqs, two];
   s.spawn(all(...row.map(g => all(g.y(g.y() - 260, 0.6, easeInCubic), g.opacity(0, 0.6, easeInCubic)))));
-  // The written line itself rises to where lines live.
-  s.eq.pen = () => new Vector2(x1 + 200, ON_FLOOR - 260 * Math.min(1, (s.time() - at('rowUp')) / 0.6));
-  s.eq.onWrite = null;
   say('1 + 1 = 2');
   yield* syncTo('lineIn', 0);
   for (let k = 0; k < 3; k++) {
@@ -178,16 +169,15 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
     s.spawn(s.line.show(k));
   }
   yield* syncTo('toTwo', 0);
-  // He counts by walking: each step's number lights up on the line under his feet.
-  s.spawn(s.eq.clear());
   yield* walk(2 * U, {steps: 3, arriveAt: at('atTwo')});
   s.spawn(camGo(s, follow(200, MID, camY(MID)), MID, 1.2));
   for (let n = 3; n <= 10; n++) {
     yield* walk(n * U, {steps: 2, arriveAt: at(`add${n}` as 'add3'), settle: false});
     s.spawn(s.line.show(n));
+    say(`${n - 1} + 1 = ${n}`);
   }
   yield* syncTo('ten', 0);
-  s.spawn(hop(s.line.marks.get(10)!, 26, 0.3));
+  s.spawn(s.eq.wave());
   yield* fig.pose(CHEER, 0.2, easeOutCubic);
   yield* laugh(s, 0.9, CHEER);
   yield* fig.pose(STAND, 0.3, easeInOutSine);
@@ -215,11 +205,12 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   const copy = new Node({position: [cx, cy], opacity: 0});
   copy.add(new Line({points: stairPts(n, cx, cy), closed: true, fill: SHADE, stroke: '#bdbdbd', lineWidth: 2}));
   s.props.add([stair, copy]);
-  yield* syncTo('writeGauss', 0);
+  yield* syncTo('gaussIn', 0);
   s.spawn(camGo(s, () => new Vector2(2190, FLOOR - 324 / 1.5), 1.5, 1.2));
   s.spawn(fig.pose({head: 10}, 0.4));
-  s.eqAt(() => new Vector2(2150, FLOOR - 420));
-  yield* write(s, s.eq, maths.gaussLine, {size: 46, home: s.eqHome});
+  // The readout hangs off the top of the staircase, like a tag on a crate.
+  s.eqOn(() => new Vector2(SX + n * C * grow(), FLOOR - Math.max(1, n * grow()) * C), 80);
+  yield* s.eq.type(maths.gaussLine, 16, 46);
   yield* syncTo('stairUp', 0);
   yield* grow(1, at('stairDone') - at('stairUp'), linear);
   yield* syncTo('puzzle', 0);
@@ -242,7 +233,7 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   s.spawn(popIn(dimW));
   yield* popIn(dimH);
   yield* syncTo('rectLine', 0);
-  yield* write(s, s.eq, maths.rectLine, {size: 46, home: s.eqHome});
+  yield* s.eq.type(maths.rectLine, 16, 46);
   yield* syncTo('halve', 0);
   const crack = new Line({points: [[SX, FLOOR], [SX + n * C, FLOOR - n * C]], stroke: '#ffffff', lineWidth: 6, end: 0});
   s.props.add(crack);
@@ -250,18 +241,12 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   yield* syncTo('halfAway', 0);
   s.spawn(all(copy.position(new Vector2(cx + 300, cy - 900), 0.7, easeInCubic), copy.opacity(0, 0.7, easeInCubic), crack.opacity(0, 0.3)));
   yield* syncTo('gauss', 0);
-  // Half the rectangle: he writes ÷ 2 under it, and the stair shows its own sum.
-  const halfRow = new EqRow(s.fx, T, t => s.spawn(t), 46);
-  const halfHome = () => s.eqHome().add(new Vector2(60, 64));
+  say(maths.gauss.line, true, 46);
   const sum = glyph(`${maths.gauss.sum}`, 34, '#15151c', {opacity: 0});
   stair.add(sum);
   sum.position(new Vector2(48 - scx + cx, FLOOR - 40 - scy));
   s.spawn(all(popOut(dimW), popOut(dimH)));
-  s.spawn(popIn(sum));
-  s.spawn(camGo(s, () => new Vector2((cx + fig.x() + 220) / 2, camY(1.2)), 1.2, 0.5));
-  yield* write(s, halfRow, maths.halfLine, {home: halfHome});
-  s.spawn(s.eq.wave());
-  s.spawn(halfRow.wave());
+  yield* popIn(sum);
   yield* syncTo('aha', 0);
   yield* fig.pose(CHEER, 0.2, easeOutCubic);
   yield* laugh(s, 0.9, CHEER);
@@ -278,15 +263,12 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   const breath = createSignal(0);
   inf.scale(() => gulp() * (1 + breath() * 0.035 * Math.sin(s.time() * 1.7)));
   s.props.add(inf);
-  // Infinity's own sums come out of its mouth (the left lobe).
-  s.pens.inf = () => inf.position().add(new Vector2(-110 * inf.scale.x(), -10));
   life(inf, 3, 7);
   yield* syncTo('pullOut', 0);
-  s.by('inf');
   holdCam(s);
   s.spawn(s.eq.clear());
-  s.spawn(halfRow.clear());
-  s.eqAt(() => new Vector2(W.xInf, FLOOR - 330));
+  // Everything it eats is tallied on its belly.
+  s.eqOn(() => inf.position().add(new Vector2(0, -90)), 110);
   const head = () => s.at(fig.bones.head);
   s.spawn(camGo(s, both(() => new Vector2(fig.x(), 150), () => new Vector2(W.xInf + 200, 140), 220, 20).cam, both(() => new Vector2(fig.x(), 150), () => new Vector2(W.xInf + 200, 140), 220).zoom, 3.2));
   s.spawn(
@@ -340,7 +322,7 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   yield* syncTo('shove', 0);
   s.cam(new Vector2(fig.x() + 100, camY(MID)));
   s.zoom(MID);
-  s.spawn(fig.face(1));
+  yield* fig.face(1);
   yield* fig.pose({...STAND, torso: 18, leftShoulder: -84, leftElbow: -12, rightShoulder: -84, rightElbow: -12, leftHip: -20, rightHip: 26}, 0.3, easeOutCubic);
   yield* syncTo('thr3', 0);
   ride(stair, T, [flights.throw3]);
@@ -370,7 +352,7 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   // ================================================= 1.7 the hole at 0, the snapped +
   yield* syncTo('run0', 0);
   s.spawn(s.eq.clear());
-  s.eqAt(() => new Vector2(s.spark.body.x(), FLOOR - 330));
+  s.eqOn(() => new Vector2(fig.x(), FLOOR - 255), 55);
   s.spawn(camGo(s, follow(-160, MID, camY(MID)), MID, 1.0));
   yield* walk(0, {steps: 12, arriveAt: at('hole'), settle: false});
   // The 0 is open: he drops in to the waist.
@@ -406,10 +388,9 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   yield* all(vBar.rotation(90, 0.35, easeInCubic), vBar.position(new Vector2(60, 47), 0.35, easeInCubic));
   yield* syncTo('minus1', 0);
   s.spawn(s.line.show(0));
-  s.spawn(camGo(s, follow(120, MID, camY(MID)), MID, 0.5));
-  yield* write(s, s.eq, maths.minus[0], {home: s.eqHome});
+  say(maths.minus[0]);
   yield* syncTo('minus2', 0);
-  yield* write(s, s.eq, maths.minus[1], {home: s.eqHome});
+  say(maths.minus[1]);
   for (let k = 0; k < 5; k++) {
     yield* syncTo(`neg${k}` as 'neg0', 0);
     s.spawn(s.line.show(-(k + 1)));
@@ -452,15 +433,14 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
     if (r === 0) s.spawn(fig.pose({...STAND, rightShoulder: -60, rightElbow: -30}, 0.3));
   }
   yield* syncTo('nine', 0);
-  s.eqAt(() => new Vector2(gx + 112, FLOOR - 330));
-  s.spawn(camGo(s, () => new Vector2(-260, camY(MID)), MID, 0.6));
-  yield* write(s, s.eq, maths.squares[0], {home: s.eqHome});
-  s.spawn(s.eq.wave());
+  // Tagged on the block of tiles itself.
+  s.eqOn(() => new Vector2(gx + cell * 1.5, FLOOR - cell * 3 - 6), 70);
+  say(maths.squares[0], true);
   yield* syncTo('sq2', 0);
-  yield* write(s, s.eq, maths.squares[1], {home: s.eqHome});
+  say(maths.squares[1]);
   for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if (r === 2 || c === 2) s.spawn(popOut(cells[r][c]));
   yield* syncTo('sq4', 0);
-  yield* write(s, s.eq, maths.squares[2], {home: s.eqHome});
+  say(maths.squares[2]);
   for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (r >= 2 || c >= 2) s.spawn(popIn(cells[r][c], 0.2));
 
   // ================================================= 1.9 the fold
@@ -476,27 +456,28 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   yield* syncTo('folded', 0);
   yield* fig.pose({...STAND, head: 16}, 0.4);
   yield* syncTo('squareUp', 0);
-  s.eqAt(() => new Vector2(0, FLOOR - 330));
-  yield* write(s, s.eq, maths.foldLine, {home: s.eqHome});
-  s.spawn(s.eq.wave());
+  // Tagged on the 2 that −2 just landed on.
+  s.eqOn(() => new Vector2(2 * U, FLOOR - 60), 150);
+  say(maths.foldLine, true);
   const lab = (k: number) => s.line.marks.get(k)!.children()[1] as Txt;
   // Hop the marks, not the labels: a label's flip is bound to the fold.
   s.spawn(hop(s.line.marks.get(-2)!, 26, 0.3));
   s.spawn(hop(s.line.marks.get(2)!, 26, 0.3));
   yield* syncTo('geq', 0);
-  yield* write(s, s.eq, maths.geqLine, {home: s.eqHome});
+  say(maths.geqLine);
   yield* syncTo('unfold', 0);
   yield* all(s.line.neg.scale.x(1, 0.6, easeInOutCubic), s.line.neg.y(0, 0.6, easeInOutCubic));
 
   // ================================================= 1.10 x² = −1 ?
   yield* syncTo('ask', 0);
-  s.spawn(camGo(s, () => new Vector2(220, camY(MID)), MID, 1.2));
+  s.spawn(camGo(s, () => new Vector2(110, camY(MID)), MID, 1.2));
   const mark = new Circle({position: [-U, FLOOR], size: 70, stroke: RED, lineWidth: 6, opacity: 0});
   s.props.add(mark);
   s.spawn(mark.opacity(1, 0.3));
   mark.scale(() => 1 + 0.08 * Math.sin(s.time() * 6));
-  s.eqAt(() => new Vector2(-U, FLOOR - 420));
-  yield* write(s, s.eq, maths.askLine, {home: s.eqHome});
+  // The question is tagged on the −1 mark he cannot reach.
+  s.eqOn(() => new Vector2(-U, FLOOR - 40), 200);
+  s.spawn(s.eq.type(maths.askLine, 12));
   yield* walk(420, {steps: 3, arriveAt: at('try1') - 1.1, settle: false});
   yield* fig.face(-1);
   for (let k = 0; k < 3; k++) {
@@ -519,9 +500,8 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
     yield* syncTo(cue, 0);
     g.text(`${sq}`);
     s.spawn(squash(g, 0.35, 0.35));
-    // The line answers where the number landed.
-    s.eq.pen = () => to;
-    s.eq.onWrite = null;
+    // The result is tagged on the number where it landed.
+    s.eqOn(() => g.position().add(new Vector2(0, -40)), 90);
     say(`${x < 0 ? `(−${-x})` : x}² = ${sq}`);
     const xMark = glyph('×', 90, RED, {position: [-U, FLOOR - 70], opacity: 0});
     s.props.add(xMark);
@@ -531,6 +511,9 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
     s.spawn(fig.pose(STAND, 0.4));
   }
   yield* syncTo('scan', 0);
+  // The question comes back and hangs there, unanswered.
+  s.eqOn(() => new Vector2(-U, FLOOR - 40), 200);
+  say(maths.askLine);
   holdCam(s);
   s.spawn(camScan(s));
   yield* fig.pose({head: -6, torso: -4}, 0.6, easeInOutSine);
@@ -544,18 +527,29 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   yield* all(fig.pose({...STAND, torso: 8, leftShoulder: 30, leftElbow: -10, rightShoulder: 30, rightElbow: -10}, 0.25, easeOutCubic), fig.y(yS, 0.25, easeOutCubic));
   yield* syncTo('rage', 0);
   s.spawn(shakeFx(s, 10, 0.25));
-  const rootRow = new EqRow(s.props, T, t => s.spawn(t), 130);
-  const root = rootRow.node;
+  // Nobody writes it: his tantrum shakes it loose and a heavy √−1 falls out of the sky
+  // onto the −1 mark. He grabs it with both hands and heaves; it will not give.
+  const ROOT_H = 620;
+  const rootRest = new Vector2(-U, FLOOR - 66);
+  const root = glyph('√−1', 130, INK, {position: rootRest.add(new Vector2(0, -ROOT_H)), opacity: 0});
+  s.props.add(root);
   yield* syncTo('root', 0);
+  s.spawn(fig.pose({...STAND, head: -30, leftShoulder: -40, rightShoulder: -40}, 0.3));
+  root.opacity(1);
+  yield* root.position(rootRest, at('rootLand') - at('root'), easeInCubic);
+  yield* syncTo('rootLand', 0);
+  s.spawn(shakeFx(s, 12, 0.3));
+  s.spawn(squash(root, 0.35, 0.3));
+  s.spawn(chips(s, new Vector2(-U, FLOOR - 4), INK, 8, 220));
   s.spawn(s.eq.clear());
-  s.spawn(camGo(s, () => new Vector2(260, camY(MID)), MID, 0.5));
-  // He writes it big, in front of him, and slams it down where −1 is.
-  yield* write(s, rootRow, '√−1', {home: () => new Vector2(-U, 40)});
+  // The slam knocks him back a step; the thing rocks on the mark.
+  s.spawn(fig.pose({...RECOIL, head: -16}, 0.2, easeOutCubic));
+  s.spawn(root.rotation(-6, 0.15).to(4, 0.15).to(0, 0.2));
   yield* syncTo('rootCrack', 0);
   s.spawn(s.eq.clear());
   s.spawn(shakeFx(s, 14, 0.35));
-  s.spawn(chips(s, new Vector2(-U, 40), INK, 10, 300));
-  yield* all(root.rotation(-4, 0.08).to(4, 0.08).to(-3, 0.08), all(...rootRow.glyphs.map(g => g.fill('#c9c9d4', 0.2))));
+  s.spawn(chips(s, rootRest, INK, 10, 300));
+  yield* all(root.rotation(-4, 0.08).to(4, 0.08).to(-3, 0.08), root.fill('#c9c9d4', 0.2));
   yield* syncTo('iOut', 0);
   s.spawn(all(root.opacity(0, 0.25), root.scale(1.3, 0.25)));
   const iNode = new Node({opacity: 1});
