@@ -143,3 +143,10 @@ a study or a mistake teaches something.
   edges of the frame.
 - **Never leave a big character half in frame.** After a camera move, put a
   large body (∞ at 2.2×) wholly inside the frame or wholly out.
+- **Maths never appears in the air** (user: "equations are appearing in air, he
+  should make them by hand"). Every written row has a writer: `s.by('hand')`
+  (Spark writes it, right arm scribbling), `'pen'` (from his hand while his
+  arm is busy walking or throwing), `'i'` or `'inf'` (that character makes
+  it). `EqRow.pen` sends each glyph from the writer's point with a chalk
+  streak; one-off rows use `s.writer(row, who)`. Labels that belong to an
+  object (tower height, wall sum, the spiral's running sum) ride that object.

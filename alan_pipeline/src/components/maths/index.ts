@@ -211,6 +211,14 @@ const adv = (ch: string) => ADV[ch] ?? 0.56;
 export class EqRow {
   public readonly node: Node;
   private chars: Txt[] = [];
+  /**
+   * Who writes the row: a world point (a fingertip, i, infinity's mouth). With
+   * a pen, no glyph appears in the air: each one leaves the pen with a chalk
+   * streak and flies to its place. onWrite(d) runs when a row of d seconds of
+   * writing starts (the writer's arm moves for that long).
+   */
+  public pen: (() => Vector2) | null = null;
+  public onWrite: ((d: number) => void) | null = null;
   public constructor(
     parent: Node,
     private readonly time: () => number,
@@ -235,6 +243,14 @@ export class EqRow {
     this.node.add(t);
     return t;
   }
+  /** The row's width at a size (for left-aligned rows). */
+  public width(text: string, size = this.size): number {
+    return [...text].reduce((a, ch) => a + adv(ch) * size, 0);
+  }
+  /** The glyphs on the row now. */
+  public get glyphs(): Txt[] {
+    return this.chars;
+  }
   /** Knock the current line off: the glyphs tip and fall away. */
   public *clear(d = 0.3): ThreadGenerator {
     const old = this.chars;
@@ -252,7 +268,13 @@ export class EqRow {
   /** Replace the line: the old one falls, the new glyphs hop in left to right. */
   public *show(text: string, size = this.size, stagger = 0.025): ThreadGenerator {
     yield* this.clear();
-    for (const [k, {ch, x}] of this.layout(text, size).entries()) {
+    const lay = this.layout(text, size);
+    if (this.pen) {
+      // Written, not popped: a steady hand, at most ~1.1 s for a long row.
+      stagger = Math.max(stagger, Math.min(0.07, 1.1 / lay.length));
+      this.onWrite?.(lay.length * stagger);
+    }
+    for (const [k, {ch, x}] of lay.entries()) {
       if (ch === ' ') continue;
       const t = this.make(ch, x, size, k);
       this.chars.push(t);
@@ -262,6 +284,7 @@ export class EqRow {
   /** Type the line one key at a time: character i lands at i/cps (the key ticks). */
   public *type(text: string, cps: number, size = this.size): ThreadGenerator {
     yield* this.clear(0.2);
+    if (this.pen) this.onWrite?.(text.length / cps);
     for (const {ch, x} of this.layout(text, size)) {
       if (ch !== ' ') {
         const t = this.make(ch, x, size, this.chars.length);
@@ -273,6 +296,26 @@ export class EqRow {
   }
   private *arrive(t: Txt, delay: number): ThreadGenerator {
     if (delay > 0) yield* waitFor(delay);
+    if (this.pen) {
+      const slot = t.position();
+      // The pen is a world point; rows live in world-aligned layers (no extra transform).
+      const from = this.pen().sub(this.node.position());
+      const streak = new Line({points: [from, from], stroke: '#ffffff', lineWidth: 2.5, lineCap: 'round', opacity: 0.45});
+      this.node.add(streak);
+      t.position(from);
+      t.scale(0.15);
+      t.opacity(1);
+      this.spawn(
+        (function* () {
+          yield* streak.points([from, slot], 0.16, easeOutCubic);
+          yield* streak.opacity(0, 0.2);
+          streak.remove();
+        })(),
+      );
+      yield* all(t.position(slot, 0.2, easeOutCubic), t.scale(1, 0.2, easeOutCubic));
+      yield* squash(t, 0.25, 0.2);
+      return;
+    }
     const y = t.y();
     t.y(y - 50);
     t.opacity(1);

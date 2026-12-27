@@ -1,5 +1,5 @@
 import {Circle, Gradient, Line, Node, Rect, Txt, View2D} from '@motion-canvas/2d';
-import {createSignal, easeInOutCubic, SimpleSignal, ThreadGenerator, useLogger, Vector2} from '@motion-canvas/core';
+import {createSignal, easeInOutCubic, easeInOutSine, SimpleSignal, ThreadGenerator, useLogger, Vector2} from '@motion-canvas/core';
 import {JOINTS, Pose} from '../components/StickFigure';
 import {EqRow, NumberLine, numberLine, RED} from '../components/maths';
 import {CHUNKY, strokeOf} from '../figureSpec';
@@ -43,6 +43,28 @@ export interface TurnStage extends Stage {
   at(n: Node): Vector2;
   /** Warn when a node misses a world point by more than tol px. */
   check(what: string, n: Node, p: Vector2, tol?: number): void;
+  /** Pens: where written maths comes from (acts add 'i' and 'inf' once those exist). */
+  pens: Record<string, () => Vector2>;
+  /**
+   * Who writes what s.eq shows next (sticky): 'hand' = Spark writes it, his
+   * arm moving; 'pen' = from his hand while his arm is busy (walking,
+   * throwing); 'i' / 'inf' = that character makes it.
+   */
+  by(who: Writer): void;
+  /** Make any row written by a writer. */
+  writer(row: EqRow, who: Writer): void;
+}
+export type Writer = 'hand' | 'pen' | 'i' | 'inf';
+
+/** Spark's writing hand: the right arm raised forward, a quick zig-zag for d seconds, then back. */
+export function* scribble(s: Stage, d: number): ThreadGenerator {
+  const fig = s.spark.body;
+  const sh0 = fig.joints.rightShoulder();
+  const el0 = fig.joints.rightElbow();
+  yield* fig.pose({rightShoulder: -118, rightElbow: -34}, 0.12, easeInOutCubic);
+  const n = Math.max(1, Math.round((d - 0.12) / 0.11));
+  for (let k = 0; k < n; k++) yield* fig.pose({rightShoulder: -118 + (k % 2 ? 9 : -7), rightElbow: k % 2 ? -22 : -46}, 0.11, easeInOutSine);
+  yield* fig.pose({rightShoulder: sh0, rightElbow: el0}, 0.15, easeInOutCubic);
 }
 
 export function buildTurn(view: View2D): TurnStage {
@@ -148,6 +170,14 @@ export function buildTurn(view: View2D): TurnStage {
     const miss = s.at(n).sub(p).magnitude;
     if (miss > tol) useLogger().warn(`contact: ${what} misses by ${miss.toFixed(0)} px (at ${s.at(n).x.toFixed(1)}, ${s.at(n).y.toFixed(1)})`);
   };
+  const fingertip = () => s.at(fig.bones.rightFist);
+  s.pens = {hand: fingertip, pen: fingertip};
+  s.writer = (row, who) => {
+    row.pen = () => (s.pens[who] ?? fingertip)();
+    row.onWrite = who === 'hand' ? d => s.spawn(scribble(s, d)) : null;
+  };
+  s.by = who => s.writer(eq, who);
+  s.by('hand');
   void RED;
   return s;
 }
