@@ -31,6 +31,10 @@ const extra = cues as unknown as {
     squares: string[];
     foldLine: string;
     geqLine: string;
+    halfLine: string;
+    harmLine: string;
+    forgeLine: string;
+    zetaThrow: string;
     w: {line: string; deg: number};
     sqrt2: string;
     cheat: {steps: string[]; bad: number; rule: string};
@@ -74,6 +78,10 @@ const extra = cues as unknown as {
     hang: [number, number];
     dropH: number;
     tDrop: number;
+    glyphT: number;
+    leadT: number;
+    flickT: number;
+    small: string;
   };
 };
 export const flights = extra.flights;

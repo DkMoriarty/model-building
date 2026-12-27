@@ -31,6 +31,8 @@ export interface TurnStage extends Stage {
   eq: EqRow;
   /** Where the equation row stands (a world point); defaults to just above Spark's head. */
   eqAt(p: () => Vector2): void;
+  /** Where the equation row lives (eqAt's target): a hand-drawn line is flicked there. */
+  eqHome: () => Vector2;
   line: NumberLine;
   /** The hole the 0 opens, and the ground that hides what falls into it. */
   hole: Circle;
@@ -135,7 +137,10 @@ export function buildTurn(view: View2D): TurnStage {
 
   const eq = new EqRow(s.fx, () => s.time(), t => s.spawn(t), 64);
   s.eq = eq;
-  s.eqAt = p => eq.node.position(p);
+  s.eqAt = p => {
+    s.eqHome = p;
+    eq.node.position(p);
+  };
   s.eqAt(() => new Vector2(s.spark.body.x(), FLOOR - 330));
   const cold = new Node({});
   s.hud.add(cold);

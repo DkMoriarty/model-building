@@ -833,6 +833,17 @@ def sfx_swish(length: float = 0.38) -> np.ndarray:
     return body * e * 0.55
 
 
+def sfx_scratch(length: float = 0.27, strokes: int = 2) -> np.ndarray:
+    """A fingertip drawing a symbol: soft dry scrapes, one per stroke, all under 3.5 kHz."""
+    n = int(length * SR)
+    t = np.arange(n) / SR
+    body = spectral_filter(RNG.normal(0, 1, n), 700, 3200)
+    u = np.clip(t / length, 0, 1)
+    k = max(1, strokes)
+    env = np.abs(np.sin(np.pi * u * k)) ** 0.8 * (0.75 + 0.25 * np.sin(2 * np.pi * 23 * t))
+    return body * env * 0.22
+
+
 def sfx_clang(length: float = 1.8) -> np.ndarray:
     """Blades meet: a hard click, a short bright crack, two blades ringing apart."""
     n = int(length * SR)
@@ -915,6 +926,7 @@ SFX = {
     "riser": lambda e: sfx_riser(e.get("length", 3.0)),
     "shing": lambda e: sfx_shing(e.get("length", 1.4)),
     "swish": lambda e: sfx_swish(e.get("length", 0.38)),
+    "scratch": lambda e: sfx_scratch(e.get("length", 0.27), e.get("strokes", 2)),
     "clang": lambda e: sfx_clang(e.get("length", 1.8)),
     "tock": lambda e: sfx_tock(high=e.get("high", True)),
     "ticking": lambda e: sfx_ticking(e.get("length", 4.0), e.get("rate", 2.0), e.get("rate1")),

@@ -5,6 +5,7 @@ import {at, Cue, maths, syncTo, world as W} from '../cues';
 import {camGo, CHEER, FLOOR, holdCam, LAUGH, RECOIL, STAND, THINK, TurnStage, U} from '../world';
 import {Cast} from './line';
 import {chips, shakeFx} from './fx';
+import {LEAD, write} from './hand';
 import {arcTrace, BOW, leftText, LIE, turner, Turner} from './kit';
 
 /**
@@ -31,6 +32,8 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   const yS = s.standY(STAND);
   const PIV = new Vector2(W.piv[0], W.piv[1]);
   const tr = turner(s);
+  // While the turner owns his position, a side-step moves its pivot.
+  const TX = {get: () => fig.x(), set: (v: number) => tr.px(tr.px() + v - fig.x())};
   plane.turn = tr;
   const say = (text: string, cheer = false, size?: number) =>
     s.spawn(
@@ -158,9 +161,8 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
 
   // ================================================= 2.7 half a quarter turn
   yield* syncTo('wIn', 0);
-  s.spawn(s.eq.type(maths.w.line, 14));
-  s.by('hand');
-  yield* fig.pose({head: 8, torso: 4}, 0.4, easeInOutSine);
+  const xw = fig.x();
+  yield* write(s, s.eq, maths.w.line, {home: s.eqHome, keepY: true, xs: TX, anchorX: xw - 240, backX: xw, lead: 0.9});
   yield* syncTo('tilt45', 0);
   s.spawn(arcTrace(s, PIV, 150, 0, -45, 0.4));
   s.spawn(fig.pose({...STAND, leftShoulder: -60, rightShoulder: 40}, 0.3));
@@ -252,13 +254,14 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   // ================================================= M.1 the cheat
   yield* syncTo('proofIn', 0);
   s.spawn(s.eq.clear());
-  s.cam(new Vector2(-60, 40));
+  s.cam(new Vector2(120, 40));
   s.zoom(0.95);
   s.spawn(diag.opacity(0.35, 0.3));
   s.spawn(all(cLab.opacity(0, 0.3), r2.opacity(0, 0.3)));
   const steps = maths.cheat.steps;
   // He writes the proof by hand, a line at a time, standing just right of it.
   tr.px(560);
+  const XP = fig.x();
   const LX = -150;
   const proof = new Node({});
   s.fx.add(proof);
@@ -266,12 +269,11 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   for (let k = 0; k < steps.length; k++) {
     const y = -300 + 92 * k;
     const row = new EqRow(proof, T, t => s.spawn(t), 64);
-    row.node.position(new Vector2(LX + row.width(steps[k]) / 2, y));
-    s.writer(row, 'hand');
+    const home = new Vector2(LX + row.width(steps[k]) / 2, y);
+    row.node.position(home);
     rowsE.push(row);
     yield* syncTo(`step${k}` as Cue, 0);
-    if (k === 0) s.spawn(fig.pose({...STAND, head: -8}, 0.3));
-    yield* row.type(steps[k], 14);
+    yield* write(s, row, steps[k], {home: () => home, keepY: true, xs: TX, anchorX: XP, lead: k ? 0.6 : LEAD});
   }
   const badE = rowsE[maths.cheat.bad];
   // The false step's "=" is its first glyph (Spark rips it out later).
@@ -285,11 +287,8 @@ export function* turnAct(s: TurnStage, c: Cast, plane: Partial<Plane>): ThreadGe
   yield* syncTo('glowBad', 0);
   // He writes the conclusion big, proudly.
   const bigRow = new EqRow(s.fx, T, t => s.spawn(t), 150);
-  bigRow.node.position(new Vector2(-60, -440));
-  s.writer(bigRow, 'hand');
-  yield* bigRow.show('−1 = 1');
+  yield* write(s, bigRow, '−1 = 1', {home: () => new Vector2(-60, -440), keepY: true, xs: TX, anchorX: XP, lead: 0.6});
   const big = bigRow.node;
-  yield* waitFor(0.45);
   s.spawn(all(...bigRow.glyphs.map(g => all(g.shadowColor('#ffffff', 0), g.shadowBlur(40, 1.0)))));
   s.spawn(fig.pose(LAUGH, 0.3));
   yield* syncTo('collapse', 0);

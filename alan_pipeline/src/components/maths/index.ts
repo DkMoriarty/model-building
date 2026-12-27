@@ -243,6 +243,17 @@ export class EqRow {
     this.node.add(t);
     return t;
   }
+  /** Lay out a line without showing it (for a hand to draw): the old line falls, the new glyphs wait unseen. */
+  public place(text: string, size = this.size): {t: Txt; ch: string}[] {
+    const out: {t: Txt; ch: string}[] = [];
+    for (const [k, {ch, x}] of this.layout(text, size).entries()) {
+      if (ch === ' ') continue;
+      const t = this.make(ch, x, size, k);
+      this.chars.push(t);
+      out.push({t, ch});
+    }
+    return out;
+  }
   /** The row's width at a size (for left-aligned rows). */
   public width(text: string, size = this.size): number {
     return [...text].reduce((a, ch) => a + adv(ch) * size, 0);

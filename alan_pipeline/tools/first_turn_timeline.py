@@ -32,6 +32,12 @@ GLYPH = 130  # font size of a physical number
 GLYPH_H = 0.70 * GLYPH  # cap height of a digit (sans face)
 # Looking up (head -34°, torso -3°), facing +x, Spark's head centre sits at (-28.6, 97.4) from his
 # feet's x (CHUNKY, measured in the scene; the scene checks it). Head radius 37.7 px.
+# Hand-drawn maths (src/first_turn/acts/hand.ts reads these from cues.world.hand*).
+GLYPH_T = 0.34  # seconds per glyph
+LEAD_T = 0.5  # to step up and raise the hand
+FLICK_T = 0.4  # the flick that sends the written line to its place
+SMALL = "²ⁿˣⁱ·…"
+STROKES = {"+": 2, "=": 2, "×": 2, "÷": 3, "4": 2, "5": 2, "7": 1, "x": 2, "π": 3, "−": 1, "≥": 2, "?": 2, "i": 2, "ˣ": 2, "ⁱ": 2, "…": 3, "/": 1, "√": 1, "∞": 1, "(": 1, ")": 1, "½": 3, "⅓": 3, "¼": 4}
 HEAD_R = 37.7
 HEAD_DX = -28.6
 HEAD_TOP = 97.4 - HEAD_R  # top of his head while he looks up at what falls
@@ -69,6 +75,10 @@ def throw_to(name: str, t0: float, p0: tuple[float, float], p1: tuple[float, flo
 
 def main() -> None:
     M = MATHS.values()
+    MINUS = ["1 − 1 = 0", "0 − 1 = −1"]
+    SQUARES = ["3 × 3 = 9", "2 × 2 = 4", "4 × 4 = 16"]
+    FOLD_LINE = "(−2)² = 2² = 4"
+    GEQ_LINE = "x² ≥ 0"
     E: dict[str, float] = {}
     S: list[dict] = []
     PATHS: dict[str, dict] = {}
@@ -80,6 +90,21 @@ def main() -> None:
 
     def sfx(kind: str, at: str, **kw) -> None:
         S.append({"type": kind, "at": at, **kw})
+
+    def drawn(cue: str, text: str, lead: float = LEAD_T, gain: float = 0.5, flick: bool = True) -> float:
+        """Spark draws `text` (as shown, spaces skipped) with his fingertip; src/first_turn/acts/hand.ts
+        keeps the same clock: `lead` to get there, then each glyph GLYPH_T (SMALL ones 0.6x): the
+        first 35% carries the hand to the stroke start, the rest traces it (with a pen scratch).
+        Then FLICK_T: he flicks the written line up to where it lives. Returns the whole time."""
+        t = lead
+        for ch in text:
+            if ch == " ":
+                continue
+            w = GLYPH_T * (0.6 if ch in SMALL else 1.0)
+            sfx("scratch", cue, offset=round(t + 0.35 * w, 3), length=round(0.65 * w, 3), gain=gain,
+                strokes=STROKES.get(ch, 1))
+            t += w
+        return round(t + (FLICK_T if flick else 0.0), 3)
 
     def typed(cue: str, text: str, cps: float = 16.0, gain: float = 0.28) -> float:
         """A key tick per visible glyph; returns the typing time."""
@@ -157,11 +182,11 @@ def main() -> None:
     sfx("tink", "place1", gain=0.45)
     ev("join", E["place1"] + 0.9)  # pushes the two together
     sfx("ratchet", "join", gain=0.5)
-    ev("plusPop", E["join"] + 0.35)
-    sfx("pop", "plusPop", gain=0.45)
-    ev("eqPop", E["plusPop"] + 0.45)
-    sfx("pop", "eqPop", gain=0.35)
-    ev("two", E["eqPop"] + 0.6)  # P6: a hold with the result hidden, then it pops
+    ev("plusPop", E["join"] + 0.35)  # he steps over, crouches and draws a + between them
+    D_PLUS = drawn("plusPop", "+", lead=0.7, flick=False)
+    ev("eqPop", E["plusPop"] + D_PLUS + 0.2)  # ... and an = after the second 1
+    D_EQ = drawn("eqPop", "=", lead=0.7, flick=False)
+    ev("two", E["eqPop"] + D_EQ + 0.6)  # P6: a hold with the result hidden, then it pops
     sfx("ding", "two", gain=0.5)
     ev("laugh1", E["two"] + 0.35)
     sfx("laugh", "laugh1", seed=2, gain=0.55)
@@ -189,7 +214,7 @@ def main() -> None:
     # 1.4 Gauss: 1 + 2 + ... + 100 as a staircase; a flipped copy makes 100 x 101
     G_LINE = "1 + 2 + 3 + … + 100"
     ev("gaussIn", E["ten"] + 1.8)
-    ev("stairUp", E["gaussIn"] + typed("gaussIn", G_LINE) + 0.3)
+    ev("stairUp", E["gaussIn"] + drawn("gaussIn", G_LINE) + 0.3)
     sfx("roll", "stairUp", length=1.8, gain=0.2)
     for k in range(10):
         sfx("tick", "stairUp", offset=round(0.18 * k, 2), gain=0.25)
@@ -207,14 +232,16 @@ def main() -> None:
     sfx("pop", "dims", gain=0.35)
     R_LINE = "100 · 101 = 10100"
     ev("rectLine", E["dims"] + 0.6)
-    ev("halve", E["rectLine"] + typed("rectLine", R_LINE) + 0.6)
+    ev("halve", E["rectLine"] + drawn("rectLine", R_LINE) + 0.3)
     sfx("crack", "halve", gain=0.35)
     ev("halfAway", E["halve"] + 0.5)
     sfx("whoosh", "halfAway", gain=0.3)
+    HALF_LINE = "÷ 2 = 5050"
+    assert 100 * 101 == 10100 and 10100 // 2 == 5050 == M["gauss"]["sum"]
     ev("gauss", E["halfAway"] + 0.8)
     sfx("ding", "gauss", gain=0.6)
     sfx("oneup", "gauss", offset=0.1, gain=0.3)
-    ev("aha", E["gauss"] + 0.5)
+    ev("aha", E["gauss"] + drawn("gauss", HALF_LINE) + 0.2)
     sfx("laugh", "aha", seed=6, gain=0.5)
 
     # 1.5 pull out along the line: far to the right, asleep, infinity
@@ -282,10 +309,11 @@ def main() -> None:
     sfx("crack", "snap", gain=0.6)
     ev("minus1", E["snap"] + 0.9)
     sfx("blip", "minus1", gain=0.35)
-    ev("minus2", E["minus1"] + 1.1)
+    ev("minus2", E["minus1"] + drawn("minus1", MINUS[0]) + 0.3)
     sfx("blip", "minus2", gain=0.35)
+    D_M2 = drawn("minus2", MINUS[1])
     for k in range(5):
-        ev(f"neg{k}", E["minus2"] + 0.3 + 0.18 * k)
+        ev(f"neg{k}", E["minus2"] + D_M2 + 0.3 + 0.18 * k)
         sfx("tick", f"neg{k}", gain=0.35)
     ev("toNeg", E["neg4"] + 0.5)
     ev("atNeg", E["toNeg"] + 1.0)
@@ -297,13 +325,13 @@ def main() -> None:
         sfx("tink", f"row{k}", gain=0.3)
     ev("nine", E["row2"] + 0.7)
     sfx("ding", "nine", gain=0.45)
-    ev("sq2", E["nine"] + 1.3)
+    ev("sq2", E["nine"] + drawn("nine", SQUARES[0]) + 0.3)
     sfx("pop", "sq2", gain=0.35)
-    ev("sq4", E["sq2"] + 0.7)
+    ev("sq4", E["sq2"] + drawn("sq2", SQUARES[1]) + 0.2)
     sfx("pop", "sq4", gain=0.35)
 
     # 1.9 the fold: squaring folds the line at 0; everything lands on the right
-    ev("foldGrab", E["sq4"] + 1.4)
+    ev("foldGrab", E["sq4"] + drawn("sq4", SQUARES[2]) + 1.4)
     sfx("click", "foldGrab", gain=0.4)
     ev("fold", E["foldGrab"] + 0.8)
     sfx("whoosh", "fold", gain=0.45)
@@ -311,19 +339,19 @@ def main() -> None:
     ev("folded", E["fold"] + 0.6)
     ev("squareUp", E["folded"] + 1.0)
     sfx("blip", "squareUp", gain=0.4)
-    ev("geq", E["squareUp"] + 1.0)
+    ev("geq", E["squareUp"] + drawn("squareUp", FOLD_LINE) + 0.2)
     sfx("pop", "geq", gain=0.35)
-    ev("unfold", E["geq"] + 1.8)
+    ev("unfold", E["geq"] + max(1.8, drawn("geq", GEQ_LINE) + 0.4))
     sfx("whoosh", "unfold", gain=0.35)
 
     # 1.10 x² = −1: three tries, nothing lands on −1
     Q_LINE = "x² = −1 ?"
     ev("ask", E["unfold"] + 1.0)
-    ev("try1", E["ask"] + typed("ask", Q_LINE, cps=12) + 0.9)
+    ev("try1", E["ask"] + drawn("ask", Q_LINE) + 2.2)
     sfx("buzz", "try1", gain=0.4)
-    ev("try2", E["try1"] + 1.6)
+    ev("try2", E["try1"] + 1.9)
     sfx("buzz", "try2", gain=0.45)
-    ev("try3", E["try2"] + 1.6)
+    ev("try3", E["try2"] + 1.9)
     sfx("buzz", "try3", gain=0.5)
     ev("scan", E["try3"] + 0.8)
     for k in range(6):
@@ -335,8 +363,7 @@ def main() -> None:
     ev("rage", E["slump1"] + 1.6)
     sfx("thud", "rage", gain=0.6)
     ev("root", E["rage"] + 0.4)
-    typed("root", "√−1", cps=6, gain=0.35)
-    ev("rootCrack", E["root"] + 1.1)
+    ev("rootCrack", E["root"] + drawn("root", "√−1", gain=0.6) + 0.3)
     sfx("crack", "rootCrack", gain=0.7)
     sfx("glitch", "rootCrack", gain=0.25)
     ev("iOut", E["rootCrack"] + 0.45)
@@ -403,7 +430,7 @@ def main() -> None:
     sfx("laugh", "laugh2", seed=3, gain=0.5)
     # Half a quarter turn: (1+i)/√2 tilts him 45°; squared, 90°.
     ev("wIn", E["laugh2"] + 1.8)
-    ev("tilt45", E["wIn"] + typed("wIn", M["w"]["line"], cps=14) + 0.3)
+    ev("tilt45", E["wIn"] + drawn("wIn", M["w"]["line"], lead=0.9) + 0.3)
     sfx("swish", "tilt45", gain=0.35)
     ev("tilt90", E["tilt45"] + 1.0)
     sfx("swish", "tilt90", gain=0.4)
@@ -434,15 +461,16 @@ def main() -> None:
     # ===================================================== MIDPOINT: the cheat
     ev("proofIn", E["infEye"] + 2.0)
     CH = M["cheat"]["steps"]
+    # He writes the proof line by line, flicking each up into the stack.
     t = E["proofIn"]
     for k, line_ in enumerate(CH):
         ev(f"step{k}", t)
-        t += typed(f"step{k}", line_, cps=14) + 0.35
+        t += drawn(f"step{k}", line_, lead=0.6 if k else LEAD_T) + 0.1
     ev("bow", t + 0.2)
     sfx("whoosh", "bow", gain=0.25)
     ev("glowBad", E["bow"] + 1.2)  # −1 = 1 glows...
     sfx("tension", "glowBad", length=1.6, root=36.7, gain=0.45)
-    ev("collapse", E["glowBad"] + 1.6)  # ... and the world folds onto itself
+    ev("collapse", E["glowBad"] + drawn("glowBad", "−1 = 1", lead=0.6) + 1.2)  # ... and the world folds onto itself
     sfx("crash", "collapse", gain=0.6)
     sfx("boom", "collapse", gain=0.7)
     ev("iFade", E["collapse"] + 0.7)
@@ -482,15 +510,17 @@ def main() -> None:
     HAND2 = (330.0, 70.0)
     MOUTH2 = (X_STOP - 120.0, FLOOR - 150.0)
     ev("sumUp", E["brace"] + 1.2)
-    ev("thrS", E["sumUp"] + 0.9)
+    ev("thrS", E["sumUp"] + drawn("sumUp", "1 + 2 + 3 + …", flick=False) + 1.0)
     sfx("swish", "thrS", gain=0.5)
     thrS = throw_to("throwS", E["thrS"], HAND2, MOUTH2, 1.4, spin=120)
     PATHS["throwS"] = thrS
     ev("eatS", E["thrS"] + thrS["T"])
     sfx("clang", "eatS", gain=0.4)
     sfx("boom", "eatS", gain=0.45)
+    ZETA_THROW = "= −1/12"
+    assert M["zeta"]["claim"].endswith(ZETA_THROW)
     ev("zetaUp", E["eatS"] + 1.0)
-    ev("thrZ", E["zetaUp"] + 1.3)
+    ev("thrZ", E["zetaUp"] + drawn("zetaUp", ZETA_THROW, flick=False) + 1.0)
     sfx("swish", "thrZ", gain=0.5)
     thrZ = throw_to("throwZ", E["thrZ"], HAND2, MOUTH2, 1.4, spin=-140)
     PATHS["throwZ"] = thrZ
@@ -498,14 +528,15 @@ def main() -> None:
     sfx("clang", "eatZ", gain=0.4)
     sfx("boom", "eatZ", gain=0.45)
     ev("zetaTruth", E["eatZ"] + 0.7)
-    sfx("pop", "zetaTruth", gain=0.3)
     # 3.3 the harmonic tower: it grows ever more slowly... and is eaten all the same
     ev("harmIn", E["zetaTruth"] + 2.6)
     HARM = M["harmonic"]
+    HARM_LINE = "1 + ½ + ⅓ + ¼ + …"
+    D_H = drawn("harmIn", HARM_LINE)
     for k in range(len(HARM)):
-        ev(f"harm{k}", E["harmIn"] + 0.6 + 1.1 * k)
+        ev(f"harm{k}", E["harmIn"] + D_H + 0.4 + 1.1 * k)
         sfx("blip", f"harm{k}", gain=0.35)
-    sfx("ticking", "harmIn", length=round(E["harm3"] - E["harmIn"], 3), rate=3.0, rate1=9.0, gain=0.4)
+    sfx("ticking", "harm0", length=round(E["harm3"] - E["harm0"], 3), rate=3.0, rate1=9.0, gain=0.4)
     ev("infAdvance", E["harm3"] + 1.2)
     sfx("roll", "infAdvance", length=1.0, gain=0.3)
     ev("eatH", E["infAdvance"] + 1.0)
@@ -546,17 +577,19 @@ def main() -> None:
     # 3.6 Spark forges e: compounding finer and finer stops at 2.71828...
     ev("forge", E["gulp2"] + 1.6)
     COMP = M["compound"]
+    FORGE_LINE = "(1 + 1/n)ⁿ"
+    D_F = drawn("forge", FORGE_LINE)
     for k in range(len(COMP)):
-        ev(f"comp{k}", E["forge"] + 0.5 + 0.9 * k)
+        ev(f"comp{k}", E["forge"] + D_F + 0.4 + 0.9 * k)
         sfx("blip", f"comp{k}", gain=0.35)
         sfx("tock", f"comp{k}", gain=0.3)
-    sfx("ticking", "forge", length=round(E[f"comp{len(COMP) - 1}"] - E["forge"], 3), rate=2.5, rate1=7.0, gain=0.35)
+    sfx("ticking", "comp0", length=round(E[f"comp{len(COMP) - 1}"] - E["comp0"], 3), rate=2.5, rate1=7.0, gain=0.35)
     ev("eForged", E[f"comp{len(COMP) - 1}"] + 0.9)
     sfx("shing", "eForged", gain=0.7)
     ev("eHold", E["eForged"] + 1.2)
     # 3.7 eˣ: growth is food. Infinity eats it, swells, and the blast knocks him down.
     ev("expUp", E["eHold"] + 1.0)
-    ev("thrE", E["expUp"] + 0.8)
+    ev("thrE", E["expUp"] + drawn("expUp", "ˣ", lead=0.3, flick=False) + 1.0)
     sfx("swish", "thrE", gain=0.6)
     MOUTH3 = (X_NEAR - 150.0, FLOOR - 160.0)
     thrE = throw_to("throwE", E["thrE"], HAND2, MOUTH3, 1.1, spin=200)
@@ -624,10 +657,10 @@ def main() -> None:
     ev("climbUp", E["lineBack"] + 0.8)
     sfx("thud", "climbUp", gain=0.4)
     ev("standUp", E["climbUp"] + 1.2)
-    ev("hush4", E["standUp"] + 0.5)  # silence...
-    ev("addOne", E["hush4"] + 1.0)  # ... his first toy: + 1
+    ev("hush4", E["standUp"] + 0.3)  # silence...
+    ev("addOne", E["hush4"] + 0.6)  # ... then he writes it out by hand, his first toy + 1 in the middle
     sfx("tink", "addOne", gain=0.6)
-    ev("lockE", E["addOne"] + 0.6)
+    ev("lockE", E["addOne"] + drawn("addOne", "+ 1") + 0.2)
     sfx("shing", "lockE", gain=0.6)
     sfx("ding", "lockE", offset=0.05, gain=0.6)
     ev("zeroGlow", E["lockE"] + 1.3)
@@ -705,7 +738,7 @@ def main() -> None:
         "musicLowpass": 4000,
         "musicDuck": [[E["bonk1"] - 0.05, E["bonk1"] + 0.6, -8], [E["crack"] - 0.05, E["crack"] + 1.2, -6], [E["stuck"] - 0.05, E["stuck"] + 0.6, -8], [E["bite"] - 0.05, E["bite"] + 0.8, -8], [E["blast"] - 0.05, E["blast"] + 1.0, -8], [E["bonk5"] - 0.05, E["bonk5"] + 0.8, -8]],
         # Silence before infinity breaks, and before the result of 1 + 1.
-        "silences": [{"from": E["hushCO"], "to": E["crack"]}, {"from": E["eqPop"] + 0.2, "to": E["two"]}, {"from": E["knocked"] + 0.8, "to": E["iToE"]}, {"from": E["hush4"], "to": E["addOne"]}, {"from": E["black"], "to": duration}],
+        "silences": [{"from": E["hushCO"], "to": E["crack"]}, {"from": E["eqPop"] + D_EQ, "to": E["two"]}, {"from": E["knocked"] + 0.8, "to": E["iToE"]}, {"from": E["hush4"], "to": E["addOne"]}, {"from": E["black"], "to": duration}],
         "maths": {
             **{k: M[k] for k in ("gauss", "fold", "tries", "ipow", "w", "sqrt2", "cheat", "harmonic", "halves", "zeta", "compound", "e", "doubling", "spiral", "theta", "euler", "choke")},
             "nsp": NSP,
@@ -715,12 +748,16 @@ def main() -> None:
             "askLine": Q_LINE,
             "infEq": ["∞ + 1 = ∞", "∞ + 100 = ∞", "∞ + 5050 = ∞"],
             "notNum": "∞ is not a number",
-            "minus": ["1 − 1 = 0", "0 − 1 = −1"],
-            "squares": ["3 × 3 = 9", "2 × 2 = 4", "4 × 4 = 16"],
-            "foldLine": "(−2)² = 2² = 4",
-            "geqLine": "x² ≥ 0",
+            "minus": MINUS,
+            "squares": SQUARES,
+            "foldLine": FOLD_LINE,
+            "geqLine": GEQ_LINE,
+            "halfLine": HALF_LINE,
+            "harmLine": HARM_LINE,
+            "forgeLine": FORGE_LINE,
+            "zetaThrow": ZETA_THROW,
         },
-        "world": {"floor": FLOOR, "px": PX, "g": round(G, 3), "U": U, "glyph": GLYPH, "glyphH": GLYPH_H, "headTop": HEAD_TOP, "headR": HEAD_R, "headDx": HEAD_DX, "xInf": X_INF, "stairX": STAIR_X, "cell": CELL, "stairC": list(STAIR_C), "x1": X1, "x2": X2, "hand": list(hand), "mouth": list(mouth), "addT": ADD_T, "piv": list(PIV), "hand2": list(HAND2), "mouth2": list(MOUTH2), "mouth3": list(MOUTH3), "xStop": X_STOP, "xNear": X_NEAR, "hang": list(HANG), "dropH": drop_h, "tDrop": round(T_drop, 4)},
+        "world": {"floor": FLOOR, "px": PX, "g": round(G, 3), "U": U, "glyph": GLYPH, "glyphH": GLYPH_H, "headTop": HEAD_TOP, "headR": HEAD_R, "headDx": HEAD_DX, "xInf": X_INF, "stairX": STAIR_X, "cell": CELL, "stairC": list(STAIR_C), "x1": X1, "x2": X2, "hand": list(hand), "mouth": list(mouth), "addT": ADD_T, "piv": list(PIV), "hand2": list(HAND2), "mouth2": list(MOUTH2), "mouth3": list(MOUTH3), "xStop": X_STOP, "xNear": X_NEAR, "hang": list(HANG), "dropH": drop_h, "tDrop": round(T_drop, 4), "glyphT": GLYPH_T, "leadT": LEAD_T, "flickT": FLICK_T, "small": SMALL},
         "flights": PATHS,
         "audit": {
             "impacts": impacts,

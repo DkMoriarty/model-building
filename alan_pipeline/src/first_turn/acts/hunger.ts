@@ -1,12 +1,13 @@
 import {Circle, Line, Node, Rect, Txt} from '@motion-canvas/2d';
 import {all, createSignal, easeInCubic, easeInOutCubic, easeInOutSine, easeInQuad, easeOutBack, easeOutCubic, linear, ThreadGenerator, Vector2, waitFor} from '@motion-canvas/core';
-import {glyph, hop, INK, land, MATH_FONT, popIn, popOut, ride, squash} from '../../components/maths';
+import {EqRow, glyph, hop, INK, land, MATH_FONT, popIn, popOut, ride, squash} from '../../components/maths';
 import {at, Cue, flights, maths, syncTo, world as W} from '../cues';
 import {camGo, CHEER, FLOOR, holdCam, LAUGH, RECOIL, STAND, TurnStage, U} from '../world';
 import {Cast} from './line';
 import {chips, shakeFx} from './fx';
 import {ePow, HANG, LIE} from './kit';
 import {Plane} from './turn';
+import {drawMarks, nodeMarks, write} from './hand';
 
 /**
  * Acts III-V. THE HUNGER: infinity rolls down the line and eats every sum
@@ -52,6 +53,18 @@ export function* hungerAct(s: TurnStage, c: Cast, P: Plane): ThreadGenerator {
   };
   const H2 = new Vector2(W.hand2[0], W.hand2[1]);
   const fist = () => s.at(fig.bones.rightFist);
+  /** He draws `text` in front of him, picks the line up, and winds up to throw it at `cue` (g rides the throw). */
+  const drawThenThrow = function* (text: string, size: number, g: Txt, cue: Cue) {
+    const row = new EqRow(s.props, T, t => s.spawn(t), size);
+    yield* write(s, row, text, {flick: false});
+    const p0 = row.node.position();
+    const k = createSignal(0);
+    row.node.position(() => Vector2.lerp(p0, fist().add(new Vector2(0, -40)), k()));
+    s.spawn(k(1, 0.3, easeInOutCubic));
+    yield* windUp(cue);
+    row.node.remove();
+    g.opacity(1);
+  };
   const windUp = function* (cue: Cue) {
     yield* fig.pose({...STAND, rightShoulder: 60, rightElbow: -100, torso: -6, head: 4}, 0.35, easeInOutCubic);
     const rel = s.reachAt(yS, 'rightArm', H2.add(new Vector2(-8, 24)), {...STAND, torso: 10});
@@ -102,8 +115,7 @@ export function* hungerAct(s: TurnStage, c: Cast, P: Plane): ThreadGenerator {
   const sumG = glyph('1 + 2 + 3 + …', 54, INK, {opacity: 0});
   s.props.add(sumG);
   ride(sumG, T, [flights.throwS]);
-  s.spawn(popIn(sumG, 0.25));
-  yield* windUp('thrS');
+  yield* drawThenThrow('1 + 2 + 3 + …', 54, sumG, 'thrS');
   yield* syncTo('eatS', 0);
   sumG.opacity(0);
   s.spawn(pulse(1.16));
@@ -111,12 +123,11 @@ export function* hungerAct(s: TurnStage, c: Cast, P: Plane): ThreadGenerator {
   s.by('inf');
   say(maths.zeta.claim.split(' =')[0] + ' → ∞');
   yield* syncTo('zetaUp', 0);
-  const zG = glyph(maths.zeta.claim, 48, INK, {opacity: 0});
+  // He answers with the rumour: "= −1/12".
+  const zG = glyph(maths.zetaThrow, 54, INK, {opacity: 0});
   s.props.add(zG);
   ride(zG, T, [flights.throwZ]);
-  s.spawn(popIn(zG, 0.25));
-  s.spawn(fig.pose({...STAND, head: -10, rightShoulder: -120, rightElbow: -60}, 0.4));
-  yield* windUp('thrZ');
+  yield* drawThenThrow(maths.zetaThrow, 54, zG, 'thrZ');
   yield* syncTo('eatZ', 0);
   zG.opacity(0);
   s.spawn(pulse(1.16));
@@ -133,8 +144,7 @@ export function* hungerAct(s: TurnStage, c: Cast, P: Plane): ThreadGenerator {
   const tower = new Rect({x: TX, width: 90, height: () => th(), y: () => FLOOR - th() / 2, fill: '#e6e6e6', radius: 4});
   const tLab = new Txt({text: '', x: TX, y: () => FLOOR - th() - 50, fontSize: 46, fill: INK, fontFamily: MATH_FONT});
   s.props.add([tower, tLab]);
-  s.by('hand');
-  say('1 + ½ + ⅓ + ¼ + …');
+  yield* write(s, s.eq, maths.harmLine, {home: s.eqHome});
   for (let j = 0; j < maths.harmonic.length; j++) {
     const [n, h] = maths.harmonic[j];
     yield* syncTo(`harm${j}` as Cue, 0.35);
@@ -229,32 +239,48 @@ export function* hungerAct(s: TurnStage, c: Cast, P: Plane): ThreadGenerator {
   // ================================================= 3.6 Spark forges e
   yield* syncTo('forge', 0);
   s.eqAt(() => new Vector2(330, -300));
-  s.by('hand');
-  yield* fig.pose({...STAND, rightShoulder: -90, rightElbow: -60, head: 6}, 0.4);
+  yield* write(s, s.eq, maths.forgeLine, {home: s.eqHome});
+  // What he wrote works on its own: n grows, the value under it climbs and stops.
+  const cLab = new Txt({text: '', fontSize: 46, fill: INK, fontFamily: MATH_FONT, position: () => s.eqHome().add(new Vector2(0, 70))});
+  s.fx.add(cLab);
   for (let j = 0; j < maths.compound.length; j++) {
     const [n, v] = maths.compound[j];
     yield* syncTo(`comp${j}` as Cue, 0);
-    say(`n = ${nfmt(n)}:  (1 + 1/n)ⁿ = ${v}`, false, 46);
+    cLab.text(`n = ${nfmt(n)}:  ${v}`);
+    s.spawn(squash(cLab, 0.2, 0.2));
   }
   yield* syncTo('eForged', 0);
   const eG = glyph('e', 140, INK, {fontStyle: 'italic', shadowColor: '#ffffff', shadowBlur: 30}) as Txt;
   s.props.add(eG);
   eG.position(() => fist().add(new Vector2(6, -62)));
   s.spawn(popIn(eG, 0.3, 1));
-  s.by('pen');
-  say(`e = ${maths.e.slice(0, 7)}…`, true);
+  cLab.text(`e = ${maths.e.slice(0, 7)}…`);
+  s.spawn(squash(cLab, 0.3, 0.3));
   s.spawn(fig.pose({...STAND, rightShoulder: -170, rightElbow: -8, head: -14, torso: -4}, 0.3, easeOutCubic));
   yield* syncTo('eHold', 0);
   yield* fig.pose({...STAND, rightShoulder: -100, rightElbow: -10, leftShoulder: 20, torso: 6, leftHip: 18, rightHip: -24}, 0.4, easeInOutCubic);
 
   // ================================================= 3.7 eˣ: growth is food
   yield* syncTo('expUp', 0);
+  // He sets the e in the air in front of him and draws an x on it.
+  const eAt = fist().add(new Vector2(6, -62));
+  eG.position(eAt);
+  const supX = glyph('ˣ', 140, INK, {position: eAt.add(new Vector2(62, 0)), opacity: 0, fontStyle: 'italic'}) as Txt;
+  s.props.add(supX);
+  yield* drawMarks(s, nodeMarks([{t: supX, ch: 'ˣ', size: 140}]), {lead: 0.3, stayPut: true});
+  supX.remove();
   eG.text('eˣ');
   s.spawn(squash(eG, 0.25, 0.3));
+  {
+    const k = createSignal(0);
+    eG.position(() => Vector2.lerp(eAt, fist().add(new Vector2(6, -62)), k()));
+    s.spawn(k(1, 0.3, easeInOutCubic));
+  }
   yield* syncTo('thrE', 0.5);
   s.spawn(windUp('thrE'));
   yield* syncTo('thrE', 0);
   ride(eG, T, [flights.throwE]);
+  s.spawn(cLab.opacity(0, 0.4));
   yield* syncTo('eatE', 0);
   eG.opacity(0);
   s.spawn(pulse(1.1));
@@ -461,10 +487,18 @@ export function* hungerAct(s: TurnStage, c: Cast, P: Plane): ThreadGenerator {
   const plusG = glyph('+', 120, INK, {x: 220, opacity: 0});
   const oneG = glyph('1', 130, INK, {x: 330, opacity: 0});
   EQ.add([plusG, oneG]);
-  s.spawn(fig.pose({...STAND, rightShoulder: -150, rightElbow: -20}, 0.25, easeOutCubic));
+  // The identity makes room...
   s.spawn(all(eqSign.x(450, 0.35, easeInOutCubic), rhs.x(570, 0.35, easeInOutCubic)));
-  s.spawn(flyIn(plusG, EQ, fist(), 0));
-  yield* flyIn(oneG, EQ, fist(), 0.1);
+  // ... and he writes his + 1 by hand and flicks it up into the gap.
+  const addRow = new EqRow(s.fx, T, t => s.spawn(t), 125);
+  yield* write(s, addRow, '+ 1', {home: () => EQ.position().add(new Vector2(275, 0))});
+  const [gp, g1] = addRow.glyphs;
+  plusG.position(gp.position().add(addRow.node.position()).sub(EQ.position()));
+  oneG.position(g1.position().add(addRow.node.position()).sub(EQ.position()));
+  plusG.opacity(1);
+  oneG.opacity(1);
+  addRow.node.remove();
+  s.spawn(all(plusG.position(new Vector2(220, 0), 0.12), oneG.position(new Vector2(330, 0), 0.12)));
   yield* syncTo('lockE', 0);
   rhs.text('0');
   s.spawn(squash(rhs, 0.4, 0.35));

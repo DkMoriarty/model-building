@@ -143,6 +143,22 @@ a study or a mistake teaches something.
   edges of the frame.
 - **Never leave a big character half in frame.** After a camera move, put a
   large body (∞ at 2.2×) wholly inside the frame or wholly out.
+- **He writes like a person, not a wand** (user: "not like just waving hand and
+  nos are flowing, everything should be like human"). Glyphs flying out of a
+  waving hand still read as magic. `src/first_turn/acts/hand.ts`: a stroke
+  font (each symbol = the strokes a hand makes, in order); his fingertip is
+  put on the pen point every frame with two-bone IK (`reach`, not `reachAt`,
+  which would unbind a turner), and the chalk is exactly where the finger has
+  been, then settles into the glyph. Per symbol GLYPH_T: 35% carries the hand
+  (and side-steps when the next symbol is out of reach), 65% traces; LEAD to
+  get there, FLICK to send the line home. The timeline's `drawn()` uses the
+  same clock, with a soft pen scratch per symbol. Lines are written just
+  below the shoulder, out in front, BEHIND him (props layer) so the body
+  passes in front of its own work; he turns and steps back afterwards. The
+  rig is scaled: use world arm length (lengths x |scale|). Answers the maths
+  gives on its own (the 2 in 1 + 1 = 2, a counter under a formula, a line
+  landing where a number lands) can appear by themselves; anything Spark
+  makes, he draws.
 - **Maths never appears in the air** (user: "equations are appearing in air, he
   should make them by hand"). Every written row has a writer: `s.by('hand')`
   (Spark writes it, right arm scribbling), `'pen'` (from his hand while his
