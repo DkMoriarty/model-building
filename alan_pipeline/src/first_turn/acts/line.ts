@@ -2,6 +2,7 @@ import {Circle, Line, Node, Rect, Txt} from '@motion-canvas/2d';
 import {all, createSignal, SimpleSignal, easeInCubic, easeInOutCubic, easeInOutSine, easeOutBack, easeOutCubic, linear, ThreadGenerator, Vector2, waitFor} from '@motion-canvas/core';
 import {alive, GOLD, glyph, hop, INK, land, MATH_FONT, popIn, popOut, ride, RED, SHADE, squash, typeText, VIOLET} from '../../components/maths';
 import {SIT_Y} from '../../first_light/stage';
+import {Pose} from '../../components/StickFigure';
 import {at, flights, maths, syncTo, world as W} from '../cues';
 import {both, camGo, CHEER, CROUCH, FLOOR, holdCam, LAUGH, RECOIL, SIT, SLUMP, STAND, THINK, TurnStage, U} from '../world';
 import {chips, shakeFx} from './fx';
@@ -47,16 +48,12 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
     s.spawn(fig.y(yS, 0.12, easeOutCubic));
   };
   /** A new equation hops into the row; a cheer makes it bounce. */
-  const say = (text: string, cheer = false, size?: number) =>
-    s.spawn(
-      (function* () {
-        yield* s.eq.show(text, size);
-        if (cheer) {
-          yield* waitFor(0.35);
-          yield* s.eq.wave();
-        }
-      })(),
-    );
+  // No floating equations: the maths here is only what his hands put on the floor.
+  const say = (_text: string, _cheer = false, _size?: number) => {
+    void _text;
+    void _cheer;
+    void _size;
+  };
   const life = (n: Node, amp = 4, seed = 0) => alive(n, T, amp, 2.2, seed);
 
   // ================================================= 1.1 the 1 on his head
@@ -125,26 +122,90 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   one.position(place);
   s.spawn(squash(one, 0.25, 0.3));
   s.spawn(camGo(s, () => new Vector2(390, camY(CLOSE)), CLOSE, 1.2));
-  yield* syncTo('join', 0.4);
-  yield* all(fig.pose({...STAND, leftShoulder: -70, leftElbow: -40, rightShoulder: -80, rightElbow: -20}, 0.4, easeInOutCubic), fig.y(yS, 0.4, easeInOutCubic));
-  yield* syncTo('join', 0);
-  yield* fig.pose({leftShoulder: -80, leftElbow: -8, rightShoulder: -80, rightElbow: -8}, 0.08);
-  // The clap: both 1s jump.
-  s.spawn(hop(one, 40, 0.3));
-  s.spawn(hop(one2, 40, 0.3));
-  const plus = glyph('+', GS, INK, {position: [x1 + 100, ON_FLOOR], opacity: 0});
-  const eqs = glyph('=', GS, INK, {position: [x1 + 300, ON_FLOOR], opacity: 0});
-  const two = glyph('2', GS, GOLD, {position: [x1 + 400, ON_FLOOR], opacity: 0});
+
+  // Nothing pops in. A + and an = fall too, into the wrong slots: "1 = 1 +".
+  // He sorts it out with his hands, then stomps the = and the 2 springs out.
+  const OPS_H = 640;
+  const S1 = x1 + 100;
+  const S2 = x1 + 300;
+  const S3 = x1 + 400;
+  const eqs = glyph('=', GS, INK, {position: [S1, ON_FLOOR - OPS_H]});
+  const plus = glyph('+', GS, INK, {position: [S2, ON_FLOOR - OPS_H]});
+  const two = glyph('2', GS, GOLD, {position: [S2, ON_FLOOR], opacity: 0});
   s.props.add([plus, eqs, two]);
   [plus, eqs, two].forEach((g, k) => life(g, 4, 3 + k));
-  yield* syncTo('plusPop', 0);
-  yield* all(popIn(plus), fig.pose(STAND, 0.3, easeInOutSine));
-  yield* syncTo('eqPop', 0);
-  yield* popIn(eqs);
-  // A held breath (silence), the answer hidden...
-  yield* fig.pose({head: 14, torso: 6}, 0.3, easeInOutSine);
+  const lFist = () => s.at(fig.bones.leftFist);
+  const inLeft = (dx = -4, dy = -30) => () => lFist().add(new Vector2(dx, dy));
+  const carry = {...STAND, rightShoulder: -96, rightElbow: -50, head: -6};
+  const stand = (pose: Pose, d = 0.3) => all(fig.pose(pose, d, easeOutCubic), fig.y(yS, d, easeOutCubic));
+  const crouchTo = (p: Vector2, d: number, left?: Vector2) => {
+    const r = s.reachAt(yC, 'rightArm', p.add(new Vector2(-6, 8)), CROUCH);
+    const l = left ? s.reachAt(yC, 'leftArm', left.add(new Vector2(6, 8)), CROUCH) : {};
+    return all(fig.pose({...CROUCH, ...l, ...r}, d, easeInOutCubic), fig.y(yC, d, easeInOutCubic));
+  };
+  yield* syncTo('opsDrop', 0);
+  s.spawn(eqs.y(ON_FLOOR, at('opsLand') - at('opsDrop'), easeInCubic));
+  s.spawn(plus.y(ON_FLOOR, at('opsLand') - at('opsDrop'), easeInCubic));
+  yield* syncTo('opsLand', 0);
+  s.spawn(shakeFx(s, 8, 0.25));
+  s.spawn(squash(eqs, 0.35, 0.4));
+  s.spawn(squash(plus, 0.35, 0.4));
+  yield* stand({...RECOIL}, 0.2);
+  // "1 = 1 + ?" He looks it over and scratches his head.
+  yield* syncTo('huh', 0);
+  yield* fig.pose({...STAND, head: 20, torso: 4, leftShoulder: -150, leftElbow: -110}, 0.3, easeInOutSine);
+  yield* fig.pose({leftElbow: -128, head: 24}, 0.1);
+  yield* fig.pose({leftElbow: -105, head: 18}, 0.1);
+  yield* fig.pose(STAND, 0.2);
+  // Pick up the = ...
+  yield* syncTo('walkA', 0);
+  yield* walk(S1 - 75, {steps: 1, arriveAt: at('atA'), settle: false});
+  yield* crouchTo(new Vector2(S1, ON_FLOOR), at('pickEq') - at('atA'));
+  yield* syncTo('pickEq', 0);
+  eqs.position(inHand(8, -30));
+  s.spawn(squash(eqs, -0.15, 0.25));
+  yield* stand(carry, 0.3);
+  // ... carry it over, and swap: the = goes down, the + comes up in the other hand.
+  yield* syncTo('walkB', 0);
+  yield* walk(S2 - 75, {steps: 2, arriveAt: at('atB'), settle: false});
+  yield* crouchTo(new Vector2(S2, ON_FLOOR), at('swap') - at('atB'), new Vector2(S2 + 10, ON_FLOOR));
+  yield* syncTo('swap', 0);
+  eqs.position(new Vector2(S2, ON_FLOOR));
+  plus.position(inLeft());
+  s.spawn(squash(eqs, 0.25, 0.3));
+  yield* stand({...STAND, leftShoulder: -96, leftElbow: -50, head: -6}, 0.3);
+  // He carries the + back and slots it between the 1s.
+  yield* syncTo('walkC', 0);
+  yield* walk(S1 - 75, {steps: 2, arriveAt: at('atC') - 0.15, settle: false});
+  yield* fig.face(1, 0.15);
+  yield* crouchTo(new Vector2(S1, ON_FLOOR), at('putPlus') - at('atC'), new Vector2(S1, ON_FLOOR));
+  yield* syncTo('putPlus', 0);
+  plus.position(new Vector2(S1, ON_FLOOR));
+  s.spawn(squash(plus, 0.25, 0.3));
+  yield* stand(STAND, 0.3);
+  // A held breath... then he stomps the = like a pedal, and the 2 springs out.
+  yield* syncTo('walkD', 0);
+  yield* walk(S2 - 62, {steps: 2, arriveAt: at('atD'), settle: false});
+  yield* fig.pose({...STAND, rightHip: -70, rightKnee: 80, torso: -4, leftShoulder: 30, rightShoulder: -30, head: 10}, at('join') - at('atD') - 0.1, easeOutCubic);
+  yield* fig.pose({...STAND, rightHip: -26, rightKnee: 4, torso: 8, head: 16}, 0.1, easeInCubic);
+  yield* syncTo('join', 0);
+  s.spawn(shakeFx(s, 8, 0.25));
+  s.spawn(squash(eqs, 0.5, 0.35));
+  for (const g of [one, plus, one2]) s.spawn(squash(g, 0.2, 0.3));
+  two.opacity(1);
+  const u2 = createSignal(0);
+  const p0 = new Vector2(S2, ON_FLOOR - 20);
+  const p1 = new Vector2(S3, ON_FLOOR);
+  two.position(() => Vector2.lerp(p0, p1, u2()).add(new Vector2(0, -170 * 4 * u2() * (1 - u2()))));
+  two.scale(0.3);
+  s.spawn(two.scale(1, at('two') - at('join'), easeOutCubic));
+  s.spawn(two.rotation(360, at('two') - at('join'), easeOutCubic));
+  s.spawn(fig.pose({...STAND, head: -10}, 0.3, easeInOutSine));
+  yield* u2(1, at('two') - at('join'), linear);
   yield* syncTo('two', 0);
-  yield* popIn(two, 0.3, 1.1);
+  two.position(p1);
+  two.rotation(0);
+  s.spawn(squash(two, 0.35, 0.4));
   yield* syncTo('laugh1', 0);
   // They laugh with him.
   [one, plus, one2, eqs, two].forEach((g, k) =>
@@ -160,10 +221,27 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
 
   // ================================================= 1.3 counting is walking
   yield* syncTo('rowUp', 0);
+  // The row is alive: its glyphs hop off together, out of the way.
   const row = [one, plus, one2, eqs, two];
-  s.spawn(all(...row.map(g => all(g.y(g.y() - 260, 0.6, easeInCubic), g.opacity(0, 0.6, easeInCubic)))));
-  say('1 + 1 = 2');
+  row.forEach((g, k) =>
+    s.spawn(
+      (function* () {
+        yield* waitFor(k * 0.05);
+        const y0 = g.y();
+        for (let h = 0; h < 2; h++) {
+          yield* all(g.x(g.x() - 160, 0.3, linear), g.y(y0 - 50, 0.15, easeOutCubic).to(y0, 0.15, easeInCubic));
+        }
+        yield* g.opacity(0, 0.1);
+      })(),
+    ),
+  );
+  // He stomps, and the number line shoots out from under his foot.
+  yield* fig.pose({...STAND, rightHip: -60, rightKnee: 70, torso: -4}, 0.4, easeOutCubic);
+  yield* syncTo('lineIn', 0.08);
+  yield* fig.pose({...STAND, rightHip: -14, rightKnee: 4, torso: 6, head: 12}, 0.08, easeInCubic);
   yield* syncTo('lineIn', 0);
+  s.spawn(shakeFx(s, 8, 0.2));
+  s.spawn(fig.pose(STAND, 0.3, easeInOutSine));
   for (let k = 0; k < 3; k++) {
     yield* syncTo(`tick${k}` as 'tick0', 0);
     s.spawn(s.line.show(k));
@@ -177,7 +255,7 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
     say(`${n - 1} + 1 = ${n}`);
   }
   yield* syncTo('ten', 0);
-  s.spawn(s.eq.wave());
+
   yield* fig.pose(CHEER, 0.2, easeOutCubic);
   yield* laugh(s, 0.9, CHEER);
   yield* fig.pose(STAND, 0.3, easeInOutSine);
@@ -207,44 +285,104 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   s.props.add([stair, copy]);
   yield* syncTo('gaussIn', 0);
   s.spawn(camGo(s, () => new Vector2(2190, FLOOR - 324 / 1.5), 1.5, 1.2));
-  s.spawn(fig.pose({head: 10}, 0.4));
-  // The readout hangs off the top of the staircase, like a tag on a crate.
-  s.eqOn(() => new Vector2(SX + n * C * grow(), FLOOR - Math.max(1, n * grow()) * C), 80);
-  yield* s.eq.type(maths.gaussLine, 16, 46);
+  // Everything here is his hands. He walks to where the staircase's tall corner will be,
+  // crouches, grabs the floor there, and hauls the staircase up out of the ground:
+  // its top corner is always exactly where his fist is.
+  const XS = SX + n * C - 78;
+  const corner = new Vector2(SX + n * C, FLOOR);
+  const rFist = () => s.at(fig.bones.rightFist);
+  yield* walk(XS, {steps: 3, arriveAt: at('stairUp') - 0.5, settle: false});
+  yield* all(fig.pose({...CROUCH, ...s.reachAt(yC, 'rightArm', corner.add(new Vector2(0, 6)), CROUCH)}, 0.45, easeInOutCubic), fig.y(yC, 0.45, easeInOutCubic));
   yield* syncTo('stairUp', 0);
-  yield* grow(1, at('stairDone') - at('stairUp'), linear);
+  const blend = (a: Pose, b: Pose, u: number): Pose => {
+    const o: Pose = {};
+    for (const k of Object.keys(b) as (keyof Pose)[]) o[k] = (a[k] ?? 0) + ((b[k] ?? 0) - (a[k] ?? 0)) * u;
+    return o;
+  };
+  const LIFT_TOP = {...STAND, torso: -10, head: -24, leftShoulder: -40, leftElbow: -30};
+  {
+    const t0 = T();
+    const D = at('stairDone') - at('stairUp');
+    while (T() < t0 + D - 1.5 / 60) {
+      const u = easeInOutCubic(Math.min(1, (T() - t0) / D));
+      const y = yC + (yS - yC) * u;
+      const base = blend(CROUCH, LIFT_TOP, u);
+      const goal = corner.add(new Vector2(0, -n * C * u));
+      const pz = {...base, ...s.reachAt(y, 'rightArm', goal, base)};
+      for (const k of Object.keys(pz) as (keyof Pose)[]) fig.joints[k](pz[k]!);
+      fig.y(y);
+      grow(Math.max(1 / n, Math.min(1, (FLOOR - rFist().y) / (n * C))));
+      yield* waitFor(1 / 60);
+    }
+  }
+  yield* syncTo('stairDone', 0);
+  grow(1);
+  s.spawn(shakeFx(s, 6, 0.2));
+  s.spawn(fig.pose({...STAND, head: -16}, 0.4, easeInOutSine));
   yield* syncTo('puzzle', 0);
   yield* fig.pose({...THINK, head: 6}, 0.4, easeInOutSine);
+  // He grabs the top corner and peels a copy off it, hoists it, flips it in his hands ...
+  const top = new Vector2(SX + n * C, FLOOR - n * C);
+  yield* syncTo('lift', 0.35);
+  yield* fig.pose({...LIFT_TOP, ...s.reachAt(yS, 'rightArm', top, LIFT_TOP)}, 0.35, easeInOutCubic);
   yield* syncTo('lift', 0);
   copy.opacity(1);
-  s.spawn(fig.pose({...STAND, head: -24}, 0.4, easeInOutSine));
-  yield* copy.position(new Vector2(cx, cy - 120), 0.6, easeOutCubic);
+  const off = new Vector2(cx, cy).sub(rFist());
+  copy.position(() => rFist().add(off));
+  const HOIST = {...STAND, torso: -14, head: -30, leftShoulder: -175, leftElbow: -10, rightShoulder: -178, rightElbow: -6, leftHip: 14, rightHip: -18};
+  yield* all(fig.pose(HOIST, 0.5, easeOutCubic), fig.y(yS - 50, 0.3, easeOutCubic).to(yS, 0.2, easeInCubic));
   yield* syncTo('flip', 0);
+  s.spawn(
+    (function* () {
+      yield* fig.pose({...HOIST, torso: 6, leftShoulder: -150, rightShoulder: -165}, 0.3, easeInOutSine);
+      yield* fig.pose(HOIST, 0.3, easeInOutSine);
+    })(),
+  );
   yield* copy.rotation(180, 0.6, easeInOutCubic);
+  // ... and slams it down on top: a 100 by 101 block.
+  const pHeld = copy.position();
+  copy.position(pHeld);
+  s.spawn(fig.pose({...STAND, torso: 20, head: 10, leftShoulder: -70, rightShoulder: -70, leftElbow: -10, rightElbow: -10}, at('lock100') - at('flip') - 0.6, easeInCubic));
   yield* copy.position(new Vector2(cx, cy), at('lock100') - at('flip') - 0.6, easeInCubic);
   yield* syncTo('lock100', 0);
   s.spawn(shakeFx(s, 14, 0.35));
   s.spawn(squash(copy, 0.12, 0.3));
   s.spawn(squash(stair, 0.12, 0.3));
+  // He slaps its side: it is 100 wide and 101 tall (the sizes sit on its edges).
+  yield* syncTo('dims', 0.2);
+  yield* fig.pose({...STAND, ...s.reachAt(yS, 'rightArm', new Vector2(SX + n * C, FLOOR - 120), STAND)}, 0.2, easeInCubic);
   yield* syncTo('dims', 0);
   const dimW = glyph(`${maths.gauss.rect[0]}`, 40, INK, {position: [cx, FLOOR + 40], opacity: 0});
   const dimH = glyph(`${maths.gauss.rect[1]}`, 40, INK, {position: [SX - 44, cy], opacity: 0});
   s.props.add([dimW, dimH]);
+  s.spawn(squash(copy, 0.06, 0.2));
   s.spawn(popIn(dimW));
-  yield* popIn(dimH);
+  s.spawn(popIn(dimH));
+  yield* fig.pose(STAND, 0.3, easeInOutSine);
+  // Wind up ... and a karate chop splits it down the diagonal, from his hand.
   yield* syncTo('rectLine', 0);
-  yield* s.eq.type(maths.rectLine, 16, 46);
+  yield* all(fig.pose({...STAND, torso: -10, head: -20, rightShoulder: -175, rightElbow: -60, leftShoulder: 30, leftHip: 10, rightHip: -20}, 1.0, easeInOutSine), fig.x(XS - 30, 1.0, easeInOutSine));
+  yield* syncTo('halve', 0.1);
+  yield* fig.pose({...STAND, torso: 24, head: 10, rightShoulder: -40, rightElbow: -4, leftShoulder: 40, leftHip: -20, rightHip: 10}, 0.1, easeInCubic);
   yield* syncTo('halve', 0);
-  const crack = new Line({points: [[SX, FLOOR], [SX + n * C, FLOOR - n * C]], stroke: '#ffffff', lineWidth: 6, end: 0});
+  s.spawn(shakeFx(s, 10, 0.25));
+  const crack = new Line({points: [top, [SX, FLOOR]], stroke: '#ffffff', lineWidth: 6, end: 0});
   s.props.add(crack);
   yield* crack.end(1, 0.25, easeOutCubic);
+  // He shoves the top half away.
+  yield* syncTo('halfAway', 0.25);
+  yield* fig.pose({...STAND, torso: 4, leftShoulder: -40, rightShoulder: -50, leftElbow: -70, rightElbow: -70}, 0.25, easeInOutCubic);
   yield* syncTo('halfAway', 0);
+  s.spawn(fig.pose({...STAND, torso: 18, leftShoulder: -80, rightShoulder: -86, leftElbow: -4, rightElbow: -4, leftHip: 14, rightHip: -30}, 0.15, easeOutCubic));
   s.spawn(all(copy.position(new Vector2(cx + 300, cy - 900), 0.7, easeInCubic), copy.opacity(0, 0.7, easeInCubic), crack.opacity(0, 0.3)));
+  // Half of 100 x 101 is left: he pats it, and the half says what it holds.
+  yield* syncTo('gauss', 0.3);
+  yield* fig.pose({...STAND, ...s.reachAt(yS, 'rightArm', new Vector2(SX + n * C - 10, FLOOR - 70), STAND), head: 10}, 0.3, easeInOutCubic);
   yield* syncTo('gauss', 0);
-  say(maths.gauss.line, true, 46);
   const sum = glyph(`${maths.gauss.sum}`, 34, '#15151c', {opacity: 0});
   stair.add(sum);
   sum.position(new Vector2(48 - scx + cx, FLOOR - 40 - scy));
+  s.spawn(squash(stair, 0.05, 0.2));
   s.spawn(all(popOut(dimW), popOut(dimH)));
   yield* popIn(sum);
   yield* syncTo('aha', 0);
@@ -322,7 +460,7 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   yield* syncTo('shove', 0);
   s.cam(new Vector2(fig.x() + 100, camY(MID)));
   s.zoom(MID);
-  yield* fig.face(1);
+  s.spawn(fig.face(1));
   yield* fig.pose({...STAND, torso: 18, leftShoulder: -84, leftElbow: -12, rightShoulder: -84, rightElbow: -12, leftHip: -20, rightHip: 26}, 0.3, easeOutCubic);
   yield* syncTo('thr3', 0);
   ride(stair, T, [flights.throw3]);
@@ -477,7 +615,7 @@ export function* lineAct(s: TurnStage, cast: Partial<Cast>): ThreadGenerator {
   mark.scale(() => 1 + 0.08 * Math.sin(s.time() * 6));
   // The question is tagged on the −1 mark he cannot reach.
   s.eqOn(() => new Vector2(-U, FLOOR - 40), 200);
-  s.spawn(s.eq.type(maths.askLine, 12));
+
   yield* walk(420, {steps: 3, arriveAt: at('try1') - 1.1, settle: false});
   yield* fig.face(-1);
   for (let k = 0; k < 3; k++) {
@@ -609,6 +747,6 @@ function* laugh(s: TurnStage, d: number, base = LAUGH): ThreadGenerator {
 /** The camera looks left along the negatives, then back. */
 function* camScan(s: TurnStage): ThreadGenerator {
   const c0 = s.cam();
-  yield* s.cam(new Vector2(c0.x - 220, c0.y), 0.7, easeInOutSine);
+  yield* s.cam(new Vector2(c0.x - 150, c0.y), 0.7, easeInOutSine);
   yield* s.cam(c0, 0.8, easeInOutSine);
 }

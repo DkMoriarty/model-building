@@ -153,13 +153,37 @@ def main() -> None:
     sfx("tink", "land2", gain=0.55)
     ev("place1", E["land2"] + 1.0)  # he sets his 1 down
     sfx("tink", "place1", gain=0.45)
-    ev("join", E["place1"] + 0.9)  # pushes the two together
+    # Nothing pops in. A + and an = fall too, in the wrong slots: "1 = 1 +".
+    # He fixes it by hand: picks up the =, swaps it with the + (two hands),
+    # carries the + back between the 1s, then stomps the = like a pedal and
+    # the 2 springs out into the last slot.
+    OPS_T = 0.75  # fall time of the + and =  (src: line.ts OPS_H drop, easeInCubic)
+    ev("opsLand", E["place1"] + 0.9)
+    ev("opsDrop", E["opsLand"] - OPS_T)
+    sfx("whistle", "opsDrop", length=OPS_T, gain=0.3)
+    sfx("thud", "opsLand", gain=0.6)
+    sfx("tink", "opsLand", offset=0.06, gain=0.5)
+    ev("huh", E["opsLand"] + 0.4)
+    ev("walkA", E["huh"] + 0.8)
+    ev("atA", E["walkA"] + 0.5)
+    ev("pickEq", E["atA"] + 0.45)
+    sfx("tink", "pickEq", gain=0.45)
+    ev("walkB", E["pickEq"] + 0.35)
+    ev("atB", E["walkB"] + 0.8)
+    ev("swap", E["atB"] + 0.45)
+    sfx("tink", "swap", gain=0.5)
+    sfx("thud", "swap", gain=0.35)
+    ev("walkC", E["swap"] + 0.35)
+    ev("atC", E["walkC"] + 0.8)
+    ev("putPlus", E["atC"] + 0.45)
+    sfx("tink", "putPlus", gain=0.5)
+    sfx("thud", "putPlus", gain=0.35)
+    ev("walkD", E["putPlus"] + 0.35)
+    ev("atD", E["walkD"] + 0.8)
+    ev("join", E["atD"] + 0.5)  # the stomp on the =
+    sfx("thud", "join", gain=0.6)
     sfx("ratchet", "join", gain=0.5)
-    ev("plusPop", E["join"] + 0.35)
-    sfx("pop", "plusPop", gain=0.45)
-    ev("eqPop", E["plusPop"] + 0.45)
-    sfx("pop", "eqPop", gain=0.35)
-    ev("two", E["eqPop"] + 0.6)  # P6: a hold with the result hidden, then it pops
+    ev("two", E["join"] + 0.6)  # the 2 lands in the last slot
     sfx("ding", "two", gain=0.5)
     ev("laugh1", E["two"] + 0.35)
     sfx("laugh", "laugh1", seed=2, gain=0.55)
@@ -168,6 +192,7 @@ def main() -> None:
     ev("rowUp", E["laugh1"] + 1.6)
     sfx("whoosh", "rowUp", gain=0.25)
     ev("lineIn", E["rowUp"] + 0.7)
+    sfx("thud", "lineIn", gain=0.5)  # his stomp shoots the line out
     for k in range(3):
         ev(f"tick{k}", E["lineIn"] + 0.15 * k)
         sfx("tick", f"tick{k}", gain=0.4)
@@ -187,7 +212,8 @@ def main() -> None:
     # 1.4 Gauss: 1 + 2 + ... + 100 as a staircase; a flipped copy makes 100 x 101
     G_LINE = "1 + 2 + 3 + … + 100"
     ev("gaussIn", E["ten"] + 1.8)
-    ev("stairUp", E["gaussIn"] + typed("gaussIn", G_LINE) + 0.3)
+    # He walks to the staircase's corner, crouches and grabs it at the floor ...
+    ev("stairUp", E["gaussIn"] + 1.7)  # ... and hauls it up out of the ground
     sfx("roll", "stairUp", length=1.8, gain=0.2)
     for k in range(10):
         sfx("tick", "stairUp", offset=round(0.18 * k, 2), gain=0.25)
@@ -205,12 +231,15 @@ def main() -> None:
     sfx("pop", "dims", gain=0.35)
     R_LINE = "100 · 101 = 10100"
     ev("rectLine", E["dims"] + 0.6)
-    ev("halve", E["rectLine"] + typed("rectLine", R_LINE) + 0.6)
+    sfx("thud", "dims", gain=0.35)  # he slaps its side
+    ev("halve", E["rectLine"] + 1.8)  # wind-up, then the chop
     sfx("crack", "halve", gain=0.35)
+    sfx("thud", "halve", gain=0.55)  # the chop
     ev("halfAway", E["halve"] + 0.5)
     sfx("whoosh", "halfAway", gain=0.3)
     ev("gauss", E["halfAway"] + 0.8)
     sfx("ding", "gauss", gain=0.6)
+    sfx("thud", "gauss", gain=0.3)  # he pats it
     sfx("oneup", "gauss", offset=0.1, gain=0.3)
     ev("aha", E["gauss"] + 0.5)
     sfx("laugh", "aha", seed=6, gain=0.5)
@@ -687,7 +716,7 @@ def main() -> None:
     in_swell = lambda t: any(a_ <= t <= b_ for a_, b_ in bed_swells)
     bed_roots = [(0, 55.0), (E["rootCrack"], 49.0), (E["glowBad"], 36.7), (E["roll"], 41.2), (E["iIdea"], 49.0),
                  (E["expUp"], 36.7), (E["swallow"], 41.2), (E["spiral"], 55.0), (E["lookUp5"], 55.0)]
-    impacts = ["lock", "crack", "bonk", "land", "pick", "place", "join", "plusPop", "eqPop", "two", "tick", "add", "ten", "stairDone", "lock100", "dims", "halve", "gauss", "thr", "eat", "burp", "stuck", "climb", "snap", "minus", "neg", "row", "nine", "sq", "fold", "squareUp", "geq", "try", "rage", "rootLand", "rootCrack", "iOut", "iLand", "iUp", "iSit",
+    impacts = ["lock", "crack", "bonk", "land", "pick", "place", "join", "opsLand", "pickEq", "swap", "putPlus", "two", "tick", "add", "ten", "stairDone", "lock100", "dims", "halve", "gauss", "thr", "eat", "burp", "stuck", "climb", "snap", "minus", "neg", "row", "nine", "sq", "fold", "squareUp", "geq", "try", "rage", "rootLand", "rootCrack", "iOut", "iLand", "iUp", "iSit",
                "tap", "turned", "ipow", "flopLand", "vAxis", "vTick", "grid", "iHome", "iHop", "tilt", "corner", "diag", "rootTwo", "buried", "infEye",
                "step", "collapse", "badCrack", "slam", "snapBack", "iBack", "rollStop", "eatS", "eatZ", "harm", "eatH", "half", "wallTwo", "bite", "recoil",
                "dbl", "comp", "eForged", "eatE", "blast", "knocked", "eix", "lineGone", "catch", "atI", "sp", "minusOne", "lineBack", "climbUp", "addOne",
@@ -708,7 +737,7 @@ def main() -> None:
         "musicLowpass": 4000,
         "musicDuck": [[E["bonk1"] - 0.05, E["bonk1"] + 0.6, -8], [E["crack"] - 0.05, E["crack"] + 1.2, -6], [E["stuck"] - 0.05, E["stuck"] + 0.6, -8], [E["bite"] - 0.05, E["bite"] + 0.8, -8], [E["blast"] - 0.05, E["blast"] + 1.0, -8], [E["bonk5"] - 0.05, E["bonk5"] + 0.8, -8]],
         # Silence before infinity breaks, and before the result of 1 + 1.
-        "silences": [{"from": E["hushCO"], "to": E["crack"]}, {"from": E["eqPop"] + 0.2, "to": E["two"]}, {"from": E["knocked"] + 0.8, "to": E["iToE"]}, {"from": E["hush4"], "to": E["addOne"]}, {"from": E["black"], "to": duration}],
+        "silences": [{"from": E["hushCO"], "to": E["crack"]}, {"from": E["putPlus"] + 0.2, "to": E["join"]}, {"from": E["knocked"] + 0.8, "to": E["iToE"]}, {"from": E["hush4"], "to": E["addOne"]}, {"from": E["black"], "to": duration}],
         "maths": {
             **{k: M[k] for k in ("gauss", "fold", "tries", "ipow", "w", "sqrt2", "cheat", "harmonic", "halves", "zeta", "compound", "e", "doubling", "spiral", "theta", "euler", "choke")},
             "nsp": NSP,
