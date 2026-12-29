@@ -70,7 +70,8 @@ export class Skin {
     this.nodes = {hip: fig, chest: fig.bones.chest, head: fig.bones.head, lh: fig.bones.leftFist, rh: fig.bones.rightFist, lf: fig.bones.leftFoot, rf: fig.bones.rightFoot, le: mid(fig.bones.leftFist), re: mid(fig.bones.rightFist), lk: mid(fig.bones.leftFoot), rk: mid(fig.bones.rightFoot)};
     for (const k of ['le', 're', 'lk', 'rk', 'spine']) this.lag[k] = createSignal(Vector2.zero);
     const p = (k: string) => s.at(this.nodes[k]);
-    const sc = () => Math.min(1, Math.abs(fig.scale.y()) / Math.abs(fig.scale.x() || 1));
+    const full = Math.abs(fig.scale.x());
+    const sc = () => Math.min(1, Math.abs(fig.scale.y()) / full);
     const W = strokeOf(CHUNKY) * Math.abs(fig.scale.x()) * 0.96;
     const w = () => W * Math.max(0.35, sc());
     // Every limb is one soft curve through its joint.
@@ -102,7 +103,7 @@ export class Skin {
       [() => curve(p('chest'), p('le').add(this.lag.le()), p('lh'))],
       [() => curve(p('chest'), p('re').add(this.lag.re()), p('rh'))],
     ];
-    const line = (pts: () => Vector2[], color: string, extra: number) => new Line({points: pts, stroke: color, lineWidth: () => w() + extra, lineCap: 'round', lineJoin: 'round'});
+    const line = (pts: () => Vector2[], color: string, extra: number) => new Line({points: pts, stroke: color, lineWidth: () => w() + extra * Math.max(0.45, sc()), lineCap: 'round', lineJoin: 'round'});
     const legsBack = new Node({children: [...limbs.slice(0, 3).map(([f]) => line(f, DARK, 7)), ...limbs.slice(0, 3).map(([f]) => line(f, TEAL, 0))]});
     const arms = new Node({children: [...limbs.slice(3).flatMap(([f]) => [line(f, DARK, 7), line(f, TEAL, 0)])]});
     const H = CHUNKY.H;

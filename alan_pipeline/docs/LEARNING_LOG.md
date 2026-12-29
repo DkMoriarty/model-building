@@ -178,3 +178,4 @@ a study or a mistake teaches something.
 - Build the monster out of what the heroes did: a new threat needs no introduction if the audience has already seen every piece of it.
 - A rescue only counts if leaving was possible. Give each hero one beat of nearly walking away.
 - Do not run the typecheck while the cue file is being rebuilt: it reads the old cue names.
+- An ending needs a cause the audience can see (show the inside, not a symbol of it), one face in close-up before any crowd, and a last picture that holds still.

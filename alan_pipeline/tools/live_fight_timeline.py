@@ -106,18 +106,19 @@ def main() -> None:
     ev("charge", .22, ("roll", .8, {"length": .95}), ("whistle", .3, {"length": .9})); ev("swal", .95, ("whoosh", .8)); ev("gulp9", .12, ("thud", 1.0), ("boom", .6))
     # ---- it ate them. Three. Four. Five.
     ev("hush9", .35); ev("burp", 1.0, ("oof", .5)); 
-    for k, d in enumerate([.8, .42, .34, .28, .22, .18, .16, .14, .24]):
-        ev(f"in{k+3}", d, ("tock", .6 + .04 * k), ("ratchet", .35 + .05 * k))
+    ev("lamp", .8, ("pop", .6)); ev("idea9", .75, ("blip", .6), ("shing", .4))
+    for k, d in enumerate([.42, .4, .34, .28, .22, .18, .16, .26]):
+        ev(f"in{k+4}", d, ("tock", .6 + .04 * k), ("ratchet", .35 + .05 * k), ("crack", .4 + .05 * k))
     ev("swell9", .2, ("tension", .6, {"length": .7})); ev("kaboom", .7, ("crash", 1.0), ("boom", 1.0), ("pop", 1.0), ("shatter", .4))
-    # ---- and
-    ev("landS", 1.1, ("thud", .8), oof(.8)); ev("landQ", .2, ("boing", .6), ("thud", .5)); ev("calm9", .45); ev("tiny", .4, ("blip", .5)); ev("scar", .35, ("rattle", .25)); ev("give9", .6); ev("hop9", .45, ("tock", .3)); ev("kiss", .32, ("ding", .5))
-    ev("yay", .4, ("laugh", .6, {"seed": 9}), ("pop", .6)); ev("high", 1.1, ("clang", .5), ("ding", .7), ("pop", .6)); ev("hug9", .5, ("shimmer", .4, {"length": .8})); ev("card9", .7, ("swish", .4)); ev("plus9", .5, ("ding", .9), ("pop", .6))
-    ev("ride9", 1.0, ("boing", .5)); ev("off9", .5, ("roll", .5, {"length": 1.8}), ("laugh", .5, {"seed": 4})); ev("black", 2.0, ("pop", .6))
+    # ---- all that is left of it
+    ev("landS", 1.1, ("thud", .8), oof(.8)); ev("landQ", .2, ("boing", .6), ("thud", .5)); ev("calm9", .45); ev("fists", .45, ("swish", .5)); ev("tiny", .55, ("blip", .5), ("rattle", .25)); ev("scar", .7, ("sigh", .4, {"length": .6})); ev("give9", .7, ("swish", .2)); ev("hop9", .5, ("tock", .3)); ev("kiss", .15, ("ding", .6))
+    ev("yay", .75, ("laugh", .6, {"seed": 9}), ("pop", .6)); ev("hug9", 1.2, ("shimmer", .4, {"length": .8})); ev("heart9", .6, ("whoosh", .5), ("shimmer", .5, {"length": 1.0}))
+    ev("card9", 1.15, ("swish", .4)); ev("plus9", .55, ("ding", .9), ("pop", .6)); ev("end9", .8, ("ding", .7)); ev("black", 2.1)
     dur = round(E["black"] + .8, 1)
 
     pairs = [("open", "cTrip"), ("cDown", "cBlack"), ("drop", "bonk"), ("dust", "back"), ("mad", "st4"), ("huh1", "fling"), ("guard", "w1"), ("w2", "catch"), ("twirl", "snap1"),
              ("join", "bite"), ("rn1", "off"), ("grab", "jam"), ("punch", "butt2"), ("smirk", "tm1"), ("tm2", "chop4"), ("hop4", "box"), ("upW", "chop5"), ("pr1", "chop6"), ("rage", "last"), ("gulp2", "flat"),
-             ("onTop", "flung"), ("g1", "g3"), ("chase", "trip"), ("down", "wedge"), ("ps1", "ps3"), ("rumb", "roar"), ("snatch", "ram"), ("seize", "crush3"), ("dash9", "slice"), ("spit", "bl3"), ("spit2", "eyeh"), ("charge", "swal"), ("in3", "kaboom")]
+             ("onTop", "flung"), ("g1", "g3"), ("chase", "trip"), ("down", "wedge"), ("ps1", "ps3"), ("rumb", "roar"), ("snatch", "ram"), ("seize", "crush3"), ("dash9", "slice"), ("spit", "bl3"), ("spit2", "eyeh"), ("charge", "swal"), ("in4", "kaboom")]
     sw = [(E[a], E[b]) for a, b in pairs]
     for (a, b), (c, _) in zip(sw, sw[1:]):
         assert a < b <= c, (a, b, c)
@@ -126,7 +127,7 @@ def main() -> None:
     story = {
         "title": "Spark vs Geometry: the fight", "bpm": 100, "sampleRate": 48000, "duration": dur, "voices": {}, "lines": [], "events": E, "sfx": S,
         "music": [{"section": "hush", "from": 0, "to": dur}],
-        "bed": {"swells": sw, "roots": [(0, 41.2), (E["title"], 55.0), (E["stand1"], 49.0), (E["join"], 46.2), (E["tri"], 41.2), (E["zen"], 49.0), (E["rage"], 55.0), (E["nudge"], 41.2), (E["chase"], 36.7), (E["rumb"], 32.7), (E["bump"], 49.0), (E["in3"], 41.2), (E["kaboom"], 65.4)], "accents": acc},
+        "bed": {"swells": sw, "roots": [(0, 41.2), (E["title"], 55.0), (E["stand1"], 49.0), (E["join"], 46.2), (E["tri"], 41.2), (E["zen"], 49.0), (E["rage"], 55.0), (E["nudge"], 41.2), (E["chase"], 36.7), (E["rumb"], 32.7), (E["bump"], 49.0), (E["lamp"], 41.2), (E["kaboom"], 65.4)], "accents": acc},
         "musicGain": 2.2, "musicLowpass": 4000,
         "musicDuck": [[E[k] - .04, E[k] + .5, -8] for k in ("bonk", "st4", "catch", "bite", "jam", "chop4", "wedge", "ram", "slice", "bump", "kaboom")],
         "silences": [{"from": E["cBlack"] + .4, "to": E["title"]}, {"from": E["wedge"] + .6, "to": E["ps1"]}, {"from": E["bow2"] + .1, "to": E["nudge"]}, {"from": E["gulp9"] + .5, "to": E["burp"]}],

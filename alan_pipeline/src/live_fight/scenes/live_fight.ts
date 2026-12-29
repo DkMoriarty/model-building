@@ -24,7 +24,6 @@ export default makeScene2D(function* (view) {
       [at('sky'), at('skyL'), 'bitten, straight up'],
       [at('chase'), at('wedge'), 'the chase'],
       [at('swal') - 0.4, at('kaboom') + 0.1, 'inside the monster'],
-      [at('off9') + 0.9, duration, 'they ride out of the film'],
     ], 1.8),
   );
   const foe = new Foe(s.props);
@@ -60,7 +59,7 @@ const MOODS: [Cue, Mood][] = [
   ['onTop', 'happy'], ['faster', 'wide'], ['butt3', 'x'], ['g1', 'dot'], ['g2', 'wide'], ['trip', 'x'], ['down', 'wide'], ['wedge', 'shut'], ['peek', 'dot'], ['ps1', 'wide'], ['ha4', 'happy'],
   ['rumb', 'dot'], ['rumb2', 'wide'], ['rise1', 'wide'], ['roar', 'shut'], ['glance', 'wide'], ['yell', 'x'], ['snatch', 'x'], ['hoist', 'wide'], ['ram', 'x'], ['sure', 'cute'], ['seize', 'wide'], ['fall9', 'x'], ['crush1', 'wide'], ['flee', 'wide'],
   ['stop9', 'shut'], ['halt9', 'cute'], ['pick9', 'mad'], ['face9', 'cute'], ['bump', 'happy'], ['glare', 'mad'], ['box9', 'shut'], ['bl2', 'dot'], ['bat9', 'mad'], ['eyeh', 'happy'], ['wheel9', 'mad'],
-  ['kaboom', 'x'], ['landS', 'dizzy'], ['calm9', 'dot'], ['tiny', 'wide'], ['scar', 'cute'], ['kiss', 'happy'],
+  ['lamp', 'shut'], ['idea9', 'mad'], ['kaboom', 'x'], ['landS', 'dizzy'], ['calm9', 'dot'], ['fists', 'mad'], ['scar', 'cute'], ['kiss', 'happy'],
 ];
 function* feel(skin: Skin): ThreadGenerator {
   for (const [c, m] of [...MOODS].sort((a, b) => at(a[0]) - at(b[0]))) {

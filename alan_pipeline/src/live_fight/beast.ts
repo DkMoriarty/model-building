@@ -2,7 +2,7 @@ import {Circle, Line, Node} from '@motion-canvas/2d';
 import {createSignal, SimpleSignal, Vector2, Vector2Signal} from '@motion-canvas/core';
 import {FLOOR, TurnStage} from '../first_turn/world';
 import {HEAT, pip, Pip, pol} from './foe';
-import {clock, DARK, digit, eye} from './live';
+import {clock, DARK, eye} from './live';
 
 /**
  * Every corner Spark cut off, back as one thing. A dark body wearing the
@@ -46,9 +46,8 @@ export class Beast {
   public readonly lid = createSignal(1);
   /** The eye that takes the hit. */
   public readonly ouch = createSignal(0);
-  public readonly belly = createSignal('');
-  public readonly bellyCol = createSignal('#ffd23f');
-  public readonly bellySq = createSignal(0);
+  /** 1 = we can see into its stomach. */
+  public readonly lamp = createSignal(0);
   /** All the scraps jump for joy. */
   public readonly cheer = createSignal(0);
   public readonly shards: Shard[] = [];
@@ -154,12 +153,6 @@ export class Beast {
         return [at(u - 0.44 / n), at(u + 0.44 / n), at(u).add(v2(0, h))];
       },
     }));
-    const bel = new Node({
-      y: 165,
-      opacity: () => (this.belly() ? 1 : 0),
-      scale: () => v2(1.35 * (1 + this.bellySq()), 1.35 * (1 - this.bellySq())),
-      children: [new Circle({size: 150, fill: () => this.bellyCol(), opacity: 0.22}), new Circle({size: 118, fill: () => this.bellyCol(), opacity: 0.25}), digit(() => this.belly(), () => this.bellyCol(), {look: () => v2(0, 0), lid: () => 0, mad: () => 1, mouth: () => 0.6})],
-    });
     root.moveToTop();
     const face = new Node({
       opacity: here,
@@ -167,13 +160,15 @@ export class Beast {
       rotation: () => this.lean() * 0.6,
       scale: () => v2(this.g() * this.swell() * (1 + this.sq()), this.g() * this.swell() * (1 - this.sq())),
       children: [
+        new Node({y: () => -52 * this.lamp(), children: [
         new Line({closed: true, points: () => [...mouth(true), ...mouth(false).reverse()], fill: '#3a0716', stroke: LIME, lineWidth: 9, lineJoin: 'round'}),
         ...teeth(true, 9),
         ...teeth(false, 8),
-        new Node({position: [-84, -86], children: [eye(58, () => LIME, look, () => Math.max(lid(), this.ouch()), () => this.mad(), -1), new Circle({size: 126, fill: '#ff3b5c', opacity: () => 0.42 * this.ouch()})]}),
-        new Node({position: [70, -98], children: [eye(44, () => LIME, look, lid, () => this.mad(), 1)]}),
-        new Node({position: [-2, -178], children: [eye(22, () => LIME, look, lid, () => 0, 1)]}),
-        bel,
+        ]}),
+        new Node({position: () => v2(-84, -86 - 34 * this.lamp()), children: [eye(58, () => LIME, look, () => Math.max(lid(), this.ouch()), () => this.mad(), -1), new Circle({size: 126, fill: '#ff3b5c', opacity: () => 0.42 * this.ouch()})]}),
+        new Node({position: () => v2(70, -98 - 34 * this.lamp()), children: [eye(44, () => LIME, look, lid, () => this.mad(), 1)]}),
+        new Node({position: () => v2(-2, -178 - 28 * this.lamp()), children: [eye(22, () => LIME, look, lid, () => 0, 1)]}),
+        new Circle({y: 142, size: 224, fill: '#4a1238', stroke: LIME, lineWidth: 8, scale: () => this.lamp(), opacity: () => (this.lamp() > 0.02 ? 1 : 0), children: [new Circle({size: 170, fill: '#7a2350', opacity: 0.6})]}),
       ],
     });
     // Body first, scraps next, face last.
@@ -183,6 +178,10 @@ export class Beast {
   /** It leans from the floor up. */
   public sway(y: number): number {
     return Math.tan((this.lean() * Math.PI) / 180) * (FLOOR - y);
+  }
+  /** The middle of its stomach, and how wide it is. */
+  public stomach(): {c: Vector2; r: number} {
+    return {c: this.pos().add(v2(0, 142 * this.swell())), r: 112 * this.swell()};
   }
   public mouthAt(): Vector2 {
     return this.pos().add(v2(this.sway(this.pos().y), (64 + 58 * this.open()) * this.g() * this.swell()));
