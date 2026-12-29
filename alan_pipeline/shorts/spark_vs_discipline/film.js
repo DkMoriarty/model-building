@@ -41,7 +41,7 @@ function makeSim(C) {
     p: {...P.lie}, x: 610, j: 0, up: LH, off: 0, f: -1, mood: 'shut', run: 0, tread: 0, phase: 0, vx: 0, shake: 0, zz: 1, hide: 0, legs: 0,
     q: 0, qv: 0, hl: [0, 0], hv: [0, 0], cap: [0, 0], capv: [0, 0],
     d: [...WORD].map(() => ({sy: 1, sv: 0, r: 0, rv: 0, y: 0, yv: 0})), L: [...WORD].map(() => ({x: 0, y: 0, r: 0, lit: 1})),
-    sofa: {on: 0, x: 205, y: 0, mouth: 0, mad: 0, r: 0, sq: 1, sv: 0}, spin: 0, spinX: 215, spinY: 0, waves: [], fx: [], cam: 0, camv: 0, tw: new Map(),
+    sofa: {on: 0, s: 1, x: 205, y: 0, mouth: 0, mad: 0, r: 0, sq: 1, sv: 0}, spin: 0, spinX: 215, spinY: 0, waves: [], fx: [], cam: 0, camv: 0, tw: new Map(),
   };
   const ev = [], later = [], ids = new Map();
   const at = (t, f) => ev.push({t, f}), at2 = (dt, f) => later.push({t: s.t + dt, f});
@@ -75,9 +75,13 @@ function makeSim(C) {
   // ------------------------------------------------ day one: he goes straight back to bed
   const punch = (h, side) => { LINE.concat(5).forEach(i => { tw(s.L[i], 'y', -150, .07, E.out); at2(.09, () => tw(s.L[i], 'y', 0, .2, E.io)); s.d[i].sv += 5; }); jump(h, side); s.camv = -500; pose('air', .12); s.mood = 'shut'; fx('burst', {x: HOME - 40, y: FLOOR - LH - 90, d: .28}); };
   at(C.lie1, () => { pose('lie', .22, E.in); s.mood = 'shut'; }); at(C.lie1 + .22, () => { s.qv += 3; s.zz = 1; });
-  at(C.punch1, () => { s.zz = 0; punch(230, C.land1 - C.punch1); shout('UP!'); });
-  at(C.land1 - .12, () => pose('lie', .12, E.in)); at(C.land1 + .02, () => { s.zz = 1; });
-  at(C.punch2, () => { s.zz = 0; punch(360, C.land2 - C.punch2); shout('UP!!', {s: 1.25}); });
+  at(C.hey, () => { shout('HEY!'); s.d[SG].rv += 60; });
+  at(C.snooze - .2, () => pose('lie', .12, E.out, {lhx: -118, lhy: 78, head: 6}));
+  at(C.snooze - .06, () => pose('lie', .06, E.in, {lhx: -122, lhy: -46}));
+  at(C.snooze, () => { tw(s, 'grow', .5, .07, E.out); tw(s, 'mad', 0, .06); fx('burst', {x: LX[SG], y: FLOOR - LH + 40, d: .28}); s.camv = 400; words('5 more minutes'); s.fx = s.fx.filter(e => e.kind !== 'shout'); });
+  at(C.snooze + .25, () => tw(s, 'gx', -1, .15)); at(C.snooze + .48, () => tw(s, 'gx', 1, .12));
+  at(C.rise, () => { tw(s, 'grow', 1.12, .16, E.back); tw(s, 'mad', 1, .1); all(i => ({yv: i === SG ? 0 : -240})); pose('lie', .14); });
+  at(C.punch2, () => { s.zz = 0; day(1); tw(s, 'grow', 1, .2); punch(360, C.land2 - C.punch2); shout('UP!!', {s: 1.25}); });
   at(C.punch2 + .2, () => { s.mood = 'wide'; pose('star', .15); face(1); });
   at(C.land2 - .08, () => pose('stand', .1));
 
@@ -90,6 +94,13 @@ function makeSim(C) {
   at(C.again1, () => { shout('AGAIN.'); day(2); tw(s, 'x', HOME, .16); go(); jump(50, .16); });
   at(C.jump2 - .1, () => { s.run = 0; pose('hurdle', .1); jump(190, .34); s.mood = 'happy'; }); at(C.jump2 + .24, go);
   at(C.hit2, trip);
+  at(C.hope - .16, () => { pose('stand', .16, E.back); s.mood = 'happy'; face(-1); tw(s, 'x', HOME, .16); });
+  at(C.hope, () => { fx('shout', {ch: 'DAY 100?', d: .75, x: 650, y: 262, s: .9, c: MINT}); pose('star', .12, E.back, {lfh: 0, rfh: 0}); words('day 100?'); });
+  at(C.hope + .3, () => { tw(s, 'mad', .9, .1); });
+  at(C.nope, () => { shout('DAY 2.', {d: .6}); day(2); pose('stand', .2); s.mood = 'dot'; });
+  at(C.laugh, () => { s.joy = 1; s.mood = 'half'; pose('pant', .3); });
+  for (let k = 0; k < 5; k++) at(C.laugh + k * .14, () => { all(i => ({yv: (i + k) % 3 ? -230 : -560, sv: -1.4})); if (k < 4) fx('shout', {ch: 'HA', d: .42, x: [110, 270, 430, 180][k], y: [600, 470, 560, 520][k], s: 1, c: '#fff'}); });
+  at(C.laughEnd, () => { s.joy = 0; });
   at(C.again2, () => { shout('AGAIN!', {s: 1.2}); day(3); pose('pant', .2, E.back); tw(s, 'x', HOME, .2); s.mood = 'half'; fx('sweat', {d: 1.1}); });
 
   // ------------------------------------------------ the sofa
@@ -107,6 +118,8 @@ function makeSim(C) {
   at(C.gulp, () => { s.hide = 1; s.legs = 1; tw(so, 'mouth', .3, .07, E.in); so.sv -= 9; s.camv = 600; words('GULP'); fx('burst', {x: 205, y: FLOOR - LH - 110, d: .28}); });
   at(C.gulp + .25, () => { tw(s, 'mad', 0, .1); });
 
+  at(C.burp - .12, () => { so.sv -= 6; });
+  at(C.burp, () => { so.sv += 9; tw(so, 'mouth', .75, .07, E.out); at2(.3, () => tw(so, 'mouth', .3, .12)); fx('shout', {ch: 'BURP', d: .55, x: 455, y: 500, s: .95, c: '#ffc3f0'}); words('excuse me'); s.camv = 260; });
   // ------------------------------------------------ LINE
   at(C.line, () => { light(LINE); color(TEAL); tw(s, 'slp', 0, .12); words('throw a LINE!'); LINE.forEach((i, k) => { s.d[i].sv += 7; }); shout('LINE!', {s: 1.1, c: '#7ff0e2'}); });
   LINE.forEach((i, k) => at(C.chain + k * .045, () => { const l = s.L[i]; tw(l, 'x', 352 + k * 92 - LX[i], .28, E.io); tw(l, 'y', -LH - 118 - 8 * k, .28, E.back); tw(l, 'r', -8 + k * 5, .28); }));
@@ -127,6 +140,11 @@ function makeSim(C) {
   at(C.home - .1, () => { tw(s, 'spinX', 215, .3, E.io); tw(s, 'spinY', 0, .34, E.in); tw(s, 'spin', 0, .34, E.in); });
   at(C.home + .24, () => { light(ALL); color(RED); tw(s, 'mad', 0, .1); DISC.forEach(i => { s.d[i].sv -= 6; }); s.camv = 400; all(i => ({yv: i > 3 ? -260 : 0})); words('…'); tw(s, 'gx', 1, .1); });
 
+  at(C.sad, () => { pose('flop', .26, E.in, {head: 34, lean: -22}); s.mood = 'half'; day(0); });
+  at(C.sad + .26, () => { s.qv += 2.5; });
+  at(C.ask - .1, () => { tw(s, 'gx', 1, .1); });
+  at(C.ask, () => { fx('shout', {ch: 'again?', d: .8, x: LX[SG], y: FLOOR - LH - 130, s: .72, c: '#ffd9d0'}); s.d[SG].sv += 2; words('you fell. so what?'); });
+  at(C.ask + .3, () => { pose('flop', .2, E.out, {head: -16, lean: -18}); s.mood = 'dot'; });
   // ------------------------------------------------ his turn to say it
   at(C.again3 - .1, () => { pose('shout', .1); s.mood = 'mad'; });
   at(C.again3, () => { fx('shout', {ch: 'AGAIN!', d: .6, x: 590, y: 250, s: 1.35, c: MINT}); s.camv = 500; s.d[SG].yv -= 520; words("that's the spirit"); });
@@ -135,20 +153,25 @@ function makeSim(C) {
   C.jumps.forEach((t, i) => { wave(t + .1, 120 + i * 16, .8 - i * .07); at(t - .06, () => { s.run = 0; pose('hurdle', .08); jump(200 + i * 20, .32); s.mood = i > 1 ? 'happy' : 'mad'; day(C.days[i]); }); at(t + .26, () => { if (i < C.jumps.length - 1 || true) { s.run = 1; s.tread = 1; } }); });
   at(C.leap, () => { s.run = s.tread = 0; s.tw.delete(id(s) + 'sun'); s.sun = -1; s.sky = 0; pose('star', .15); s.mood = 'happy'; tw(s, 'x', 600, C.top - C.leap, E.lin); jump(330, C.top - C.leap); ALL.forEach(i => { tw(s.L[i], 'y', -70, .1, E.out); at2(.12, () => tw(s.L[i], 'y', 0, .2)); }); });
   at(C.top, () => { s.cD = 0; color(GOLD); day(100); s.camv = 1100; fx('confetti', {d: 2.4, n: 90}); fx('ring', {d: .5, x: 600, y: FLOOR - LH - 40}); all(i => ({yv: -500 - 60 * (i % 3), sv: 5})); s.joy = 1; jump(120, .4); shout('YES!', {s: 1.35, c: '#ffe08a', d: .6}); });
-  at(C.salute, () => { s.joy = 0; tw(s, 'mad', 0, .1); pose('salute', .12, E.back); s.mood = 'dot'; face(-1); [1, 7].forEach(i => s.d[i].yv -= 420); s.d[SG].sv += 6; fx('tear', {d: 1.1}); });
+  at(C.salute, () => { s.joy = 0; tw(s, 'mad', 0, .1); pose('salute', .12, E.back); s.mood = 'dot'; face(-1); words("I'm NOT crying"); [1, 7].forEach(i => s.d[i].yv -= 420); s.d[SG].sv += 6; fx('tear', {d: 1.3}); });
   at(C.give, () => { s.capAt = s.t; tw(s, 'capX', 0, .32, E.io); });
   at(C.give + .32, () => { s.qv += 3; s.mood = 'happy'; s.joy = 1; pose('star', .12); jump(90, .3); all(i => ({yv: -340 - 40 * (i % 2)})); });
   at(C.give + .66, () => pose('stand', .15));
-  at(C.rest, () => { s.joy = 0; shout('REST DAY.', {s: .95, d: .62, x: 285}); words('rest day'); s.mood = 'dot'; });
-  at(C.slump, () => { s.wake = 0; tw(s, 'slp', 1, .22, E.in); color(SLEEP); s.mood = 'half'; pose('groggy', .15); });
+  at(C.msg, () => { s.msg = 1; s.dayAt = s.t; });
+  at(C.rest, () => { s.msg = 0; s.joy = 0; shout('REST DAY.', {s: .95, d: .62, x: 285}); words('rest day'); s.mood = 'dot'; });
+  at(C.slump, () => { s.wake = 0; tw(s, 'gx', 0, .1); tw(s, 'slp', 1, .22, E.in); color(SLEEP); s.mood = 'half'; pose('groggy', .15); });
   at(C.slump + .22, () => { all(i => ({sv: -4, rv: (i % 2 ? 30 : -30)})); s.camv = 420; });
   at(C.flop - .16, () => { pose('lie', .26, E.in); s.mood = 'shut'; tw(s, 'x', 610, .26); }); at(C.flop + .1, () => { s.qv += 4; s.zz = 1; s.camv += 260; });
+  // one last visitor. he says no in his sleep
+  at(C.mini, () => { Object.assign(so, {on: 1, s: .46, x: -90, y: 0, r: 0, mouth: 0, mad: 0, sq: 1, sv: 0}); tw(so, 'x', 128, .34, E.lin); tw(so, 'y', -90, .11, E.out); at2(.11, () => tw(so, 'y', 0, .1, E.in)); at2(.22, () => tw(so, 'y', -70, .07, E.out)); at2(.3, () => tw(so, 'y', 0, .06, E.in)); at2(.36, () => { so.sv -= 4; words('skip tomorrow?'); }); });
+  at(C.no2, () => { shout('NO.', {s: .95, d: .5}); [0, 1].forEach(i => { tw(s.L[i], 'y', -130, .07, E.out); at2(.1, () => tw(s.L[i], 'y', 0, .24, E.io)); }); tw(so, 'x', -260, .38, E.lin); tw(so, 'y', -560, .38, E.out); tw(so, 'r', -260, .38, E.lin); fx('burst', {x: 120, y: FLOOR - LH - 70, d: .28}); s.camv = -400; });
+  at(C.no2 + .4, () => { so.on = 0; }); at(C.shut, () => words('rest day'));
   ev.forEach((e, i) => e.i = i); ev.sort((a, b) => a.t - b.t || a.i - b.i);
 
-  let n = 0, px = s.x, pu = LH; const dt = 1 / 60;
+  let n = 0, px = s.x, pu = LH; const dt = C.rate / 60;
   s.waveAt = x => { let y = 0; for (const w of s.waves) { const u = (s.t - w.t0) / w.d; if (u > -.1 && u < 1.1) y += w.h * Math.exp(-(((x - (980 - 1080 * u)) / 62) ** 2)); } return y; };
   s.step = () => {
-    s.t = (s.fr = (s.fr ?? -1) + 1) / 60;
+    s.t = (s.fr = (s.fr ?? -1) + 1) / 60 * C.rate;
     while (n < ev.length && ev[n].t <= s.t + 1e-6) ev[n++].f();
     for (let i = 0; i < later.length; i++) if (later[i].t <= s.t + 1e-6) { later.splice(i--, 1)[0].f(); }
     for (const [k, w] of s.tw) { const u = cl((s.t - w.t0) / w.d); w.o[w.k] = mix(w.a, w.b, w.e(u)); if (u >= 1) s.tw.delete(k); }
@@ -210,7 +233,7 @@ function cap() { // peaked cap, sits with its band on 0,0
 }
 const bossTop = s => { const l = s.L[SG], d = s.d[SG]; return [LX[SG] + l.x, FLOOR - LH * d.sy * s.grow + d.y + l.y - s.waveAt(LX[SG]) + 6]; };
 function letter(s, i) {
-  const l = s.L[i], d = s.d[i], T = s.t, spinning = s.spin > .001 && i < 4, z = s.slp, br = 1 - .06 * z + z * .014 * Math.sin(T * Math.PI * 20 / 20.6 + i * .7);
+  const l = s.L[i], d = s.d[i], T = s.t, spinning = s.spin > .001 && i < 4, z = s.slp, br = 1 - .06 * z + z * .014 * Math.sin(T * Math.PI * 30 / 29.34 + i * .7);
   c.save(); c.globalAlpha = l.lit;
   if (spinning) { // the four letters of DISC, going round
     const a = -T * 21 + i * Math.PI / 2, R = 74, u = s.spin, cx = s.spinX, cy = FLOOR + s.spinY - LH / 2; c.translate(mix(LX[i], cx + Math.cos(a) * R, u), mix(FLOOR - LH / 2, cy + Math.sin(a) * R, u)); c.rotate((a + Math.PI / 2) * u); c.scale(mix(1, .72, u), mix(1, .6, u)); c.translate(0, LH / 2);
@@ -228,7 +251,7 @@ function word(s, front) {
 }
 function sofa(s) {
   const o = s.sofa; if (!o.on) return; const T = s.t, m = o.mouth, col = o.mad > 1.5 ? '#c0439b' : '#a56be8', lt = o.mad > 1.5 ? '#e06cc0' : '#c08cff';
-  c.save(); c.translate(o.x, FLOOR - LH + o.y); c.rotate(o.r * RAD); c.scale(1 / Math.sqrt(cl(o.sq, .5, 1.6)), cl(o.sq, .5, 1.6));
+  c.save(); c.translate(o.x, FLOOR - LH + o.y); c.rotate(o.r * RAD); c.scale(o.s, o.s); c.scale(1 / Math.sqrt(cl(o.sq, .5, 1.6)), cl(o.sq, .5, 1.6));
   const box = (x, y, w, h, r, f) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.strokeStyle = DARK; c.lineWidth = 12; c.stroke(); c.fillStyle = f; c.fill(); };
   for (const x of [-120, 104]) box(x, -20, 18, 20, 5, '#5a3410');
   const L = 96 * m; // the back lifts like a jaw
@@ -319,7 +342,7 @@ function effects(s, over) {
 }
 
 
-function zs(s) { if (!s.zz) return; const h = s.hd; for (let k = 0; k < 3; k++) { const q = (s.t * 10 / 10.3 * .5 + k / 3) % 1; c.save(); c.globalAlpha = Math.sin(Math.PI * q) * .95; c.translate(h[0] - 10 + 60 * q + 12 * Math.sin(q * 7), h[1] - 88 - 190 * q); c.rotate(-.12); c.font = `900 ${28 + 44 * q}px "Liberation Sans"`; c.fillStyle = '#c9d2ff'; c.fillText('z', 0, 0); c.restore(); } }
+function zs(s) { if (!s.zz) return; const h = s.hd; for (let k = 0; k < 3; k++) { const q = (s.t * 14 / 29.34 + k / 3) % 1; c.save(); c.globalAlpha = Math.sin(Math.PI * q) * .95; c.translate(h[0] - 10 + 60 * q + 12 * Math.sin(q * 7), h[1] - 88 - 190 * q); c.rotate(-.12); c.font = `900 ${28 + 44 * q}px "Liberation Sans"`; c.fillStyle = '#c9d2ff'; c.fillText('z', 0, 0); c.restore(); } }
 function icon(s) { // the streak: a flame that grows with the days
   const T = s.t, on = s.day > 0 && s.slp < .5, k = on ? .8 + .32 * Math.min(1, s.day / 100) + .25 * Math.max(0, 1 - (T - s.dayAt) / .2) : .72; c.save(); c.translate(SW / 2, 214); c.scale(k, k);
   const fl = (w, h, sw) => { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-w * 1.25, 0, -w * 1.15, -h * .5, -w * .42, -h * .66); c.bezierCurveTo(-w * .4, -h * .45, -w * .1, -h * .5, sw, -h); c.bezierCurveTo(w * .35, -h * .7, w * 1.4, -h * .4, 0, 0); c.closePath(); }, sw = 8 * Math.sin(T * 9);
@@ -357,7 +380,7 @@ function draw(s, C) {
   icon(s); word(s, 0); sofa(s); effects(sub(e => front.includes(e.kind))); spark(s); word(s, 1); if (s.capX >= .01) flyingCap(s); zs(s); effects(sub(e => !front.includes(e.kind)));
   // caption, and the count
   c.font = '700 56px "Liberation Sans"'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; let x = SW / 2 - 342; for (const [t, col, a] of [['SPARK ', '#fff', 1], ['vs. ', TEAL, 1], ...[...WORD].map((ch, i) => [ch, s.col, s.L[i].lit])]) { c.globalAlpha = a; c.fillStyle = col; c.fillText(t, x, FLOOR + 116); x += c.measureText(t).width; } c.globalAlpha = 1;
-  { const u = E.back(cl((s.t - s.dayAt) / .16)), big = /^DAY/.test(s.line2); c.save(); c.translate(SW / 2, FLOOR + 214); c.scale(mix(.6, 1, u), mix(.6, 1, u)); c.textAlign = 'center'; c.font = big ? '400 84px Anton' : '700 48px "Liberation Sans"'; c.fillStyle = s.day >= 100 && big ? GOLD : big ? '#fff' : '#b9c3f2'; c.fillText(s.line2, 0, big ? 12 : 0); c.restore(); }
+  { const u = E.back(cl((s.t - s.dayAt) / .16)), big = /^DAY/.test(s.line2); c.save(); if (s.msg) { const v = E.back(cl((s.t - s.dayAt - .7) / .18)); c.textAlign = 'center'; c.font = '700 50px "Liberation Sans"'; c.fillStyle = '#fff'; c.globalAlpha = cl(u); c.fillText("You don't have to be perfect.", SW / 2, FLOOR + 206); c.globalAlpha = cl(v); c.translate(SW / 2, FLOOR + 316); c.scale(mix(.6, 1, v), mix(.6, 1, v)); c.font = '400 84px Anton'; c.fillStyle = GOLD; c.fillText('JUST GET UP AGAIN.', 0, 0); c.restore(); c.save(); c.globalAlpha = 0; } c.translate(SW / 2, FLOOR + 214); c.scale(mix(.6, 1, u), mix(.6, 1, u)); c.textAlign = 'center'; c.font = big ? '400 84px Anton' : '700 48px "Liberation Sans"'; c.fillStyle = s.day >= 100 && big ? GOLD : big ? '#fff' : '#b9c3f2'; c.fillText(s.line2, 0, big ? 12 : 0); c.restore(); }
   c.restore();
   // the editor
   if (s.tool > .01) {

@@ -7,8 +7,9 @@ D = Path(__file__).parent
 C = json.loads((D / "cues.json").read_text()); SR = 48000; N = int(C["T"] * SR); rng = np.random.default_rng(10)
 L, Rr = np.zeros(N + SR * 4), np.zeros(N + SR * 4)
 tt = lambda d: np.arange(int(d * SR)) / SR
+RATE = C["rate"]  # the picture runs a little slower than its cue sheet
 def put(t, x, g=1.0, pan=0.0):
-    i = int(t * SR); a = (pan + 1) * np.pi / 4
+    i = int(t / RATE * SR); a = (pan + 1) * np.pi / 4
     L[i:i + len(x)] += x * g * np.cos(a) * 1.41; Rr[i:i + len(x)] += x * g * np.sin(a) * 1.41
 def band(x, lo, hi):
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); X *= 1 / (1 + (lo / np.maximum(f, 1)) ** 6) / (1 + (f / hi) ** 6); return np.fft.irfft(X, len(x))
@@ -61,7 +62,7 @@ def march(t0, t1, root, gap, g=1, rise=0, up=0):  # drums, bass and a little bra
 lull = [(0, 76), (.3, 76), (.6, 79)]                      # Brahms' lullaby, public domain
 for t, m in lull: put(t, box(m), .13, .2)
 put(.02, snore(1.0), .2, .1)
-x = glide(120, 620, C["drop"] - C["grow"], 1.3, (1, .5, .3, .15)); u = np.linspace(0, 1, len(x)); put(C["grow"], x * (.55 + .45*np.sin(2*np.pi*(7 + 9*u)*np.arange(len(x))/SR)) * np.minimum(1, u*9) * (1 - np.maximum(0, u - .96)/.04), .14)
+x = glide(120, 620, (C["drop"] - C["grow"]) / RATE, 1.3, (1, .5, .3, .15)); u = np.linspace(0, 1, len(x)); put(C["grow"], x * (.55 + .45*np.sin(2*np.pi*(7 + 9*u)*np.arange(len(x))/SR)) * np.minimum(1, u*9) * (1 - np.maximum(0, u - .96)/.04), .14)
 put(C["drop"], slide(1500, 240, .17), .2); put(C["drop"] + .16, boom(1, .7), .7); q = tt(.5); put(C["drop"] + .17, ad(np.sin(2*np.pi*(170*q + 9*np.sin(2*np.pi*13*q)/13)), .002, 6), .25)
 put(C["land"], slap(), .55, .4); put(C["land"], thud(), .6, .4)
 put(C["cap"], whoosh(.3, 500, 3500), .22); put(C["cap"] + .28, tick(0), .6); put(C["cap"] + .28, step(), .6)
@@ -69,16 +70,25 @@ def UP(t, f=190, d=.24, g=.55): put(t, bark(f, d), g); put(t, snare(), .4)
 put(C["up1"] - .02, whistle(.26), .13); UP(C["up1"], 210, .3); put(C["up1"], boom(.9, .5), .5); put(C["up1"] + .36, step(), .7, .4)
 for k in range(5): put(C["up1"] + .3 + k * .075, snare(.7), .1 + .04 * k)
 put(C["lie1"] - .1, voice(330, 190, .34, (480, 950)), .22, .4); put(C["lie1"] + .22, thud(), .5, .4); put(C["lie1"] + .24, snore(.3), .2, .4)
-for t, f, l, g in ((C["punch1"], 200, C["land1"], 1), (C["punch2"], 240, C["land2"], 1.25)):
-    UP(t, f); put(t, boom(g, .5, 170, 55), .7, .4); put(t + .03, slide(400, 400 + 700 * g, (l - t) * .45), .15, .4); put(t + .03 + (l - t) * .5, slide(400 + 700 * g, 380, (l - t) * .42), .12, .4)
-put(C["land1"], slap(.7), .5, .4); put(C["land1"] + .02, snore(.25), .18, .4); put(C["land2"], step(), .8, .4)
+UP(C["hey"], 215, .22)
+put(C["snooze"] - .14, whoosh(.18), .2, .1); put(C["snooze"], slap(), .8); put(C["snooze"], ad(glide(620, 150, .24, .6), .002, 9), .4); put(C["snooze"] + .1, box(88, .5), .16); put(C["snooze"] + .3, snore(.6), .24, .4)
+for dt in (.25, .48): put(C["snooze"] + dt, pop(700), .14)
+put(C["rise"], creak(150, .3), .22); put(C["rise"], ad(glide(160, 520, .2), .003, 9), .35); put(C["rise"] + .05, voice(150, 260, .3, (500, 1000)), .4)
+for t, f, l, g in ((C["punch2"], 240, C["land2"], 1.25),):
+    UP(t, f); put(t, boom(g, .5, 170, 55), .7, .4); put(t + .03, slide(400, 1300, (l - t) * .5), .15, .4); put(t + .03 + (l - t) * .5, slide(1300, 380, (l - t) * .5), .12, .4)
+put(C["land2"], step(), .8, .4)
 # ------------------------------------------------ run, fall, again
 march(C["run"], C["hit1"], 45, .1125, .9); march(C["again1"] + .1, C["hit2"], 46, .1, .9)
 for t in (C["hit1"], C["hit2"]):
     put(t, slap(), .8, .4); put(t, boom(.8, .4), .5, .3); put(t + .04, slide(520, 900, .16), .14, .3); put(t + .2, slide(900, 260, .2), .14, .2); put(t + .42, thud(), .7, .2)
     for k in range(4): put(t + .46 + k * .07, box(91 + (k % 2) * 3, .25), .07, .3)
 put(C["jump2"] - .1, whoosh(.3), .25, .4); put(C["jump2"] - .08, slide(400, 900, .14), .12, .4)
-UP(C["again1"], 190, .2); UP(C["again1"] + .14, 170, .16, .4); UP(C["again2"], 215, .22, .6); UP(C["again2"] + .15, 190, .18, .5)
+UP(C["again1"], 190, .2); UP(C["again1"] + .14, 170, .16, .4); put(C["hope"], voice(420, 640, .16, (800, 1500)), .42, .3); put(C["hope"] + .16, voice(560, 760, .24, (850, 1700)), .42, .3); chord(C["hope"] + .05, (72, 76, 79), .13)
+put(C["nope"], bark(170, .2), .5); put(C["nope"] + .2, bark(140, .26), .5); put(C["nope"], kickd(), .5)
+for k, m in enumerate((58, 57, 56, 55)): put(C["laugh"] + .02 + k * .13, brass(m, .12 if k < 3 else .4), .1, .3)
+for k in range(5):
+    for f, p in ((330, -.5), (250, 0), (430, .3)): put(C["laugh"] + k * .14 + (f % 7) * .006, voice(f * (1 - .03 * k), f * .76, .1, (850, 1400)), .24, p)
+UP(C["again2"], 215, .22, .6); UP(C["again2"] + .15, 190, .18, .5)
 for k in range(2): put(C["again2"] + .12 + k * .2, noise(.13, 500, 2600) * np.sin(np.pi*np.linspace(0, 1, int(.13*SR))), .12, .4)
 # ------------------------------------------------ the sofa: smooth, and up to no good
 put(C["sofa"] - .3, slide(1300, 200, .28), .15, -.5); put(C["sofa"], boom(1.1, .9, 100, 38), .8, -.4); put(C["sofa"] + .02, noise(.3, 200, 900) * np.exp(-9*tt(.3)), .3, -.4)
@@ -90,6 +100,7 @@ for k, m in enumerate((57, 55, 53, 50)): put(C["slack"] + k * .1, brass(m, .12 i
 put(C["grin"], brass(38, .3), .14); put(C["grin"], brass(44, .3), .1, -.4); put(C["gulp"] - .14, voice(160, 330, .13, (450, 800)), .4, -.4)
 put(C["gulp"], slap(1.2), .8, -.4); put(C["gulp"] + .03, ad(glide(420, 110, .22, .7), .004, 9), .55, -.4)
 for k in range(5): put(C["gulp"] + .25 + k * .15, step(), .24, -.4); put(C["gulp"] + .27 + k * .15, voice(560, 640, .07, (400, 900)), .1, -.4)
+put(C["burp"], voice(105, 78, .42, (420, 820)) * (.6 + .4 * np.sign(np.sin(2*np.pi*31*tt(.42)))), .75, -.4); put(C["burp"] + .4, pop(500), .16, -.4)
 # ------------------------------------------------ LINE, then DISC
 def call(t, ms): [put(t + k * .07, brass(m, .1 if k < len(ms) - 1 else .32), .17) for k, m in enumerate(ms)]
 call(C["line"], (60, 60, 67)); UP(C["line"], 220, .24)
@@ -100,10 +111,13 @@ put(C["pop"], pop(300), .7, -.2); put(C["pop"], boom(.8, .4), .5, -.2); put(C["p
 for k in range(4): put(C["pop"] + .33 + k * .02, tick(0), .3, .3)
 x = voice(150, 95, .34, (420, 900)); put(C["mad"], x, .6, -.4); put(C["mad"], brass(33, .4), .2, -.4)
 call(C["disc"], (62, 62, 69)); UP(C["disc"], 230, .24)
-d = C["smash"] - C["disc"]; t = tt(d); w = np.sin(2*np.pi*np.cumsum(260 + 700 * (t/d) ** 2) / SR) * (.5 + .5*np.sin(2*np.pi*np.cumsum(14 + 26*t/d)/SR)) + .4 * noise(d, 2500, 7000); put(C["disc"], w * np.minimum(1, t/.08), .2)
+d = (C["smash"] - C["disc"]) / RATE; t = tt(d); w = np.sin(2*np.pi*np.cumsum(260 + 700 * (t/d) ** 2) / SR) * (.5 + .5*np.sin(2*np.pi*np.cumsum(14 + 26*t/d)/SR)) + .4 * noise(d, 2500, 7000); put(C["disc"], w * np.minimum(1, t/.08), .2)
 put(C["pounce"], voice(190, 330, .32, (550, 1100)), .5)
 put(C["smash"], boom(1.5, 1.4, 130, 32), 1.0); put(C["smash"], slap(1.3), .9); put(C["smash"] + .01, ad(noise(1.0, 600, 6000), .002, 4.5), .4); put(C["smash"] + .05, ad(np.sin(2*np.pi*(260*tt(.7) + 16*np.sin(2*np.pi*11*tt(.7))/11)), .002, 5), .16, .3)
 for k in range(4): put(C["home"] + .24 + k * .035, tick(0), .5, -.6 + .12 * k); put(C["home"] + .24 + k * .035, step(), .4, -.6 + .12 * k)
+put(C["sad"] + .24, thud(), .45, .4); put(C["sad"] + .3, voice(300, 170, .36, (450, 900)), .16, .4)
+for dt, m in ((0, 64), (.22, 69), (.44, 73), (.7, 71)): put(C["ask"] - .1 + dt, box(m, 1.3), .15, -.1)
+put(C["ask"], voice(170, 215, .3, (550, 1050)), .28)
 # ------------------------------------------------ his turn
 x = voice(420, 330, .2, (800, 1500)); put(C["again3"], x, .55, .3); put(C["again3"] + .15, voice(480, 340, .2, (850, 1600)), .5, .3); put(C["again3"], snare(), .4)
 for k in range(5): put(C["again3"] + .2 + k * .036, snare(.7), .12 + .05 * k)
@@ -111,7 +125,7 @@ march(C["run2"], C["leap"], 45, .1005, 1.15, 7, 1)
 for k, t in enumerate(C["jumps"]): put(t - .06, whoosh(.24), .22, .4); put(t - .04, slide(420 + 60*k, 1000 + 120*k, .13), .12, .4); put(t, box(76 + (0, 3, 5, 7, 12)[k], .7), .22, .2); put(t + .26, step(), .5, .4)
 n = C["top"] - C["leap"]
 for k in range(12): put(C["leap"] + n * k / 12, snare(.7), .1 + .02 * k)
-r = glide(300, 1400, n, 1, (1, .3)); put(C["leap"], r * np.linspace(.2, 1, len(r)), .11)
+r = glide(300, 1400, n / RATE, 1, (1, .3)); put(C["leap"], r * np.linspace(.2, 1, len(r)), .11)
 put(C["top"], boom(1.4, 1.4), .9); put(C["top"], ad(noise(1.1, 1500, 8000), .002, 3.4), .26)
 for m in (45, 57, 61, 64, 69): put(C["top"], brass(m, .5), .13)
 for k, (dt, m) in enumerate(((.12, 69), (.24, 69), (.36, 73), (.48, 76), (.68, 73), (.8, 76), (.98, 81))): put(C["top"] + dt, brass(m, .11 if k < 6 else .3), .13); put(C["top"] + dt, box(m + 12, .9), .14, .3 * (-1) ** k); put(C["top"] + dt, snare(.6), .16)
@@ -120,7 +134,13 @@ put(C["give"], whoosh(.32, 500, 3500), .24); put(C["give"] + .32, step(), .6, .2
 put(C["rest"], whistle(.14), .09); UP(C["rest"], 200, .2, .5); UP(C["rest"] + .2, 165, .3, .5)
 for k, m in enumerate((69, 64, 61, 57)): put(C["slump"] + k * .085, brass(m - 12, .11 if k < 3 else .3), .1)
 for k in range(5): put(C["slump"] + .2 + k * .03, step(), .4, -.6 + .3 * k)
-put(C["flop"] + .1, thud(), .7, .3); put(C["flop"] + .2, snore(.8), .22, .2)
+for k, (dt, m) in enumerate(((.1, 69), (.32, 73), (.54, 76), (.76, 81), (1.0, 76), (1.22, 73), (1.44, 74), (1.66, 76), (1.95, 81))): put(C["msg"] + dt, box(m, 1.4), .17, .2 * (-1) ** k); put(C["msg"] + dt, pizz([45, 52, 57, 50, 45, 52, 50, 52, 45][k], .4), .26)
+put(C["msg"] + .7, kickd(), .4); chord(C["msg"] + .72, (57, 61, 64, 69), .12)
+put(C["flop"] + .1, thud(), .6, .3); put(C["flop"] + .2, snore(.5), .2, .2)
+for dt in (.21, .36): put(C["mini"] + dt, ad(glide(520, 760, .07), .002, 20), .3, -.6)
+for k, m in enumerate((81, 84, 88)): put(C["mini"] + .38 + k * .08, box(m, .4), .12, -.5)
+put(C["no2"], bark(165, .26), .55); put(C["no2"], boom(.8, .4, 170, 60), .5, -.5); put(C["no2"] + .02, slide(600, 2100, .36), .15, -.6); put(C["no2"] + .4, box(96, .5), .14, -.7)
+put(C["shut"] + .12, snore(.45), .18, .2)
 
 x = np.stack([L[:N], Rr[:N]], 1); wet = np.zeros_like(x)      # a small room
 for d, g in ((.023, .16), (.041, .11), (.067, .08), (.097, .05)): k = int(d * SR); wet[k:] += g * x[:-k, ::-1]
