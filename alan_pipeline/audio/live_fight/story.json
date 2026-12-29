@@ -1,0 +1,2189 @@
+{
+ "title": "Spark vs Geometry: the fight",
+ "bpm": 100,
+ "sampleRate": 48000,
+ "duration": 71.9,
+ "voices": {},
+ "lines": [],
+ "events": {
+  "open": 0.0,
+  "cTrip": 1.7,
+  "cDown": 2.1,
+  "cBlack": 2.52,
+  "up": 3.27,
+  "title": 3.42,
+  "drop": 4.17,
+  "bonk": 5.138,
+  "land1": 5.638,
+  "gig1": 5.838,
+  "windF": 6.388,
+  "flick": 6.708,
+  "dust": 7.158,
+  "round": 7.708,
+  "back": 8.108,
+  "land2": 8.528,
+  "gig2": 8.728,
+  "mad": 9.028,
+  "st1": 9.448,
+  "st2": 9.788,
+  "st3": 10.088,
+  "st4": 10.548,
+  "twist": 10.798,
+  "ha1": 11.248,
+  "sprout": 11.798,
+  "huh1": 12.148,
+  "fling": 12.548,
+  "butt1": 13.498,
+  "stand1": 13.798,
+  "guard": 14.198,
+  "w1": 14.578,
+  "w2": 14.998,
+  "w3": 15.438,
+  "w4": 15.778,
+  "w5": 16.078,
+  "w6": 16.378,
+  "over": 16.878,
+  "catch": 17.038,
+  "grin1": 17.538,
+  "yank": 17.788,
+  "twirl": 17.938,
+  "snap1": 18.888,
+  "snap2": 19.248,
+  "toss1": 19.548,
+  "clat": 19.968,
+  "bow1": 20.118,
+  "ha2": 20.418,
+  "join": 20.868,
+  "sneak1": 21.168,
+  "sneak2": 21.428,
+  "bite": 21.748,
+  "sky": 21.848,
+  "skyL": 22.568,
+  "rn1": 23.118,
+  "rn2": 23.668,
+  "rn3": 24.168,
+  "tug": 24.368,
+  "off": 24.918,
+  "n1": 25.418,
+  "n2": 25.718,
+  "n3": 26.018,
+  "grab": 26.318,
+  "jam": 26.638,
+  "try1": 27.188,
+  "try2": 27.538,
+  "ha3": 27.888,
+  "tri": 28.488,
+  "gulp1": 28.738,
+  "punch": 29.238,
+  "punch2": 29.738,
+  "butt2": 30.338,
+  "dizzy": 30.438,
+  "smirk": 31.088,
+  "tm1": 31.638,
+  "ow1": 31.918,
+  "ow2": 32.178,
+  "tm2": 32.378,
+  "tm3": 32.738,
+  "zen": 33.038,
+  "chop4": 33.638,
+  "twink": 34.488,
+  "pose4": 34.538,
+  "four": 34.838,
+  "huh4": 34.938,
+  "hop4": 35.338,
+  "box": 35.838,
+  "mm1": 36.238,
+  "mm2": 36.518,
+  "mm3": 36.798,
+  "shrugM": 36.998,
+  "upW": 37.348,
+  "chop5": 37.568,
+  "landU": 38.118,
+  "five": 38.168,
+  "pr1": 38.668,
+  "pr2": 38.928,
+  "chop6": 39.128,
+  "six": 39.248,
+  "chop7": 39.588,
+  "seven": 39.688,
+  "hook7": 40.188,
+  "yank7": 40.408,
+  "butt7": 40.728,
+  "ha7": 40.878,
+  "rage": 41.628,
+  "f0": 41.948,
+  "f1": 42.168,
+  "f2": 42.348,
+  "f3": 42.498,
+  "f4": 42.628,
+  "f5": 42.748,
+  "f6": 42.848,
+  "f7": 42.948,
+  "f8": 43.048,
+  "last": 43.348,
+  "blow": 43.848,
+  "bow2": 44.348,
+  "nudge": 45.098,
+  "turn1": 45.548,
+  "gulp2": 45.898,
+  "flat": 46.398,
+  "peel": 47.048,
+  "wob": 47.148,
+  "again": 47.548,
+  "hopOn": 47.848,
+  "onTop": 48.348,
+  "faster": 49.048,
+  "flung": 50.048,
+  "butt3": 50.898,
+  "g1": 51.248,
+  "g2": 51.628,
+  "g3": 52.028,
+  "look3": 52.328,
+  "run": 52.828,
+  "chase": 52.928,
+  "trip": 54.828,
+  "down": 55.228,
+  "foot": 55.448,
+  "wedge": 55.648,
+  "hush": 56.548,
+  "peek": 56.648,
+  "ps1": 57.148,
+  "ps2": 57.568,
+  "ps3": 57.948,
+  "ha4": 58.398,
+  "d0": 59.148,
+  "d1": 59.448,
+  "d2": 59.748,
+  "d3": 60.048,
+  "pick": 60.448,
+  "sly": 60.848,
+  "poke": 61.348,
+  "zig": 61.428,
+  "bonk2": 63.178,
+  "palm": 63.578,
+  "sad": 63.878,
+  "aww": 64.428,
+  "pat1": 64.778,
+  "pat2": 64.998,
+  "hug": 65.448,
+  "downP": 66.398,
+  "leave": 66.698,
+  "shk": 67.248,
+  "p1": 67.598,
+  "p2": 67.898,
+  "p3": 68.218,
+  "look5": 68.668,
+  "cam5": 69.118,
+  "run5": 69.518,
+  "black": 70.568
+ },
+ "sfx": [
+  {
+   "type": "roll",
+   "at": "open",
+   "gain": 0.6,
+   "length": 2.2
+  },
+  {
+   "type": "grind",
+   "at": "open",
+   "gain": 0.25,
+   "length": 2.2
+  },
+  {
+   "type": "tink",
+   "at": "cTrip",
+   "gain": 0.8
+  },
+  {
+   "type": "oof",
+   "at": "cTrip",
+   "gain": 0.8,
+   "offset": 0.03
+  },
+  {
+   "type": "thud",
+   "at": "cDown",
+   "gain": 0.7
+  },
+  {
+   "type": "crash",
+   "at": "cBlack",
+   "gain": 0.7
+  },
+  {
+   "type": "ding",
+   "at": "title",
+   "gain": 0.45
+  },
+  {
+   "type": "whistle",
+   "at": "drop",
+   "gain": 0.35,
+   "length": 0.85
+  },
+  {
+   "type": "thud",
+   "at": "bonk",
+   "gain": 0.7
+  },
+  {
+   "type": "tink",
+   "at": "bonk",
+   "gain": 0.8
+  },
+  {
+   "type": "oof",
+   "at": "bonk",
+   "gain": 0.9,
+   "offset": 0.03
+  },
+  {
+   "type": "tink",
+   "at": "land1",
+   "gain": 0.5
+  },
+  {
+   "type": "laugh",
+   "at": "gig1",
+   "gain": 0.4,
+   "seed": 9
+  },
+  {
+   "type": "swish",
+   "at": "flick",
+   "gain": 0.6
+  },
+  {
+   "type": "tink",
+   "at": "flick",
+   "gain": 0.7
+  },
+  {
+   "type": "swish",
+   "at": "dust",
+   "gain": 0.2
+  },
+  {
+   "type": "whistle",
+   "at": "round",
+   "gain": 0.3,
+   "length": 0.4
+  },
+  {
+   "type": "thud",
+   "at": "back",
+   "gain": 0.8
+  },
+  {
+   "type": "tink",
+   "at": "back",
+   "gain": 0.6
+  },
+  {
+   "type": "oof",
+   "at": "back",
+   "gain": 1,
+   "offset": 0.03
+  },
+  {
+   "type": "tink",
+   "at": "land2",
+   "gain": 0.5
+  },
+  {
+   "type": "laugh",
+   "at": "gig2",
+   "gain": 0.5,
+   "seed": 11
+  },
+  {
+   "type": "thud",
+   "at": "st1",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "st2",
+   "gain": 0.55
+  },
+  {
+   "type": "thud",
+   "at": "st3",
+   "gain": 0.6
+  },
+  {
+   "type": "boom",
+   "at": "st4",
+   "gain": 0.7
+  },
+  {
+   "type": "thud",
+   "at": "st4",
+   "gain": 0.8
+  },
+  {
+   "type": "crack",
+   "at": "st4",
+   "gain": 0.4
+  },
+  {
+   "type": "grind",
+   "at": "twist",
+   "gain": 0.3,
+   "length": 0.45
+  },
+  {
+   "type": "laugh",
+   "at": "ha1",
+   "gain": 0.6,
+   "seed": 3
+  },
+  {
+   "type": "ratchet",
+   "at": "sprout",
+   "gain": 0.55
+  },
+  {
+   "type": "boing",
+   "at": "fling",
+   "gain": 0.8
+  },
+  {
+   "type": "swish",
+   "at": "fling",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "butt1",
+   "gain": 0.8
+  },
+  {
+   "type": "oof",
+   "at": "butt1",
+   "gain": 1,
+   "offset": 0.03
+  },
+  {
+   "type": "shing",
+   "at": "stand1",
+   "gain": 0.6
+  },
+  {
+   "type": "swish",
+   "at": "guard",
+   "gain": 0.3
+  },
+  {
+   "type": "tock",
+   "at": "w1",
+   "gain": 0.9
+  },
+  {
+   "type": "oof",
+   "at": "w1",
+   "gain": 0.8,
+   "offset": 0.03
+  },
+  {
+   "type": "swish",
+   "at": "w2",
+   "gain": 0.6
+  },
+  {
+   "type": "swish",
+   "at": "w3",
+   "gain": 0.6
+  },
+  {
+   "type": "tock",
+   "at": "w4",
+   "gain": 0.9
+  },
+  {
+   "type": "oof",
+   "at": "w4",
+   "gain": 0.7,
+   "offset": 0.03
+  },
+  {
+   "type": "tock",
+   "at": "w5",
+   "gain": 0.8
+  },
+  {
+   "type": "thud",
+   "at": "w5",
+   "gain": 0.5
+  },
+  {
+   "type": "tock",
+   "at": "w6",
+   "gain": 0.8
+  },
+  {
+   "type": "thud",
+   "at": "w6",
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "at": "over",
+   "gain": 0.7
+  },
+  {
+   "type": "clang",
+   "at": "catch",
+   "gain": 0.8
+  },
+  {
+   "type": "thud",
+   "at": "catch",
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "at": "yank",
+   "gain": 0.5
+  },
+  {
+   "type": "spin",
+   "at": "twirl",
+   "gain": 0.5,
+   "length": 0.8
+  },
+  {
+   "type": "crack",
+   "at": "snap1",
+   "gain": 0.9
+  },
+  {
+   "type": "thud",
+   "at": "snap1",
+   "gain": 0.5
+  },
+  {
+   "type": "crack",
+   "at": "snap2",
+   "gain": 0.9
+  },
+  {
+   "type": "thud",
+   "at": "snap2",
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "at": "toss1",
+   "gain": 0.3
+  },
+  {
+   "type": "tink",
+   "at": "clat",
+   "gain": 0.5
+  },
+  {
+   "type": "rattle",
+   "at": "clat",
+   "gain": 0.4
+  },
+  {
+   "type": "laugh",
+   "at": "ha2",
+   "gain": 0.6,
+   "seed": 4
+  },
+  {
+   "type": "clang",
+   "at": "join",
+   "gain": 0.5
+  },
+  {
+   "type": "ratchet",
+   "at": "join",
+   "gain": 0.4
+  },
+  {
+   "type": "tock",
+   "at": "sneak1",
+   "gain": 0.4
+  },
+  {
+   "type": "tock",
+   "at": "sneak2",
+   "gain": 0.4
+  },
+  {
+   "type": "clang",
+   "at": "bite",
+   "gain": 0.8
+  },
+  {
+   "type": "crack",
+   "at": "bite",
+   "gain": 0.5
+  },
+  {
+   "type": "oof",
+   "at": "bite",
+   "gain": 1,
+   "offset": 0.03
+  },
+  {
+   "type": "whistle",
+   "at": "sky",
+   "gain": 0.3,
+   "length": 0.4
+  },
+  {
+   "type": "thud",
+   "at": "skyL",
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "at": "rn1",
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "at": "rn2",
+   "gain": 0.5
+  },
+  {
+   "type": "swish",
+   "at": "rn3",
+   "gain": 0.5
+  },
+  {
+   "type": "grind",
+   "at": "tug",
+   "gain": 0.35,
+   "length": 0.5
+  },
+  {
+   "type": "pop",
+   "at": "off",
+   "gain": 0.9
+  },
+  {
+   "type": "boing",
+   "at": "off",
+   "gain": 0.5
+  },
+  {
+   "type": "tock",
+   "at": "n1",
+   "gain": 0.9
+  },
+  {
+   "type": "tock",
+   "at": "n2",
+   "gain": 0.9
+  },
+  {
+   "type": "tock",
+   "at": "n3",
+   "gain": 1.0
+  },
+  {
+   "type": "tink",
+   "at": "grab",
+   "gain": 0.4
+  },
+  {
+   "type": "clang",
+   "at": "jam",
+   "gain": 1.0
+  },
+  {
+   "type": "thud",
+   "at": "jam",
+   "gain": 0.6
+  },
+  {
+   "type": "grind",
+   "at": "try1",
+   "gain": 0.35,
+   "length": 0.25
+  },
+  {
+   "type": "grind",
+   "at": "try2",
+   "gain": 0.35,
+   "length": 0.25
+  },
+  {
+   "type": "laugh",
+   "at": "ha3",
+   "gain": 0.6,
+   "seed": 6
+  },
+  {
+   "type": "ratchet",
+   "at": "tri",
+   "gain": 0.6
+  },
+  {
+   "type": "ding",
+   "at": "tri",
+   "gain": 0.5
+  },
+  {
+   "type": "clang",
+   "at": "punch",
+   "gain": 0.8
+  },
+  {
+   "type": "oof",
+   "at": "punch",
+   "gain": 0.8,
+   "offset": 0.03
+  },
+  {
+   "type": "clang",
+   "at": "punch2",
+   "gain": 0.9
+  },
+  {
+   "type": "oof",
+   "at": "punch2",
+   "gain": 0.8,
+   "offset": 0.03
+  },
+  {
+   "type": "clang",
+   "at": "butt2",
+   "gain": 1.0
+  },
+  {
+   "type": "thud",
+   "at": "butt2",
+   "gain": 0.6
+  },
+  {
+   "type": "shimmer",
+   "at": "dizzy",
+   "gain": 0.3,
+   "length": 0.7
+  },
+  {
+   "type": "laugh",
+   "at": "smirk",
+   "gain": 0.45,
+   "seed": 11
+  },
+  {
+   "type": "thud",
+   "at": "tm1",
+   "gain": 0.8
+  },
+  {
+   "type": "boom",
+   "at": "tm1",
+   "gain": 0.4
+  },
+  {
+   "type": "oof",
+   "at": "tm1",
+   "gain": 1,
+   "offset": 0.03
+  },
+  {
+   "type": "thud",
+   "at": "ow1",
+   "gain": 0.25
+  },
+  {
+   "type": "thud",
+   "at": "ow2",
+   "gain": 0.25
+  },
+  {
+   "type": "thud",
+   "at": "tm2",
+   "gain": 0.7
+  },
+  {
+   "type": "boom",
+   "at": "tm2",
+   "gain": 0.4
+  },
+  {
+   "type": "thud",
+   "at": "tm3",
+   "gain": 0.7
+  },
+  {
+   "type": "boom",
+   "at": "tm3",
+   "gain": 0.4
+  },
+  {
+   "type": "shing",
+   "at": "zen",
+   "gain": 0.4
+  },
+  {
+   "type": "shing",
+   "at": "chop4",
+   "gain": 0.8
+  },
+  {
+   "type": "crack",
+   "at": "chop4",
+   "gain": 0.9
+  },
+  {
+   "type": "ding",
+   "at": "twink",
+   "gain": 0.35
+  },
+  {
+   "type": "ratchet",
+   "at": "four",
+   "gain": 0.6
+  },
+  {
+   "type": "tock",
+   "at": "four",
+   "gain": 0.6
+  },
+  {
+   "type": "boing",
+   "at": "hop4",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "box",
+   "gain": 0.9
+  },
+  {
+   "type": "boom",
+   "at": "box",
+   "gain": 0.6
+  },
+  {
+   "type": "tock",
+   "at": "mm1",
+   "gain": 0.5
+  },
+  {
+   "type": "tock",
+   "at": "mm2",
+   "gain": 0.5
+  },
+  {
+   "type": "tock",
+   "at": "mm3",
+   "gain": 0.5
+  },
+  {
+   "type": "crack",
+   "at": "chop5",
+   "gain": 1.0
+  },
+  {
+   "type": "boom",
+   "at": "chop5",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "landU",
+   "gain": 0.5
+  },
+  {
+   "type": "ratchet",
+   "at": "five",
+   "gain": 0.6
+  },
+  {
+   "type": "tock",
+   "at": "five",
+   "gain": 0.7
+  },
+  {
+   "type": "thud",
+   "at": "pr1",
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "at": "pr2",
+   "gain": 0.6
+  },
+  {
+   "type": "shing",
+   "at": "chop6",
+   "gain": 0.6
+  },
+  {
+   "type": "crack",
+   "at": "chop6",
+   "gain": 0.9
+  },
+  {
+   "type": "ratchet",
+   "at": "six",
+   "gain": 0.5
+  },
+  {
+   "type": "tock",
+   "at": "six",
+   "gain": 0.8
+  },
+  {
+   "type": "shing",
+   "at": "chop7",
+   "gain": 0.6
+  },
+  {
+   "type": "crack",
+   "at": "chop7",
+   "gain": 0.9
+  },
+  {
+   "type": "ratchet",
+   "at": "seven",
+   "gain": 0.5
+  },
+  {
+   "type": "tock",
+   "at": "seven",
+   "gain": 0.8
+  },
+  {
+   "type": "swish",
+   "at": "hook7",
+   "gain": 0.5
+  },
+  {
+   "type": "tock",
+   "at": "hook7",
+   "gain": 0.5
+  },
+  {
+   "type": "whoosh",
+   "at": "yank7",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "butt7",
+   "gain": 0.8
+  },
+  {
+   "type": "oof",
+   "at": "butt7",
+   "gain": 1,
+   "offset": 0.03
+  },
+  {
+   "type": "laugh",
+   "at": "ha7",
+   "gain": 0.55,
+   "seed": 9
+  },
+  {
+   "type": "tension",
+   "at": "rage",
+   "gain": 0.5,
+   "length": 1.4
+  },
+  {
+   "type": "crack",
+   "at": "f0",
+   "gain": 0.55
+  },
+  {
+   "type": "tock",
+   "at": "f0",
+   "gain": 0.7
+  },
+  {
+   "type": "crack",
+   "at": "f1",
+   "gain": 0.5900000000000001
+  },
+  {
+   "type": "tock",
+   "at": "f1",
+   "gain": 0.7
+  },
+  {
+   "type": "crack",
+   "at": "f2",
+   "gain": 0.63
+  },
+  {
+   "type": "tock",
+   "at": "f2",
+   "gain": 0.7
+  },
+  {
+   "type": "crack",
+   "at": "f3",
+   "gain": 0.67
+  },
+  {
+   "type": "tock",
+   "at": "f3",
+   "gain": 0.7
+  },
+  {
+   "type": "crack",
+   "at": "f4",
+   "gain": 0.7100000000000001
+  },
+  {
+   "type": "tock",
+   "at": "f4",
+   "gain": 0.7
+  },
+  {
+   "type": "crack",
+   "at": "f5",
+   "gain": 0.75
+  },
+  {
+   "type": "tock",
+   "at": "f5",
+   "gain": 0.7
+  },
+  {
+   "type": "crack",
+   "at": "f6",
+   "gain": 0.79
+  },
+  {
+   "type": "tock",
+   "at": "f6",
+   "gain": 0.7
+  },
+  {
+   "type": "crack",
+   "at": "f7",
+   "gain": 0.8300000000000001
+  },
+  {
+   "type": "tock",
+   "at": "f7",
+   "gain": 0.7
+  },
+  {
+   "type": "crack",
+   "at": "f8",
+   "gain": 0.8700000000000001
+  },
+  {
+   "type": "tock",
+   "at": "f8",
+   "gain": 0.7
+  },
+  {
+   "type": "shing",
+   "at": "last",
+   "gain": 0.9
+  },
+  {
+   "type": "boom",
+   "at": "last",
+   "gain": 0.6
+  },
+  {
+   "type": "sigh",
+   "at": "blow",
+   "gain": 0.3,
+   "length": 0.4
+  },
+  {
+   "type": "tock",
+   "at": "nudge",
+   "gain": 0.7
+  },
+  {
+   "type": "boing",
+   "at": "nudge",
+   "gain": 0.4
+  },
+  {
+   "type": "blip",
+   "at": "gulp2",
+   "gain": 0.4
+  },
+  {
+   "type": "crack",
+   "at": "flat",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "flat",
+   "gain": 0.9
+  },
+  {
+   "type": "boom",
+   "at": "flat",
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "at": "peel",
+   "gain": 0.8
+  },
+  {
+   "type": "roll",
+   "at": "again",
+   "gain": 0.4,
+   "length": 0.6
+  },
+  {
+   "type": "swish",
+   "at": "hopOn",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "onTop",
+   "gain": 0.5
+  },
+  {
+   "type": "roll",
+   "at": "onTop",
+   "gain": 0.5,
+   "length": 1.7
+  },
+  {
+   "type": "whistle",
+   "at": "faster",
+   "gain": 0.25,
+   "length": 0.8
+  },
+  {
+   "type": "boing",
+   "at": "flung",
+   "gain": 0.8
+  },
+  {
+   "type": "whoosh",
+   "at": "flung",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "butt3",
+   "gain": 0.9
+  },
+  {
+   "type": "oof",
+   "at": "butt3",
+   "gain": 1,
+   "offset": 0.03
+  },
+  {
+   "type": "ratchet",
+   "at": "g1",
+   "gain": 0.6
+  },
+  {
+   "type": "thud",
+   "at": "g1",
+   "gain": 0.5
+  },
+  {
+   "type": "ratchet",
+   "at": "g2",
+   "gain": 0.7
+  },
+  {
+   "type": "boom",
+   "at": "g2",
+   "gain": 0.5
+  },
+  {
+   "type": "ratchet",
+   "at": "g3",
+   "gain": 0.8
+  },
+  {
+   "type": "boom",
+   "at": "g3",
+   "gain": 0.8
+  },
+  {
+   "type": "swish",
+   "at": "run",
+   "gain": 0.5
+  },
+  {
+   "type": "roll",
+   "at": "chase",
+   "gain": 0.7,
+   "length": 2.3
+  },
+  {
+   "type": "grind",
+   "at": "chase",
+   "gain": 0.3,
+   "length": 2.3
+  },
+  {
+   "type": "tink",
+   "at": "trip",
+   "gain": 0.8
+  },
+  {
+   "type": "oof",
+   "at": "trip",
+   "gain": 0.8,
+   "offset": 0.03
+  },
+  {
+   "type": "thud",
+   "at": "down",
+   "gain": 0.7
+  },
+  {
+   "type": "swish",
+   "at": "foot",
+   "gain": 0.5
+  },
+  {
+   "type": "clang",
+   "at": "wedge",
+   "gain": 1.0
+  },
+  {
+   "type": "thud",
+   "at": "wedge",
+   "gain": 0.9
+  },
+  {
+   "type": "crack",
+   "at": "wedge",
+   "gain": 0.5
+  },
+  {
+   "type": "grind",
+   "at": "ps1",
+   "gain": 0.4,
+   "length": 0.3
+  },
+  {
+   "type": "grind",
+   "at": "ps2",
+   "gain": 0.45,
+   "length": 0.3
+  },
+  {
+   "type": "grind",
+   "at": "ps3",
+   "gain": 0.5,
+   "length": 0.3
+  },
+  {
+   "type": "laugh",
+   "at": "ha4",
+   "gain": 0.7,
+   "seed": 4
+  },
+  {
+   "type": "thud",
+   "at": "d0",
+   "gain": 0.35
+  },
+  {
+   "type": "tock",
+   "at": "d0",
+   "gain": 0.3
+  },
+  {
+   "type": "thud",
+   "at": "d1",
+   "gain": 0.35
+  },
+  {
+   "type": "tock",
+   "at": "d1",
+   "gain": 0.3
+  },
+  {
+   "type": "thud",
+   "at": "d2",
+   "gain": 0.35
+  },
+  {
+   "type": "tock",
+   "at": "d2",
+   "gain": 0.3
+  },
+  {
+   "type": "thud",
+   "at": "d3",
+   "gain": 0.35
+  },
+  {
+   "type": "tock",
+   "at": "d3",
+   "gain": 0.3
+  },
+  {
+   "type": "tink",
+   "at": "pick",
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "at": "poke",
+   "gain": 1.0
+  },
+  {
+   "type": "crack",
+   "at": "poke",
+   "gain": 0.8
+  },
+  {
+   "type": "boom",
+   "at": "poke",
+   "gain": 0.5
+  },
+  {
+   "type": "whoosh",
+   "at": "zig",
+   "gain": 0.7
+  },
+  {
+   "type": "screech",
+   "at": "zig",
+   "gain": 0.3,
+   "length": 0.9
+  },
+  {
+   "type": "whistle",
+   "at": "zig",
+   "gain": 0.35,
+   "length": 1.3
+  },
+  {
+   "type": "thud",
+   "at": "bonk2",
+   "gain": 0.6
+  },
+  {
+   "type": "tink",
+   "at": "bonk2",
+   "gain": 0.8
+  },
+  {
+   "type": "oof",
+   "at": "bonk2",
+   "gain": 0.7,
+   "offset": 0.03
+  },
+  {
+   "type": "tink",
+   "at": "palm",
+   "gain": 0.4
+  },
+  {
+   "type": "sigh",
+   "at": "sad",
+   "gain": 0.35,
+   "length": 0.7
+  },
+  {
+   "type": "thud",
+   "at": "pat1",
+   "gain": 0.2
+  },
+  {
+   "type": "thud",
+   "at": "pat2",
+   "gain": 0.2
+  },
+  {
+   "type": "ding",
+   "at": "hug",
+   "gain": 0.3
+  },
+  {
+   "type": "tink",
+   "at": "downP",
+   "gain": 0.4
+  },
+  {
+   "type": "rattle",
+   "at": "shk",
+   "gain": 0.5
+  },
+  {
+   "type": "ratchet",
+   "at": "p1",
+   "gain": 0.5
+  },
+  {
+   "type": "thud",
+   "at": "p1",
+   "gain": 0.5
+  },
+  {
+   "type": "ratchet",
+   "at": "p2",
+   "gain": 0.7
+  },
+  {
+   "type": "boom",
+   "at": "p2",
+   "gain": 0.6
+  },
+  {
+   "type": "ratchet",
+   "at": "p3",
+   "gain": 0.8
+  },
+  {
+   "type": "boom",
+   "at": "p3",
+   "gain": 0.9
+  },
+  {
+   "type": "shing",
+   "at": "p3",
+   "gain": 0.5
+  },
+  {
+   "type": "blip",
+   "at": "cam5",
+   "gain": 0.4
+  },
+  {
+   "type": "swish",
+   "at": "run5",
+   "gain": 0.6
+  },
+  {
+   "type": "roll",
+   "at": "run5",
+   "gain": 0.7,
+   "length": 1.1
+  },
+  {
+   "type": "crash",
+   "at": "black",
+   "gain": 0.9
+  },
+  {
+   "type": "oof",
+   "at": "black",
+   "gain": 0.8,
+   "offset": 0.03
+  }
+ ],
+ "music": [
+  {
+   "section": "hush",
+   "from": 0,
+   "to": 71.9
+  }
+ ],
+ "bed": {
+  "swells": [
+   [
+    0.0,
+    1.7
+   ],
+   [
+    2.1,
+    2.52
+   ],
+   [
+    4.17,
+    5.138
+   ],
+   [
+    7.158,
+    8.108
+   ],
+   [
+    9.028,
+    10.548
+   ],
+   [
+    12.148,
+    12.548
+   ],
+   [
+    14.198,
+    14.578
+   ],
+   [
+    14.998,
+    17.038
+   ],
+   [
+    17.938,
+    18.888
+   ],
+   [
+    20.868,
+    21.748
+   ],
+   [
+    23.118,
+    24.918
+   ],
+   [
+    26.318,
+    26.638
+   ],
+   [
+    29.238,
+    30.338
+   ],
+   [
+    31.088,
+    31.638
+   ],
+   [
+    32.378,
+    33.638
+   ],
+   [
+    35.338,
+    35.838
+   ],
+   [
+    37.348,
+    37.568
+   ],
+   [
+    38.668,
+    39.128
+   ],
+   [
+    41.628,
+    43.348
+   ],
+   [
+    45.898,
+    46.398
+   ],
+   [
+    48.348,
+    50.048
+   ],
+   [
+    51.248,
+    52.028
+   ],
+   [
+    52.928,
+    54.828
+   ],
+   [
+    55.228,
+    55.648
+   ],
+   [
+    57.148,
+    57.948
+   ],
+   [
+    60.848,
+    61.348
+   ],
+   [
+    61.428,
+    63.178
+   ],
+   [
+    67.248,
+    68.218
+   ],
+   [
+    69.518,
+    70.568
+   ]
+  ],
+  "roots": [
+   [
+    0,
+    41.2
+   ],
+   [
+    3.42,
+    55.0
+   ],
+   [
+    13.798,
+    49.0
+   ],
+   [
+    20.868,
+    46.2
+   ],
+   [
+    28.488,
+    41.2
+   ],
+   [
+    33.038,
+    49.0
+   ],
+   [
+    41.628,
+    55.0
+   ],
+   [
+    45.098,
+    41.2
+   ],
+   [
+    52.928,
+    36.7
+   ],
+   [
+    61.348,
+    55.0
+   ],
+   [
+    67.248,
+    36.7
+   ]
+  ],
+  "accents": [
+   [
+    0.0,
+    0.95
+   ],
+   [
+    1.7,
+    0.95
+   ],
+   [
+    2.1,
+    0.95
+   ],
+   [
+    2.52,
+    0.95
+   ],
+   [
+    4.17,
+    0.95
+   ],
+   [
+    5.138,
+    0.95
+   ],
+   [
+    7.158,
+    0.95
+   ],
+   [
+    7.708,
+    0.95
+   ],
+   [
+    8.108,
+    0.95
+   ],
+   [
+    9.028,
+    0.4
+   ],
+   [
+    9.448,
+    0.95
+   ],
+   [
+    9.788,
+    0.95
+   ],
+   [
+    10.088,
+    0.95
+   ],
+   [
+    10.548,
+    0.95
+   ],
+   [
+    12.148,
+    0.4
+   ],
+   [
+    12.548,
+    0.95
+   ],
+   [
+    14.198,
+    0.95
+   ],
+   [
+    14.578,
+    0.95
+   ],
+   [
+    14.998,
+    0.95
+   ],
+   [
+    15.438,
+    0.95
+   ],
+   [
+    15.778,
+    0.95
+   ],
+   [
+    16.078,
+    0.95
+   ],
+   [
+    16.378,
+    0.95
+   ],
+   [
+    16.878,
+    0.95
+   ],
+   [
+    17.038,
+    0.95
+   ],
+   [
+    17.938,
+    0.95
+   ],
+   [
+    18.888,
+    0.95
+   ],
+   [
+    20.868,
+    0.95
+   ],
+   [
+    21.168,
+    0.95
+   ],
+   [
+    21.428,
+    0.95
+   ],
+   [
+    21.748,
+    0.95
+   ],
+   [
+    23.118,
+    0.95
+   ],
+   [
+    23.668,
+    0.95
+   ],
+   [
+    24.168,
+    0.95
+   ],
+   [
+    24.368,
+    0.95
+   ],
+   [
+    24.918,
+    0.95
+   ],
+   [
+    26.318,
+    0.95
+   ],
+   [
+    26.638,
+    0.95
+   ],
+   [
+    29.238,
+    0.95
+   ],
+   [
+    29.738,
+    0.95
+   ],
+   [
+    30.338,
+    0.95
+   ],
+   [
+    31.088,
+    0.95
+   ],
+   [
+    31.638,
+    0.95
+   ],
+   [
+    32.378,
+    0.95
+   ],
+   [
+    32.738,
+    0.95
+   ],
+   [
+    33.038,
+    0.95
+   ],
+   [
+    33.638,
+    0.95
+   ],
+   [
+    35.338,
+    0.95
+   ],
+   [
+    35.838,
+    0.95
+   ],
+   [
+    37.348,
+    0.4
+   ],
+   [
+    37.568,
+    0.95
+   ],
+   [
+    38.668,
+    0.95
+   ],
+   [
+    38.928,
+    0.95
+   ],
+   [
+    39.128,
+    0.95
+   ],
+   [
+    41.628,
+    0.95
+   ],
+   [
+    41.948,
+    0.95
+   ],
+   [
+    42.168,
+    0.95
+   ],
+   [
+    42.348,
+    0.95
+   ],
+   [
+    42.498,
+    0.95
+   ],
+   [
+    42.628,
+    0.95
+   ],
+   [
+    42.748,
+    0.95
+   ],
+   [
+    42.848,
+    0.95
+   ],
+   [
+    42.948,
+    0.95
+   ],
+   [
+    43.048,
+    0.95
+   ],
+   [
+    43.348,
+    0.95
+   ],
+   [
+    45.898,
+    0.95
+   ],
+   [
+    46.398,
+    0.95
+   ],
+   [
+    48.348,
+    0.95
+   ],
+   [
+    49.048,
+    0.95
+   ],
+   [
+    50.048,
+    0.95
+   ],
+   [
+    51.248,
+    0.95
+   ],
+   [
+    51.628,
+    0.95
+   ],
+   [
+    52.028,
+    0.95
+   ],
+   [
+    52.928,
+    0.95
+   ],
+   [
+    54.828,
+    0.95
+   ],
+   [
+    55.228,
+    0.95
+   ],
+   [
+    55.448,
+    0.95
+   ],
+   [
+    55.648,
+    0.95
+   ],
+   [
+    57.148,
+    0.95
+   ],
+   [
+    57.568,
+    0.95
+   ],
+   [
+    57.948,
+    0.95
+   ],
+   [
+    60.848,
+    0.4
+   ],
+   [
+    61.348,
+    0.95
+   ],
+   [
+    61.428,
+    0.95
+   ],
+   [
+    63.178,
+    0.95
+   ],
+   [
+    67.248,
+    0.95
+   ],
+   [
+    67.598,
+    0.95
+   ],
+   [
+    67.898,
+    0.95
+   ],
+   [
+    68.218,
+    0.95
+   ],
+   [
+    69.518,
+    0.95
+   ],
+   [
+    70.568,
+    0.95
+   ]
+  ]
+ },
+ "musicGain": 2.2,
+ "musicLowpass": 4000,
+ "musicDuck": [
+  [
+   5.098,
+   5.638,
+   -8
+  ],
+  [
+   10.508000000000001,
+   11.048,
+   -8
+  ],
+  [
+   16.998,
+   17.538,
+   -8
+  ],
+  [
+   21.708000000000002,
+   22.248,
+   -8
+  ],
+  [
+   26.598000000000003,
+   27.138,
+   -8
+  ],
+  [
+   33.598,
+   34.138,
+   -8
+  ],
+  [
+   55.608000000000004,
+   56.148,
+   -8
+  ],
+  [
+   61.308,
+   61.848,
+   -8
+  ]
+ ],
+ "silences": [
+  {
+   "from": 2.92,
+   "to": 3.42
+  },
+  {
+   "from": 56.248000000000005,
+   "to": 57.148
+  },
+  {
+   "from": 44.448,
+   "to": 45.098
+  },
+  {
+   "from": 71.018,
+   "to": 71.9
+  }
+ ],
+ "world": {
+  "floor": 300.0,
+  "g": 1367.514,
+  "U": 200.0,
+  "headTop": 59.7,
+  "headDx": -28.6
+ },
+ "physics": {
+  "sides": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   16,
+   24,
+   48,
+   96
+  ]
+ },
+ "audit": {
+  "impacts": [
+   "again",
+   "back",
+   "bite",
+   "black",
+   "blow",
+   "bonk",
+   "bonk2",
+   "box",
+   "butt1",
+   "butt2",
+   "butt3",
+   "butt7",
+   "cBlack",
+   "cDown",
+   "cTrip",
+   "cam5",
+   "catch",
+   "chase",
+   "chop4",
+   "chop5",
+   "chop6",
+   "chop7",
+   "clat",
+   "d0",
+   "d1",
+   "d2",
+   "d3",
+   "dizzy",
+   "down",
+   "downP",
+   "drop",
+   "dust",
+   "f0",
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "faster",
+   "five",
+   "flat",
+   "flick",
+   "fling",
+   "flung",
+   "foot",
+   "four",
+   "g1",
+   "g2",
+   "g3",
+   "gig1",
+   "gig2",
+   "grab",
+   "guard",
+   "gulp2",
+   "ha1",
+   "ha2",
+   "ha3",
+   "ha4",
+   "ha7",
+   "hook7",
+   "hop4",
+   "hopOn",
+   "hug",
+   "jam",
+   "join",
+   "land1",
+   "land2",
+   "landU",
+   "last",
+   "mm1",
+   "mm2",
+   "mm3",
+   "n1",
+   "n2",
+   "n3",
+   "nudge",
+   "off",
+   "onTop",
+   "open",
+   "over",
+   "ow1",
+   "ow2",
+   "p1",
+   "p2",
+   "p3",
+   "palm",
+   "pat1",
+   "pat2",
+   "peel",
+   "pick",
+   "poke",
+   "pr1",
+   "pr2",
+   "ps1",
+   "ps2",
+   "ps3",
+   "punch",
+   "punch2",
+   "rage",
+   "rn1",
+   "rn2",
+   "rn3",
+   "round",
+   "run",
+   "run5",
+   "sad",
+   "seven",
+   "shk",
+   "six",
+   "sky",
+   "skyL",
+   "smirk",
+   "snap1",
+   "snap2",
+   "sneak1",
+   "sneak2",
+   "sprout",
+   "st1",
+   "st2",
+   "st3",
+   "st4",
+   "stand1",
+   "title",
+   "tm1",
+   "tm2",
+   "tm3",
+   "toss1",
+   "tri",
+   "trip",
+   "try1",
+   "try2",
+   "tug",
+   "twink",
+   "twirl",
+   "twist",
+   "w1",
+   "w2",
+   "w3",
+   "w4",
+   "w5",
+   "w6",
+   "wedge",
+   "yank",
+   "yank7",
+   "zen",
+   "zig"
+  ],
+  "holds": [
+   "up",
+   "windF",
+   "mad",
+   "huh1",
+   "grin1",
+   "bow1",
+   "gulp1",
+   "pose4",
+   "huh4",
+   "shrugM",
+   "upW",
+   "bow2",
+   "turn1",
+   "wob",
+   "look3",
+   "hush",
+   "peek",
+   "sly",
+   "aww",
+   "leave",
+   "look5"
+  ],
+  "declared": [
+   [
+    2.52,
+    3.57,
+    "cut to black"
+   ]
+  ]
+ }
+}

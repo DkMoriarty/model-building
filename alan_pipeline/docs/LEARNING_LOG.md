@@ -170,3 +170,8 @@ a study or a mistake teaches something.
 - Owner's note on `first_angle`: motion, movement and style right; the story lacked comedy, drama, a fight and evolution, and was slow. Fix: one shapeshifting villain, one true running joke (cut a corner, gain a side), a cue every 0.4 s, 69 s.
 - Every win causes the next form. The hero never meets a new enemy; he makes it.
 - The save is an object thrown away early (the first corner), seen first in the cold open.
+
+## SPARK vs GEOMETRY, alive (`live_fight`)
+- When the owner names a film as the reference, check for the newest one by date (Drive as well as the repos) before studying it.
+- Liveliness can be a skin over a finished skeleton: contacts stay true because only the middle joints, head and overall squash are allowed to lag.
+- A digit with eyes must still read as a digit: put the eyes on top of it, not across it.

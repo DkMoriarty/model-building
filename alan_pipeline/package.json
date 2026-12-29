@@ -25,7 +25,9 @@
     "render:angle": "node scripts/render.mjs --project=first_angle --strict",
     "audio:angle": "python tools/build_space_audio.py --episode first_angle",
     "render:fight": "node scripts/render.mjs --project=first_fight --strict",
-    "audio:fight": "python tools/build_space_audio.py --episode first_fight"
+    "audio:fight": "python tools/build_space_audio.py --episode first_fight",
+    "render:live": "node scripts/render.mjs --project=live_fight --strict",
+    "audio:live": "python tools/build_space_audio.py --episode live_fight"
   },
   "engines": {
     "node": ">=18.18"
