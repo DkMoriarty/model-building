@@ -8,6 +8,7 @@ import {CHEER, CROUCH, FLOOR, LAUGH, RECOIL, SIT, STAND, THINK, TurnStage} from 
 import {at, Cue, SIDES, syncTo, world as W} from '../cues';
 import {apo, cut, drive, fly, Foe, HR, left, lob, LW, mean, nearest, pol, Pts, reg, rolled, side, sit, slash, sprint, tipNode, hopTo, Pip, turnFor} from '../foe';
 import {burst, confetti} from '../live';
+import {teamAct} from './team';
 import {chase, FL, Kit, R3, TEAL, X3, XW} from './duel';
 
 /** Beat 4 to the end: every corner he chops off gives it another side. */
@@ -481,208 +482,8 @@ export function* chopAct(s: TurnStage, k: Kit, foe: Foe, tip4: Pip): ThreadGener
   yield* syncTo('ha4', 0);
   s.spawn(fig.x(XW + 215, 0.16));
   yield* up(0.14);
-  s.spawn(laugh(0.24, LAUGH));
-  yield* waitFor(0.28);
-  // He shows it exactly what he thinks of it.
-  face(1);
-  for (let i = 0; i < 4; i++) {
-    const w = i % 2 ? 1 : -1;
-    s.spawn(chain(fig.y(yS - 26, 0.13, easeOutCubic), fig.y(yS + 8, 0.12, easeInQuad)));
-    yield* fig.pose({...STAND, torso: 44, head: -40, leftHip: -34 + 14 * w, leftKnee: 30, rightHip: -44 - 14 * w, rightKnee: 34, leftShoulder: -150 + 20 * w, leftElbow: -90, rightShoulder: -150 - 20 * w, rightElbow: -90}, 0.24, easeOutCubic);
-    yield* syncTo(`d${i}` as Cue, 0);
-  }
-  // And he finds another corner.
-  yield* syncTo('pick', 0.3);
-  yield* toBody(s, {x: XW + 272, y: yC, base: CROUCH, rh: v2(XW + 340, FLOOR - 24)}, 0.3);
-  yield* syncTo('pick', 0);
-  t5.position(() => fist().add(v2(-Math.sign(-fig.scale.x()) * 6, -8)));
-  yield* syncTo('sly', 0.2);
-  face(-1);
-  yield* up(0.2, {torso: 4, head: -4, rightShoulder: -60, rightElbow: -100, leftShoulder: 20, leftElbow: -100});
-  t5.rotation(1305);
-  s.spawn(all(foe.look(v2(5, 7), 0.1), foe.mouth(0.5, 0.2)));
-  const pk = v2(XW + 74, 150);
-  const XK = pk.x + 112;
-  yield* drive(0.24, u => {
-    const x = XW + 272 + (XK + 20 - XW - 272) * u;
-    const g = gait(-x, 60);
-    setBody(s, {x, y: yS + g.dy, base: {...g.pose, torso: 4, head: -4, rightShoulder: 30, rightElbow: -110, leftShoulder: 20, leftElbow: -100}});
-  });
-  yield* syncTo('poke', 0.09);
-  yield* toBody(s, {x: XK, y: yS, base: {torso: 16, head: -4, leftHip: 24, rightHip: -30, rightKnee: 20, leftShoulder: 50}, rh: pk.add(v2(22, 0))}, left('poke'), easeInCubic);
-  hit(pk, 26, 190);
-  s.whiteout.opacity(0.6);
-  s.spawn(s.whiteout.opacity(0, 0.25));
-
-  // ================================================= pfffffft
-  foe.mouth(1);
-  const T9 = left('bonk2');
-  const g0 = cR;
-  s.spawn(chain(pz({...RECOIL, head: -20}, 0.1), fig.pose({head: -30, torso: -8}, 0.3)));
-  t5.position(t5.position());
-  // The blast clears the floor.
-  s.spawn(fly(t5, v2(XK + 1500, FLOOR - 22), 1.1, 1395 + 1080));
-  tip4.lid(0);
-  tip4.mad(0);
-  s.spawn(
-    (function* () {
-      const y0 = wedge.position().y;
-      yield* fly(wedge, v2(XK + 128, y0), 1.5, 1080);
-      wedge.rotation(0);
-      tip4.look(v2(-0.6, -0.8));
-      s.spawn(shakeFx(s, 4, 0.15));
-      yield* drive(0.14, u => wedge.scale(v2(1 + 0.3 * (1 - u), 1 - 0.3 * (1 - u))));
-      for (const c of ['pat1', 'pat2', 'hug'] as Cue[]) {
-        yield* waitFor(Math.max(0, at(c) - 0.24 - useTime()));
-        yield* hopTo(wedge, wedge.position().x - (c === 'hug' ? 46 : 0), 0.24, 46);
-      }
-      tip4.lid(1);
-      yield* waitFor(Math.max(0, at('leave') - useTime()));
-      tip4.lid(0);
-      tip4.look(v2(1, -0.2));
-      for (let i = 0; i < 2; i++) yield* hopTo(wedge, wedge.position().x + 24, 0.26, 40);
-      // It sees it first.
-      yield* waitFor(Math.max(0, at('p2') - useTime()));
-      tip4.look(v2(-0.9, -0.7));
-      yield* drive(0.3, u => wedge.position(v2(wedge.position().x, y0 - 60 * 4 * u * (1 - u))));
-      yield* waitFor(Math.max(0, at('look5') + 0.1 - useTime()));
-      tip4.look(v2(1, 0));
-      while (useTime() < at('black')) yield* hopTo(wedge, wedge.position().x + 190, 0.2, 70);
-    })(),
-  );
-  s.spawn(confetti(s, v2(XW, 40), 80, 1500, 2.6));
-  const crown = () => skull().add(v2(0, -37.7 - HR));
-  const TF = 0.5;
-  yield* drive(T9 - TF, (u, t) => {
-    const r = 330 * (1 - u) ** 1.25;
-    const a = u * 15;
-    const c = Vector2.lerp(g0, v2(XK, -330), Math.min(1, u * 1.1)).add(v2(Math.sin(a) * 430 * (1 - u) ** 0.6 * Math.min(1, 6 * u), Math.sin(a * 1.7) * 190 * (1 - u) * Math.min(1, 6 * u)));
-    const wob = Array.from({length: 48}, (_, i) => c.add(pol(i * 7.5, r * (1 + 0.16 * Math.sin(i * 0.8 + t * 50) + 0.1 * Math.sin(i * 0.52 - t * 37)))));
-    foe.pts(r > 14 ? wob : []);
-    foe.w(LW * (0.4 + (1 - u) * 1.1));
-    foe.head(c);
-    foe.tilt(t * 900);
-    foe.size(1 + 2 * (1 - u));
-  });
-  foe.pts([]);
-  foe.be('');
-  foe.col('#c9a2ff');
-  foe.teeth(0);
-  foe.closed(false);
-  foe.tilt(0);
-  foe.size(1);
-  s.spawn(fig.pose({...STAND, head: 0}, 0.3));
-  const f0 = foe.head();
-  yield* drive('bonk2', u => foe.head(Vector2.lerp(f0, crown(), u * u)));
-  hit(crown().add(v2(0, 16)), 8, 60);
-  foe.mouth(0);
-  s.spawn(chain(fig.pose({head: 26, torso: 10}, 0.06), fig.pose({head: 0, torso: 0}, 0.2)));
-  cam(XK + 10, 2.0, 0.6);
-  // One last hop: into his hand.
-  const hand = () => fist().add(v2(-2, -HR - 5));
-  s.spawn(fig.pose({...STAND, rightShoulder: -92, rightElbow: -34, head: 8}, 0.2));
-  yield* waitFor(0.12);
-  const f1 = foe.head();
-  const Tp = left('palm');
-  yield* drive('palm', (_, t) => foe.head(lob(f1, hand(), Tp, t)));
-  foe.head(hand);
-  // Big wet eyes.
-  yield* syncTo('sad', 0);
-  s.spawn(foe.look(v2(5, 5), 0.25));
-  s.spawn(foe.sq(0.12, 0.3));
-  s.spawn(fig.pose({head: 16, torso: 6}, 0.3));
-  yield* syncTo('aww', 0);
-  yield* fig.pose({head: -6, torso: -4}, 0.2);
-  for (const c of ['pat1', 'pat2'] as Cue[]) {
-    yield* syncTo(c, 0.08);
-    yield* toBody(s, {x: XK, y: yS, base: {torso: 6, head: 8, rightShoulder: -92, rightElbow: -34}, lh: hand().add(v2(4, -HR - 4))}, 0.08);
-    s.spawn(foe.sq(0.3, 0.05).to(0.05, 0.1));
-    s.spawn(toBody(s, {x: XK, y: yS, base: {torso: 4, head: 6, rightShoulder: -92, rightElbow: -34}, lh: hand().add(v2(4, -HR - 34))}, 0.1));
-    yield* waitFor(0.02);
-  }
-  // Come here, you.
-  yield* syncTo('hug', 0.2);
-  s.spawn(foe.lid(1, 0.12));
-  yield* fig.pose({...STAND, torso: -4, head: 22, rightShoulder: -62, rightElbow: -118, leftShoulder: -58, leftElbow: -112}, 0.2, easeOutCubic);
-  for (let i = 0; i < 2; i++) yield* fig.pose({torso: i % 2 ? -5 : 5}, 0.17);
-  foe.lid(0);
-  foe.look(v2(4, -3));
-  foe.sq(0);
-  yield* syncTo('downP', 0.38);
-  const f2 = foe.head();
-  foe.head(f2);
-  const XD = XK - 130;
-  yield* foe.hop(v2(XD, FLOOR - HR), Math.max(0.1, left('downP')));
-  // All friends. Off he goes.
-  yield* syncTo('leave', 0);
-  cam(XK + 60, 1.45, 0.7);
-  s.spawn(sprintWalk(k, XK + 190, at('p1') - 0.05));
-  yield* syncTo('shk', 0);
-  s.spawn(foe.mad(1, 0.15));
-  yield* drive('p1', (u, t) => {
-    foe.head(v2(XD + 5 * Math.sin(t * 80) * (0.4 + u), FLOOR - HR));
-    foe.sq(0.12 * Math.sin(t * 60));
-  });
-  foe.sq(0);
-
-  // ================================================= it has one more direction to grow in
-  const ball = new Node({});
-  const br = createSignal(20);
-  const ph = createSignal(0);
-  const pitch = createSignal(0);
-  ball.position(() => foe.head());
-  ball.add(new Circle({size: () => 2 * br(), stroke: () => foe.col(), lineWidth: LW}));
-  for (let i = 0; i < 4; i++) ball.add(new Circle({width: () => Math.max(1, 2 * br() * Math.abs(Math.cos(ph() + (i * Math.PI) / 4))), height: () => 2 * br(), stroke: () => foe.col(), lineWidth: 4, opacity: 0.55}));
-  for (const q of [-0.5, 0, 0.5]) ball.add(new Circle({width: () => 2 * br() * Math.sqrt(1 - q * q), height: () => br() * 0.34 * Math.sqrt(1 - q * q), y: () => br() * q * 0.95, stroke: () => foe.col(), lineWidth: 4, opacity: 0.55}));
-  void pitch;
-  s.props.insert(ball, 0);
-  s.spawn(
-    (function* () {
-      while (true) {
-        ph(ph() + 0.035);
-        yield* waitFor(1 / 60);
-      }
-    })(),
-  );
-  foe.node.moveToTop();
-  for (const [c, r, z] of [['p1', 70, 1.4], ['p2', 140, 2.2], ['p3', 235, 3.2]] as [Cue, number, number][]) {
-    yield* syncTo(c, 0);
-    s.spawn(shakeFx(s, 10 + r / 14, 0.3));
-    if (c === 'p2') s.spawn(fig.pose({...STAND, head: -4, torso: -2}, 0.1));
-    if (c === 'p2') cam(XK + 20, 1.1, 0.7);
-    const a = br();
-    const z0 = foe.size();
-    yield* drive(0.24, u => {
-      const e = 1 - Math.exp(-5 * u) * Math.cos(u * 12) * (1 - u);
-      br(a + (r - a) * e);
-      foe.size(z0 + (z - z0) * e);
-      foe.head(v2(XD - r * 0.35, FL - br()));
-    });
-  }
-  foe.mouth(0.9);
-  foe.be('3D');
-  s.spawn(foe.pop());
-  // Slowly...
-  yield* syncTo('look5', 0.18);
-  yield* fig.scale.x(-Math.abs(fig.scale.x()), 0.18);
-  s.spawn(fig.pose({...STAND, head: -28, torso: -8}, 0.15));
-  yield* syncTo('cam5', 0);
-  s.spawn(fig.pose({...THINK, head: 20, torso: 0, leftShoulder: 12, leftElbow: -12, rightShoulder: -12, rightElbow: -14}, 0.1));
-  yield* syncTo('run5', 0.12);
-  yield* fig.pose({...RECOIL, leftShoulder: -150, rightShoulder: -150}, 0.12);
-  const b0 = foe.head().x;
-  s.spawn(sprint(s, XK + 190 + 1050, 'black', yS, 126, -10));
-  s.cam(v2(XK + 20, camY(1.1)));
-  s.spawn(s.cam(v2(XK + 620, camY(1.1)), left('black'), easeInOutSine));
-  yield* drive('black', u => {
-    const e = u * u;
-    foe.head(v2(b0 + 1130 * e, FL - br()));
-    foe.tilt(((1130 * e) / br()) * 57.3);
-    ph(ph() + 0.1 * u);
-  });
-  s.blackout.opacity(1);
-  yield* waitFor(1);
-  void [mean, side, turnFor, XK, RECOIL];
+  s.spawn(laugh(0.48, LAUGH));
+  yield* teamAct(s, k, foe, tip4, t5);
 }
 
 function match5(_a: Pts, b: Pts): Pts {
@@ -692,14 +493,6 @@ function match5(_a: Pts, b: Pts): Pts {
 function* sprintBack(k: Kit, x: number, to: Cue): ThreadGenerator {
   yield* k.fig.pose({...STAND, torso: -10, head: 4, leftShoulder: -100, rightShoulder: -110}, 0.06);
   yield* k.fig.walkTo(x, {steps: 3, arriveAt: at(to), settle: false, mode: 'backward'} as never);
-  k.fig.y(k.yS);
-}
-/** An easy stroll, hands swinging. */
-function* sprintWalk(k: Kit, x: number, t: number): ThreadGenerator {
-  k.face(1);
-  k.fig.y(k.yS);
-  k.fig.setPose(STAND);
-  yield* k.fig.walkTo(x, {steps: 4, arriveAt: t, settle: false});
   k.fig.y(k.yS);
 }
 void useTime;

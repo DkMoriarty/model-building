@@ -88,17 +88,36 @@ def main() -> None:
     ev("foot", .22, ("swish", .5)); ev("wedge", .2, ("clang", 1.0), ("thud", .9), ("crack", .5)); ev("hush", .9); ev("peek", .1)
     ev("ps1", .5, ("grind", .4, {"length": .3})); ev("ps2", .42, ("grind", .45, {"length": .3})); ev("ps3", .38, ("grind", .5, {"length": .3}))
     ev("ha4", .45, ("laugh", .7, {"seed": 4}))
-    for k in range(4):
-        ev(f"d{k}", .3 if k else .75, ("thud", .35), ("tock", .3))
-    ev("pick", .4, ("tink", .5)); ev("sly", .4); ev("poke", .5, ("pop", 1.0), ("crack", .8), ("boom", .5)); ev("zig", .08, ("whoosh", .7), ("screech", .3, {"length": .9}), ("whistle", .35, {"length": 1.3}))
-    ev("bonk2", 1.75, ("thud", .6), ("tink", .8), oof(.7)); ev("palm", .4, ("tink", .4)); ev("sad", .3, ("sigh", .35, {"length": .7})); ev("aww", .55); ev("pat1", .35, ("thud", .2)); ev("pat2", .22, ("thud", .2))
-    ev("hug", .45, ("ding", .3)); ev("downP", .95, ("tink", .4)); ev("leave", .3); ev("shk", .55, ("rattle", .5)); ev("p1", .35, ("ratchet", .5), ("thud", .5)); ev("p2", .3, ("ratchet", .7), ("boom", .6)); ev("p3", .32, ("ratchet", .8), ("boom", .9), ("shing", .5))
-    ev("look5", .45); ev("cam5", .45, ("blip", .4)); ev("run5", .4, ("swish", .6), ("roll", .7, {"length": 1.1})); ev("black", 1.05, ("crash", .9), oof(.8))
-    dur = round(E["black"] + 1.3, 1)
+    # ---- every scrap he cut off
+    ev("rumb", .75, ("boom", .45), ("rattle", .4)); ev("rumb2", .5, ("boom", .7), ("rattle", .5)); ev("scrap", .3, ("rattle", .6))
+    ev("rise1", 1.15, ("boom", .7), ("crack", .6)); ev("rise2", .34, ("boom", .8), ("crack", .7)); ev("rise3", .36, ("boom", .95), ("crack", .8)); ev("eyes", .42, ("shing", .6))
+    ev("roar", .45, ("screech", .5, {"length": .9}), ("boom", 1.0), ("crash", .5)); ev("glance", .95); ev("yell", .38, ("oof", .9), ("boing", .5))
+    # ---- pi saves him
+    ev("snatch", .5, ("whoosh", .7), ("clang", .5), oof(1)); ev("hoist", .45, ("whistle", .3, {"length": .45})); ev("dang", .1); ev("think", .4, ("blip", .4)); ev("free", .62, ("pop", .8)); ev("ram0", .35, ("roll", .8, {"length": .65}))
+    ev("ram", .6, ("crash", .9), ("boom", 1.0), ("clang", .8)); ev("sit9", .7, ("thud", .7), oof(.8)); ev("sure", .3, ("blip", .4))
+    # ---- he saves pi
+    ev("seize", .75, ("whoosh", .7), ("clang", .9)); ev("fall9", .7, ("thud", .8), oof(1)); ev("crush1", .2, ("grind", .5, {"length": .3}), ("crack", .7)); ev("crush2", .34, ("grind", .5, {"length": .3}), ("crack", .8)); ev("crush3", .34, ("grind", .5, {"length": .3}), ("crack", .9))
+    ev("plea", .3, ("sigh", .4, {"length": .6})); ev("flee", .4, ("swish", .5)); ev("stop9", .45, ("screech", .22, {"length": .3})); ev("halt9", .6); ev("pick9", .5, ("tink", .7), ("shing", .5)); ev("dash9", .25, ("swish", .6)); ev("leap9", .42, ("boing", .6), ("whoosh", .6))
+    ev("slice", .45, ("shing", 1.0), ("crack", 1.0), ("boom", .7)); ev("drop9", .55, ("thud", .9), ("thud", .7))
+    # ---- partners
+    ev("face9", .4); ev("bump", .6, ("clang", 1.0), ("boom", .8), ("ding", .6)); ev("glare", .42, ("shing", .5))
+    ev("spit", .5, ("whoosh", .7)); ev("box9", .3, ("ratchet", .6), ("clang", .8)); ev("bl1", .22, ("tock", .9), ("clang", .4)); ev("bl2", .24, ("tock", .9), ("clang", .4)); ev("bl3", .24, ("tock", .9), ("clang", .4))
+    ev("bat9", .42, ("ratchet", .5), ("shing", .8)); ev("spit2", .42, ("whoosh", .8)); ev("crackb", .36, ("crack", 1.0), ("tock", 1.0), ("boom", .5)); ev("eyeh", .2, ("pop", .8), ("thud", .9), oof(.7)); ev("wheel9", .75, ("ratchet", .6), ("pop", .5)); ev("mount", .5, ("thud", .6))
+    ev("charge", .22, ("roll", .8, {"length": .95}), ("whistle", .3, {"length": .9})); ev("swal", .95, ("whoosh", .8)); ev("gulp9", .12, ("thud", 1.0), ("boom", .6))
+    # ---- it ate them. Three. Four. Five.
+    ev("hush9", .35); ev("burp", 1.0, ("oof", .5)); 
+    for k, d in enumerate([.8, .42, .34, .28, .22, .18, .16, .14, .24]):
+        ev(f"in{k+3}", d, ("tock", .6 + .04 * k), ("ratchet", .35 + .05 * k))
+    ev("swell9", .2, ("tension", .6, {"length": .7})); ev("kaboom", .7, ("crash", 1.0), ("boom", 1.0), ("pop", 1.0), ("shatter", .4))
+    # ---- and
+    ev("landS", 1.1, ("thud", .8), oof(.8)); ev("landQ", .2, ("boing", .6), ("thud", .5)); ev("calm9", .45); ev("tiny", .4, ("blip", .5)); ev("scar", .35, ("rattle", .25)); ev("give9", .6); ev("hop9", .45, ("tock", .3)); ev("kiss", .32, ("ding", .5))
+    ev("yay", .4, ("laugh", .6, {"seed": 9}), ("pop", .6)); ev("high", 1.1, ("clang", .5), ("ding", .7), ("pop", .6)); ev("hug9", .5, ("shimmer", .4, {"length": .8})); ev("card9", .7, ("swish", .4)); ev("plus9", .5, ("ding", .9), ("pop", .6))
+    ev("ride9", 1.0, ("boing", .5)); ev("off9", .5, ("roll", .5, {"length": 1.8}), ("laugh", .5, {"seed": 4})); ev("black", 2.0, ("pop", .6))
+    dur = round(E["black"] + .8, 1)
 
     pairs = [("open", "cTrip"), ("cDown", "cBlack"), ("drop", "bonk"), ("dust", "back"), ("mad", "st4"), ("huh1", "fling"), ("guard", "w1"), ("w2", "catch"), ("twirl", "snap1"),
              ("join", "bite"), ("rn1", "off"), ("grab", "jam"), ("punch", "butt2"), ("smirk", "tm1"), ("tm2", "chop4"), ("hop4", "box"), ("upW", "chop5"), ("pr1", "chop6"), ("rage", "last"), ("gulp2", "flat"),
-             ("onTop", "flung"), ("g1", "g3"), ("chase", "trip"), ("down", "wedge"), ("ps1", "ps3"), ("sly", "poke"), ("zig", "bonk2"), ("shk", "p3"), ("run5", "black")]
+             ("onTop", "flung"), ("g1", "g3"), ("chase", "trip"), ("down", "wedge"), ("ps1", "ps3"), ("rumb", "roar"), ("snatch", "ram"), ("seize", "crush3"), ("dash9", "slice"), ("spit", "bl3"), ("spit2", "eyeh"), ("charge", "swal"), ("in3", "kaboom")]
     sw = [(E[a], E[b]) for a, b in pairs]
     for (a, b), (c, _) in zip(sw, sw[1:]):
         assert a < b <= c, (a, b, c)
@@ -107,10 +126,10 @@ def main() -> None:
     story = {
         "title": "Spark vs Geometry: the fight", "bpm": 100, "sampleRate": 48000, "duration": dur, "voices": {}, "lines": [], "events": E, "sfx": S,
         "music": [{"section": "hush", "from": 0, "to": dur}],
-        "bed": {"swells": sw, "roots": [(0, 41.2), (E["title"], 55.0), (E["stand1"], 49.0), (E["join"], 46.2), (E["tri"], 41.2), (E["zen"], 49.0), (E["rage"], 55.0), (E["nudge"], 41.2), (E["chase"], 36.7), (E["poke"], 55.0), (E["shk"], 36.7)], "accents": acc},
+        "bed": {"swells": sw, "roots": [(0, 41.2), (E["title"], 55.0), (E["stand1"], 49.0), (E["join"], 46.2), (E["tri"], 41.2), (E["zen"], 49.0), (E["rage"], 55.0), (E["nudge"], 41.2), (E["chase"], 36.7), (E["rumb"], 32.7), (E["bump"], 49.0), (E["in3"], 41.2), (E["kaboom"], 65.4)], "accents": acc},
         "musicGain": 2.2, "musicLowpass": 4000,
-        "musicDuck": [[E[k] - .04, E[k] + .5, -8] for k in ("bonk", "st4", "catch", "bite", "jam", "chop4", "wedge", "poke")],
-        "silences": [{"from": E["cBlack"] + .4, "to": E["title"]}, {"from": E["wedge"] + .6, "to": E["ps1"]}, {"from": E["bow2"] + .1, "to": E["nudge"]}, {"from": E["black"] + .45, "to": dur}],
+        "musicDuck": [[E[k] - .04, E[k] + .5, -8] for k in ("bonk", "st4", "catch", "bite", "jam", "chop4", "wedge", "ram", "slice", "bump", "kaboom")],
+        "silences": [{"from": E["cBlack"] + .4, "to": E["title"]}, {"from": E["wedge"] + .6, "to": E["ps1"]}, {"from": E["bow2"] + .1, "to": E["nudge"]}, {"from": E["gulp9"] + .5, "to": E["burp"]}],
         "world": {"floor": FLOOR, "g": round(G, 3), "U": U, "headTop": HEAD_TOP, "headDx": HEAD_DX},
         "physics": {"sides": SIDES},
         "audit": {"impacts": sorted(heard), "holds": [k for k in E if k not in heard],

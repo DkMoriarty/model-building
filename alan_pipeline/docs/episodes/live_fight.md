@@ -4,7 +4,8 @@ The story and timing of `first_fight.md`, given the character and liveliness of 
 - **Spark** keeps the same skeleton and choreography. `live.ts` `Skin` draws him over it: soft curved limbs that whip (joints lag, hands and feet stay exactly on their marks), a head that bobs, squash on landings, stretch in falls, blinks, a glow, and goggles with eight moods set per cue (`MOODS` in the scene).
 - **The number is the villain.** The digit inside the shape is its side count, with eyes and a mouth: 1, 2, 3 ... 96, then pi. Colour heats up with each side (yellow to red), the flurry runs through the rainbow, the wheel is purple with teeth.
 - **New gags:** the 4 stamps on the roof of the box; the 7 climbs out and hooks his ankle; the digits of pi pour off the wheel and chase him.
-- **The first corner he cuts off is the pet.** It has one eye, wedges itself under the wheel to save him, joins the hug, and is first to see the 3D sphere.
+- **The first corner he cuts off is the pet.** It has one eye, wedges itself under the wheel to save him, becomes his sword, and makes friends with the others.
+- **Act three (owner, 2026-12-29: "they fight and some monster emerge, then both fight the same, get together, save each other, happy ending"):** the scraps he cut off all film come back as one monster (`beast.ts`, `acts/team.ts`). It takes Spark and pi rams it; it takes pi and Spark runs, stops, goes back. Then every shape he fought is on his side: the 4 is a shield, the 1 a bat, the wheel a ride. It swallows them both, and its belly counts 3, 4, 5 ... pi until it bursts back into frightened little corners, which the pet greets first. The title changes from "vs" to "+".
 - **World:** deep blue, faint instruments far behind, lit by the villain's colour.
 
 Font: Anton (SIL OFL 1.1, `src/live_fight/font/OFL.txt`). Pi is drawn by hand: the font has none.

@@ -175,3 +175,6 @@ a study or a mistake teaches something.
 - When the owner names a film as the reference, check for the newest one by date (Drive as well as the repos) before studying it.
 - Liveliness can be a skin over a finished skeleton: contacts stay true because only the middle joints, head and overall squash are allowed to lag.
 - A digit with eyes must still read as a digit: put the eyes on top of it, not across it.
+- Build the monster out of what the heroes did: a new threat needs no introduction if the audience has already seen every piece of it.
+- A rescue only counts if leaving was possible. Give each hero one beat of nearly walking away.
+- Do not run the typecheck while the cue file is being rebuilt: it reads the old cue names.

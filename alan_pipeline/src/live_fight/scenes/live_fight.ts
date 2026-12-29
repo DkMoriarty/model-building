@@ -1,5 +1,5 @@
 import {Line, makeScene2D, Node, Txt} from '@motion-canvas/2d';
-import {all, ThreadGenerator, useTime, waitFor} from '@motion-canvas/core';
+import {all, createSignal, ThreadGenerator, useTime, Vector2, waitFor} from '@motion-canvas/core';
 import {frameAuditor} from '../../first_light/audit';
 import {buildTurn, FLOOR, TurnStage} from '../../first_turn/world';
 import {v2} from '../../first_angle/parts';
@@ -23,12 +23,16 @@ export default makeScene2D(function* (view) {
       [at('fling'), at('butt1') + 0.2, 'he is thrown'],
       [at('sky'), at('skyL'), 'bitten, straight up'],
       [at('chase'), at('wedge'), 'the chase'],
-      [at('run5'), duration, 'he runs out of the film'],
+      [at('swal') - 0.4, at('kaboom') + 0.1, 'inside the monster'],
+      [at('off9') + 0.9, duration, 'they ride out of the film'],
     ], 1.8),
   );
   const foe = new Foe(s.props);
   foe.closed(true);
-  backdrop(s, () => foe.head(), () => foe.col());
+  const room = createSignal<{p: Vector2; c: string} | null>(null);
+  const lit = s as unknown as {room: typeof room};
+  lit.room = room;
+  backdrop(s, () => room()?.p ?? foe.head(), () => room()?.c ?? foe.col());
   const skin = new Skin(s);
   s.spawn(feel(skin));
   s.spawn(marks(s));
@@ -53,8 +57,10 @@ const MOODS: [Cue, Mood][] = [
   ['yank', 'mad'], ['snap1', 'mad'], ['toss1', 'happy'], ['bow1', 'shut'], ['ha2', 'happy'], ['bite', 'wide'], ['rn1', 'x'], ['rn2', 'wide'], ['tug', 'shut'], ['off', 'x'], ['n1', 'wide'], ['grab', 'mad'], ['ha3', 'happy'],
   ['tri', 'wide'], ['punch', 'x'], ['butt2', 'x'], ['dizzy', 'dizzy'], ['smirk', 'dizzy'], ['tm1', 'x'], ['tm2', 'wide'], ['zen', 'shut'], ['chop4', 'mad'], ['twink', 'happy'], ['four', 'dot'], ['huh4', 'wide'], ['box', 'x'], ['mm1', 'dot'], ['mm3', 'wide'],
   ['shrugM', 'shut'], ['upW', 'mad'], ['landU', 'happy'], ['five', 'wide'], ['pr1', 'mad'], ['yank7', 'wide'], ['butt7', 'x'], ['ha7', 'dizzy'], ['rage', 'mad'], ['blow', 'happy'], ['bow2', 'shut'], ['nudge', 'dot'], ['turn1', 'wide'], ['flat', 'x'], ['peel', 'dizzy'], ['again', 'mad'],
-  ['onTop', 'happy'], ['faster', 'wide'], ['butt3', 'x'], ['g1', 'dot'], ['g2', 'wide'], ['trip', 'x'], ['down', 'wide'], ['wedge', 'shut'], ['peek', 'dot'], ['ps1', 'wide'], ['ha4', 'happy'], ['sly', 'mad'], ['poke', 'wide'], ['bonk2', 'x'], ['palm', 'dot'], ['sad', 'cute'], ['pat1', 'happy'],
-  ['downP', 'happy'], ['shk', 'happy'], ['look5', 'dot'], ['cam5', 'wide'],
+  ['onTop', 'happy'], ['faster', 'wide'], ['butt3', 'x'], ['g1', 'dot'], ['g2', 'wide'], ['trip', 'x'], ['down', 'wide'], ['wedge', 'shut'], ['peek', 'dot'], ['ps1', 'wide'], ['ha4', 'happy'],
+  ['rumb', 'dot'], ['rumb2', 'wide'], ['rise1', 'wide'], ['roar', 'shut'], ['glance', 'wide'], ['yell', 'x'], ['snatch', 'x'], ['hoist', 'wide'], ['ram', 'x'], ['sure', 'cute'], ['seize', 'wide'], ['fall9', 'x'], ['crush1', 'wide'], ['flee', 'wide'],
+  ['stop9', 'shut'], ['halt9', 'cute'], ['pick9', 'mad'], ['face9', 'cute'], ['bump', 'happy'], ['glare', 'mad'], ['box9', 'shut'], ['bl2', 'dot'], ['bat9', 'mad'], ['eyeh', 'happy'], ['wheel9', 'mad'],
+  ['kaboom', 'x'], ['landS', 'dizzy'], ['calm9', 'dot'], ['tiny', 'wide'], ['scar', 'cute'], ['kiss', 'happy'],
 ];
 function* feel(skin: Skin): ThreadGenerator {
   for (const [c, m] of [...MOODS].sort((a, b) => at(a[0]) - at(b[0]))) {
@@ -64,8 +70,9 @@ function* feel(skin: Skin): ThreadGenerator {
 }
 const MARKS: [Cue, number, Mark, number][] = [
   ['open', 0.1, 'sweat', 1.4], ['bonk', 0.1, '!', 0.3], ['gig1', 0.1, '?', 0.3], ['huh1', 0, '?', 0.35], ['stand1', 0.05, '!', 0.4], ['w1', 0.02, 'stars', 0.25], ['over', 0, 'sweat', 0.35], ['bite', 0, '!', 0.4], ['rn1', 0, 'sweat', 0.8], ['tri', 0.1, '!', 0.4],
-  ['dizzy', 0, 'stars', 1.0], ['four', 0, '?', 0.35], ['box', 0.2, '?', 0.7], ['five', 0.05, '!', 0.3], ['butt7', 0, 'stars', 0.5], ['turn1', 0.05, '!', 0.6], ['peel', 0.4, 'stars', 0.4], ['faster', 0, 'sweat', 0.8], ['butt3', 0.05, 'stars', 0.5], ['g3', 0, 'sweat', 0.6],
-  ['chase', 0.2, 'sweat', 1.4], ['down', 0, '!', 0.3], ['ps1', 0, 'sweat', 0.9], ['bonk2', 0, 'stars', 0.3], ['hug', 0.1, 'heart', 0.8], ['p2', 0.05, '?', 0.4], ['cam5', 0, '!', 0.4],
+  ['dizzy', 0, 'stars', 1.0], ['four', 0, '?', 0.35], ['five', 0.05, '!', 0.3], ['butt7', 0, 'stars', 0.5], ['turn1', 0.05, '!', 0.6], ['peel', 0.4, 'stars', 0.4], ['faster', 0, 'sweat', 0.8], ['butt3', 0.05, 'stars', 0.5], ['g3', 0, 'sweat', 0.6],
+  ['chase', 0.2, 'sweat', 1.4], ['down', 0, '!', 0.3], ['ps1', 0, 'sweat', 0.9], ['rumb', 0.1, '?', 0.4], ['rise3', 0, 'sweat', 0.7], ['yell', 0, '!', 0.3], ['hoist', 0, 'sweat', 1.6], ['sure', 0.1, '?', 0.45], ['crush1', 0.1, '!', 0.4],
+  ['stop9', 0.1, 'sweat', 0.5], ['pick9', 0.05, '!', 0.3], ['landS', 0, 'stars', 0.6], ['kiss', 0.05, 'heart', 0.5], ['hug9', 0.15, 'heart', 1.1],
 ];
 function* marks(s: TurnStage): ThreadGenerator {
   for (const [c, d, k, hold] of [...MARKS].sort((a, b) => at(a[0]) + a[1] - at(b[0]) - b[1])) {
