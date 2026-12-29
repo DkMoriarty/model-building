@@ -165,3 +165,8 @@ a study or a mistake teaches something.
 - Solve his body from his hands: `holdBody` puts his hands on the jaw's underside, and the angle follows from hand height and distance to the hinge, so walking in really opens it.
 - A shape under a moving arm needs the thickness of both rods in its contact equation, or the arm cuts through it.
 - Name a cue after an impact (`kick…`, `title…`) only if it makes a sound: the auditor matches prefixes.
+
+## SPARK vs GEOMETRY, the fight (`first_fight`)
+- Owner's note on `first_angle`: motion, movement and style right; the story lacked comedy, drama, a fight and evolution, and was slow. Fix: one shapeshifting villain, one true running joke (cut a corner, gain a side), a cue every 0.4 s, 69 s.
+- Every win causes the next form. The hero never meets a new enemy; he makes it.
+- The save is an object thrown away early (the first corner), seen first in the cold open.

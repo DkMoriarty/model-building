@@ -41,6 +41,7 @@ const PROJECTS = {
   first_star: {audio: 'audio/first_star/master.wav', video: 'first_star'},
   first_turn: {audio: 'audio/first_turn/master.wav', video: 'first_turn'},
   first_angle: {audio: 'audio/first_angle/master.wav', video: 'first_angle'},
+  first_fight: {audio: 'audio/first_fight/master.wav', video: 'first_fight'},
 };
 const projectName = String(args.project ?? 'alan_pipeline');
 if (!PROJECTS[projectName]) {
