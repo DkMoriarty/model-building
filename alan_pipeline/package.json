@@ -21,7 +21,9 @@
     "render:star": "node scripts/render.mjs --project=first_star --strict",
     "audio:star": "python tools/build_space_audio.py --episode first_star",
     "render:turn": "node scripts/render.mjs --project=first_turn --strict",
-    "audio:turn": "python tools/build_space_audio.py --episode first_turn"
+    "audio:turn": "python tools/build_space_audio.py --episode first_turn",
+    "render:angle": "node scripts/render.mjs --project=first_angle --strict",
+    "audio:angle": "python tools/build_space_audio.py --episode first_angle"
   },
   "engines": {
     "node": ">=18.18"

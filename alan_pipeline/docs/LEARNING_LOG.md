@@ -158,3 +158,10 @@ a study or a mistake teaches something.
   in slab by slab, the false line rises out of the proof, Spark throws "+ 1"
   into Euler's equation. Watch the reference before guessing what the user
   means; their words describe a feeling, the frames show the technique.
+
+## SPARK vs GEOMETRY (`first_angle`)
+- The hero makes his own villain: the line he snaps for a joke comes back as the giant angle. One cause, one film.
+- The answer sits in plain sight as the boring beat (the triangle that won't move) and returns as the only thing that works.
+- Solve his body from his hands: `holdBody` puts his hands on the jaw's underside, and the angle follows from hand height and distance to the hinge, so walking in really opens it.
+- A shape under a moving arm needs the thickness of both rods in its contact equation, or the arm cuts through it.
+- Name a cue after an impact (`kick…`, `title…`) only if it makes a sound: the auditor matches prefixes.
