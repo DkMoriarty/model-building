@@ -86,7 +86,11 @@ put(C["open"], pop(700), .3, -.3); put(C["open"] + .06, voice(700, 900, .1, (900
 for dt in (.36, .46): put(C["open"] + dt, np.sin(2*np.pi*2300*tt(.06)) * np.sin(np.pi*np.linspace(0, 1, int(.06*SR))), .12, .2)
 put(C["bark"], bark(230, .16), .6, -.2); put(C["bark"] + .16, bark(190, .22), .6, -.2); put(C["bark"], snare(), .4); put(C["bark"], brass(57, .3), .14); put(C["bark"], slide(500, 1300, .16), .12, .2); put(C["bark"] + .34, step(), .8, .1)
 put(C["bark"] + .05, slide(900, 1700, .14), .1, .6); put(C["bark"] + .28, step(), .3, .7)
+put(C["goal"], voice(420, 620, .2, (800, 1500)), .3); put(C["goal"], pop(800), .25)
+for k in (0, .13): put(C["goal"] + .45 + k, voice(520, 380, .08, (900, 1900)), .3, -.6); put(C["goal"] + .45 + k, ad(noise(.07, 900, 4000), .002, 50), .16, -.6)
+for dt, m in ((.3, 69), (.55, 68), (.8, 64)): put(C["goal"] + dt, box(m, 1.2), .16, -.3)
 # ------------------------------------------------ quiet
+for k, m in enumerate((81, 85, 88, 93)): put(C["lotus"] + .5 + k * .33, box(m, .7), .09, -.6); put(C["lotus"] + .5 + k * .33, ad(glide(380 + 60*k, 620 + 80*k, .1), .003, 16), .12, -.6)
 for m, g in ((45, .07), (52, .055), (57, .05), (61, .035)):
     d = R(C["look"]) - R(C["lotus"]); t = tt(d); put(C["lotus"], np.sin(2*np.pi*hz(m)*t + .6*np.sin(2*np.pi*.5*t)) * np.minimum(1, t/.6) * np.minimum(1, (d - t)/.2).clip(0, 1), g * 1.3)
 put(C["lotus"] + .3, voice(130, 128, 1.3, (350, 700)), .3, .1)
@@ -98,12 +102,23 @@ for k, m in enumerate((72, 71, 70, 69)): put(C["look"] - .02 + k * .05, box(m, .
 # ------------------------------------------------ slow: the finger
 slowmo(W[0], 33); a = R(C["look"] + .16); putr(a, voice(150, 74, 1.7, (420, 760)), .75, -.3); putr(a + .1, voice(152, 80, 1.5, (400, 900)), .3, -.3)
 put(C["tap"], pingy(1, 5), .5, .3); put(C["tap"], boom(1.5, 1.3, 140, 32), .95); put(C["tap"], slap(1.1), .7)
-for k in range(14): put(C["tap"] + .02 + k * .028, pop(420 + 60 * k), .22, .4)
-x = voice(120, 330, .5, (450, 900)); put(C["tap"] + .02, x, .5, .4); put(C["tap"] + .4, boom(1.2, .8, 90, 34), .8, .4); put(C["fall"], thud(), .7, .1)
+put(C["tap"] + .22, step(), .5, .1)
+# ------------------------------------------------ five minutes, five hours, five days: a lift tune that cannot stop
+r0, r1 = R(C["later1"]), R(C["huh"]) - .06; tune = (76, 79, 84, 79, 81, 79, 76, 72, 74, 77, 81, 77, 79, 76, 72, 67); k = 0; q = r0
+while q < r1:
+    u = (q - r0) / (r1 - r0); g = .19 - .12 * u ** .8; put_m = tune[k % 16] + 2 * int(u * 5)
+    putr(q, box(put_m, .4), .13, .2 * (-1) ** k); putr(q, tick(k % 2), .5, -.4); putr(q, pizz((48, 55)[k % 2] + 2 * int(u * 5), .25), .28)
+    if k % 2 == 0: putr(q, kickd(), .3)
+    q += g; k += 1
+for k in range(6): put(C["later1"] + .3 + k * .36, voice(200 - 12*k, 120, .12, (420, 850)), .35, .5); put(C["later1"] + .36 + k * .36, pop(300 - 20 * k), .25, .5)
+x = glide(300, 900, r1 - r0, 1.5, (1, .3)); putr(r0, x * np.linspace(0, 1, len(x)) ** 2, .05)
+put(C["huh"], voice(260, 420, .26, (700, 1300)), .5); put(C["huh"], tick(0), .6); put(C["huh"] + .32, creak(90, .24), .3, .5)
+put(C["burp"], voice(110, 70, .75, (420, 840)) * (.55 + .45*np.sign(np.sin(2*np.pi*(27*tt(.75) + 6*tt(.75)**2)))), 1.0, .4); put(C["burp"], voice(74, 58, .7, (300, 620)), .5, .4); put(C["burp"], whoosh(.7, 200, 3000), .45); put(C["burp"], boom(1, .7), .6); put(C["burp"] + .1, slide(500, 1300, .4), .1, -.5)
+put(C["fall"], thud(), .7, .1)
 put(C["roar"], voice(130, 88, .6, (480, 980)) * (.65 + .35*np.sign(np.sin(2*np.pi*36*tt(.6)))), .95, .4); put(C["roar"], brass(38, .5), .22, .3); put(C["roar"], brass(44, .5), .16, .3); put(C["roar"] + .03, whoosh(.5, 200, 1800), .3, .3)
-groove(R(C["fall"]) + .1, R(W[1]["a"]) - .05, 45, .125, .9)
+groove(R(C["fall"]) + .05, R(W[1]["a"]) - .05, 45, .125, .9)
 # ------------------------------------------------ slow: bullet time
-for k in range(5): put(7.55 + k * .07, pop(300 + 40 * k), .4, .4); put(7.55 + k * .07, pingy(1, k), .1, .4)
+for k in range(5): put(11.70 + k * .07, pop(300 + 40 * k), .4, .4); put(11.70 + k * .07, pingy(1, k), .1, .4)
 slowmo(W[1], 35); a, b = R(W[1]["a"]), R(W[1]["b"])
 for k in range(8): d = .75; t = tt(d); u = np.linspace(0, 1, len(t)); y = band(rng.standard_normal(len(t)), 160, 900 - 40 * k); y = y / np.abs(y).max() * np.sin(np.pi * u) ** 2; putr(a + .1 + k * .29, y, .3, .7 - .2 * k); putr(a + .1 + k * .29, glide(260 - 9*k, 120, d, .6, (1, .5, .3)) * np.sin(np.pi * u) ** 2, .07, .6 - .2 * k)
 putr(a + .3, creak(70, .9), .12)
@@ -128,8 +143,14 @@ for k in range(4): put(C["laugh"] + k * .16, voice(140 - 6*k, 100, .14, (480, 98
 r0, r1 = R(C["away"]), R(C["no"]); k = r0
 while k < r1: putr(k, pop(700 - 420 * (k - r0) / (r1 - r0)), .1, .5); k += .085
 for k, m in enumerate((61, 64, 69, 73, 76, 73, 69)): put(C["away"] + .05 + k * .21, box(m, 1.2), .14, -.2); put(C["away"] + .05 + k * .21, pizz((45, 45, 42, 42, 38, 40, 40)[k], .4), .22)
-put(C["hey"], voice(190, 160, .22, (600, 1100)), .4, .5); put(C["look2"], voice(270, 340, .16, (700, 1300)), .45, .5); put(C["look2"] + .18, voice(300, 380, .14, (700, 1300)), .45, .5); put(C["look2"] + .34, voice(420, 300, .3, (750, 1400)), .5, .5)
-for q in (.15, .31, .47): put(C["look2"] + q, step(), .4, .5)
+put(C["ow"], voice(420, 260, .2, (700, 1300)), .5, .5); put(C["crunch"] + .1, slide(700, 1500, .2), .1, .3); put(C["ow"] + .2, tick(1), .5, -.2)
+put(C["hey"], voice(190, 160, .22, (600, 1100)), .4, .5)
+for k, m in enumerate((67, 72, 76, 79)): put(C["pizza"] + k * .07, brass(m, .1 if k < 3 else .3), .13, .4)      # a small salesman's fanfare
+put(C["pizza"], voice(300, 420, .16, (750, 1400)), .5, .5); put(C["pizza"] + .17, voice(400, 330, .24, (850, 1600)), .5, .5); chord(C["tempt"], (76, 80, 83), .16); put(C["tempt"] + .06, voice(330, 470, .22, (800, 1500)), .35)
+put(C["ahem"], voice(170, 150, .1, (450, 900)), .55, -.3); put(C["ahem"] + .13, voice(200, 140, .2, (550, 1000)), .65, -.3); put(C["ahem"] + .3, voice(300, 220, .16, (700, 1200)), .25)
+for k, m in enumerate((57, 57, 56)): put(C["work"] + k * .13, pizz(m, .5), .4, .4)
+put(C["work"], voice(150, 140, .16, (480, 900)), .5, .5); put(C["work"] + .26, voice(145, 110, .26, (450, 850)), .55, .5)
+for k, f in enumerate((380, 470, 560, 700)): put(C["tantrum"] + k * .13, voice(f, f * (1.25 if k == 3 else 1.1), .12 if k < 3 else .4, (800, 1600)), .5, .5); put(C["tantrum"] + .13 + k * .15, thud(), .4, .5)
 chord(C["aha"], (81, 85, 88), .2); put(C["aha"], pop(900), .3)
 put(C["no"], voice(330, 250, .3, (650, 1150)), .6, -.1); put(C["no"], kickd(), .6); put(C["no"], brass(45, .3), .16)
 put(C["mad"], voice(110, 210, .5, (460, 950)) * (.65 + .35*np.sign(np.sin(2*np.pi*34*tt(.5)))), .8, .5); put(C["mad"], brass(39, .4), .2, .4)
@@ -150,13 +171,20 @@ k = R(C["beam"]); r1 = R(C["zero"])
 while k < r1: putr(k, pop(1500 - 1100 * (k - R(C["beam"])) / d), .16, .5); k += .035
 put(C["zero"], slide(900, 300, .24), .14, .6); put(C["zero"] + .24, step(), .6, .6); put(C["zero"] + .3, voice(620, 420, .34, (700, 1300)), .32, .6); put(C["poof"], pop(500), .4, .6); put(C["poof"], ad(noise(.2, 800, 4000), .002, 18), .2, .6)
 put(C["home"], slide(700, 1200, .15), .14, -.1); put(C["home"] + .32, thud(), .8, -.3); put(C["home"] + .32, shutter(), .8, -.3); put(C["home"] + .4, slap(.4), .3, -.3)
-put(C["top"], boom(1.2, 1.2), .8); put(C["top"], ad(noise(1.1, 1500, 8000), .002, 3.4), .24); put(C["top"], voice(520, 760, .3, (850, 1600)), .4)
+# ------------------------------------------------ the plant
+for k, m in enumerate((69, 73, 76, 81)): t0 = C["grow"] + (.2, .5, .8, 1.1)[k]; chord(t0, (m, m + 4, m + 7), .16); put(t0, creak(180 + 60 * k, .18), .16, -.6); put(t0, slide(300 + 90*k, 620 + 160*k, .18), .14, -.6); put(t0, pizz(m - 24, .5), .4)
+put(C["grow"] + .1, voice(520, 640, .16, (900, 1700)), .22, -.6)
+a, b = R(W[4]["a"]), R(W[4]["b"]); d = b - a; t = tt(d); u = t / d
+for q, m in enumerate((69, 73, 76, 81)): putr(a, np.sin(2*np.pi*hz(m)*t) * u ** 1.5 * (.7 + .3*np.sin(2*np.pi*7*t)), .07, (q - 1.5) * .4)
+putr(a, kickd(), .7); putr(a + .5, kickd(), .7); putr(max(a, b - .8), noise(.8, 800, 8000) * np.linspace(0, 1, int(.8 * SR)) ** 3, .2)
+put(C["top"], boom(1.2, 1.2), .8); put(C["top"], ad(noise(1.1, 1500, 8000), .002, 3.4), .24); put(C["top"], voice(520, 760, .3, (850, 1600)), .45); put(C["top"] + .06, voice(760, 980, .34, (950, 1800)), .3, -.6)
 for k, (dt, m) in enumerate(((0, 69), (.12, 73), (.24, 76), (.4, 73), (.52, 81))): put(C["top"] + dt, brass(m, .11 if k < 4 else .32), .14); put(C["top"] + dt, box(m + 12, .9), .14, .3 * (-1) ** k); put(C["top"] + dt, snare(.6), .14)
 for k, (dt, m) in enumerate(((.05, 69), (.27, 73), (.49, 76), (.71, 81), (.95, 76), (1.17, 73), (1.39, 74), (1.61, 76), (1.9, 81))): put(C["msg"] + dt, box(m, 1.4), .18, .2 * (-1) ** k); put(C["msg"] + dt, pizz([45, 52, 57, 50, 45, 52, 50, 52, 45][k], .4), .28)
 put(C["msg"] + .65, kickd(), .45); chord(C["msg"] + .67, (57, 61, 64, 69), .13)
 for q in (.17, .34, .5): put(C["back"] + q, ad(glide(520, 760, .07), .002, 20), .28, .5)
 put(C["peek"], pingy(), .34, .4)
 for k, m in enumerate((72, 71, 70, 69)): put(C["one"] + k * .07, box(m, .4), .13)
+put(C["one"] + .22, voice(260, 230, .16, (650, 1150)), .5, -.3); put(C["one"] + .36, voice(250, 420, .24, (700, 1300)), .55, -.3); put(C["blur"] + .12, voice(560, 300, .4, (900, 1700)), .2, -.6)
 x = glide(640, 130, R(C["end"]) - R(C["blur"]) - .1, .8, (1, .4, .2)); put(C["blur"], x * np.linspace(1, .1, len(x)), .08); put(C["blur"] + .05, voice(330, 210, .4, (500, 950)), .2, -.2)
 for k in range(3): put(C["blur"] + .3 + k * .2, box((76, 80, 76)[k], .4), .09, .3)
 

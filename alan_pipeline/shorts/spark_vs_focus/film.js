@@ -55,10 +55,10 @@ function makeSim(C) {
     p: {...P.stare}, x: HOME - 5, j: 0, up: LH, off: 0, f: 1, mood: 'spiral', run: 0, tread: 0, phase: 0, vx: 0, shake: 0, hide: 0, lotus: 0,
     q: 0, qv: 0, hl: [0, 0], hv: [0, 0], d: [...WORD].map(() => ({sy: 1, sv: 0, r: 0, rv: 0, y: 0, yv: 0})), L: [...WORD].map(() => ({x: 0, y: 0, r: 0, lit: 1})),
     o: {x: LX[O], y: FLOOR - 115, r: 0, ap: .0, gx: .6, gy: -.5, mad: 0, crack: 0, tape: 0, sq: 1, sv: 0, out: 0, joy: 0},
-    m: {on: 1, x: 672, y: 0, r: 44, big: 0, mouth: 0, mad: 0, sad: 0, n: '1', sq: 1, sv: 0, back: 0, rot: 0, hum: 1}, bul: [], beam: 0, suck: 0,
+    m: {on: 1, x: 672, y: 0, r: 44, big: 0, mouth: 0, mad: 0, sad: 0, gap: 0, wear: '', n: '1', sq: 1, sv: 0, back: 0, rot: 0, hum: 1}, g: {size: .1, wilt: 1, bloom: 0, joy: 0, sq: 1, sv: 0}, beard: 0, sky: 0, sun: -1, bul: [], beam: 0, suck: 0,
     fx: [], cam: 0, camv: 0, slo: 0, z: 1, zx: 470, zy: 560, hist: [], tw: new Map(), fr: -1,
   };
-  const ev = [], later = [], ids = new Map(), o = s.o, m = s.m;
+  const ev = [], later = [], ids = new Map(), o = s.o, m = s.m, g = s.g;
   const at = (t, f) => ev.push({t, f}), at2 = (dt, f) => later.push({t: s.t + dt, f});
   const id = q => { if (!ids.has(q)) ids.set(q, ids.size); return ids.get(q); };
   const tw = (q, k, to, d, e = E.io) => { s.tw.set(id(q) + k, {o: q, k, a: q[k], b: to, t0: s.t, d: Math.max(d, .001), e}); };
@@ -66,7 +66,7 @@ function makeSim(C) {
   const fx = (kind, q = {}) => s.fx.push({kind, t0: s.t, d: .5, ...q});
   const all = f => s.d.forEach((d, i) => { const q = typeof f === 'function' ? f(i) : f; for (const k in q) d[k] += q[k]; });
   const color = (to, d = .16) => { s.cA = s.col; s.cB = to; s.cT = s.t; s.cD = d; };
-  const say = (ch, q = {}) => fx('shout', {ch, d: .6, x: 235, y: TOPY - 70, c: '#fff', s: .9, ...q});
+  const say = (ch, q = {}) => fx('shout', {ch, d: .6, x: 255, y: TOPY - 105, c: '#fff', s: .9, ...q});
   const shoutO = (ch, q = {}) => { say(ch, q); o.sv += 5; };
   const shoutM = (ch, q = {}) => { say(ch, {x: 690, y: 330, c: '#ffd0d6', ...q}); m.sv += 5; };
   const words = t => { s.line2 = t; s.dayAt = s.t; };
@@ -83,24 +83,35 @@ function makeSim(C) {
   at(C.bark, () => { shoutO('FOCUS!'); o.mad = 1; s.mood = 'wide'; face(-1, .08); pose('star', .1); jump(130, .34); s.camv = 500; tw(m, 'x', 829, .22, E.lin); m.back = 1; tw(m, 'y', 70, .1, E.out); at2(.12, () => tw(m, 'y', -190, .16, E.in)); all(i => ({yv: -300})); });
   at(C.bark + .34, () => { pose('salute', .12, E.back); s.mood = 'dot'; });
 
+  // ------------------------------------------------ what this was all about: one small plant
+  at(C.goal, () => { tw(o, 'mad', 0, .2); tw(o, 'gx', -1, .12); tw(o, 'gy', -.5, .12); face(-1); pose('bend', .22); s.mood = 'wide'; words('oh no. my plant.'); fx('mark', {ch: '!', d: .6}); g.sv -= 5; });
+  at(C.goal + .45, () => { say('*cough*', {x: 150, y: TOPY - 190, s: .42, c: '#d9e6b0', d: .55}); g.sv += 6; });
   // ------------------------------------------------ concentration: he floats, as long as nothing pings
   at(C.lotus, () => { pose('lotus', .25, E.out); s.mood = 'shut'; tw(s, 'x', HOME, .2); face(1); tw(o, 'mad', 0, .3); tw(o, 'gx', .5, .2); s.pct = 1; });
-  at(C.lotus + .3, () => { tw(s, 'off', 150, 1.5, E.io); tw(s, 'pct', 42, 1.5, E.lin); s.count = 1; o.joy = 1; tw(s, 'glow', .35, 1); });
-  at(C.ping1, () => { m.y = -190; tw(m, 'y', 0, .16, E.back); ping('ping', {y: TOPY - 130}); s.mood = 'one'; s.qv += 2; o.joy = 0; tw(o, 'gx', 1, .1); });
+  at(C.lotus + .3, () => { tw(s, 'off', 150, 1.5, E.io); tw(s, 'pct', 42, 1.5, E.lin); s.count = 1; o.joy = 1; tw(s, 'glow', .35, 1); tw(g, 'wilt', 0, 1.1); tw(g, 'size', .32, 1.5); g.joy = 1; words(''); });
+  at(C.ping1, () => { m.y = -190; tw(m, 'y', 0, .16, E.back); ping('ping', {y: TOPY - 130}); s.mood = 'one'; s.qv += 2; o.joy = 0; tw(o, 'gx', 1, .1); g.joy = 0; });
   at(C.ping1 + .35, () => { s.mood = 'shut'; fx('sweat', {d: 1.1}); });
   at(C.ping2, () => { m.back = 0; tw(m, 'x', 700, .24, E.lin); tw(m, 'y', 60, .12, E.out); at2(.12, () => tw(m, 'y', 0, .12, E.in)); });
   at(C.ping2 + .24, () => { ping('ping?'); s.mood = 'one'; tw(s, 'off', 120, .3); s.shake = 1; });
   at(C.ping3, () => { ping('PING!', {s: .8}); m.sv += 5; s.mood = 'one'; tw(s, 'pct', 30, .4); });
   at(C.look, () => { s.shake = 0; s.mood = 'heart'; words('just one look'); s.count = 0; tw(s, 'glow', 0, .3); face(1); pose('reach', .6, E.io); tw(s, 'off', 60, .6); tw(o, 'gx', .9, .1); });
   at(C.look + .16, () => { shoutO('NOOOOO!', {d: .5, s: .72, x: 335, y: 335, c: '#8fe0ff'}); tw(m, 'y', 126, .4, E.out); tw(o, 'ap', 1.25, .1); });
-  at(C.tap, () => { boomAt(640, 560, 150); s.pct = 0; words('focus 0%'); m.hum = 0; pose('blown', .08); s.mood = 'wide'; tw(s, 'off', 0, .4, E.in); jump(90, .4); tw(m, 'x', 755, .3); tw(m, 'y', 0, .4, E.in); tw(m, 'r', 150, .4, E.back); tw(m, 'big', 1, .3); m.tick = [s.t, .4, 1, 99]; m.mad = 1; color(HAZE); tw(s, 'blur', 5, .3); tw(o, 'ap', .8, .1); });
-  at(C.tap + .4, () => { m.sv -= 8; s.camv = 900; m.n = '99+'; m.tick = 0; all(i => ({yv: i > 1 ? -420 : -200})); });
+  at(C.tap, () => { boomAt(640, 560, 150); s.pct = 0; words('focus 0%'); m.hum = 0; s.mood = 'spiral'; pose('stare', .25, E.io); tw(s, 'off', 0, .25, E.in); tw(m, 'x', 715, .2); tw(m, 'y', 0, .25, E.in); color(HAZE); tw(s, 'blur', 5, .3); tw(o, 'ap', .55, .4); });
+  // ------------------------------------------------ five minutes
+  at(C.later1, () => { words('5 minutes later'); s.sun = 0; tw(s, 'sun', 4, C.huh - C.later1, E.in); m.tick = [s.t, C.huh - C.later1, 1, 99]; tw(m, 'r', 150, C.huh - C.later1, E.io); tw(m, 'x', 762, C.huh - C.later1); tw(m, 'big', 1, 1.1); m.joy = 1; tw(s, 'beard', 1, C.huh - C.later1 - .1, E.lin); tw(g, 'wilt', 1, 1.8); tw(g, 'size', .1, 2.4); tw(o, 'gy', .4, 1); });
+  at(C.later2, () => { words('5 HOURS later'); s.camv = 250; });
+  at(C.later3, () => { words('5 DAYS later'); s.camv = 350; tw(o, 'ap', .15, .5); });
+  for (let k = 0; k < 6; k++) at(C.later1 + .3 + k * .36, () => { m.sv += 3.5; fx('gulp', {d: .3}); });
+  at(C.huh, () => { s.tw.delete(id(s) + 'sun'); s.sun = -1; s.sky = 0; m.tick = 0; m.n = '99+'; m.joy = 0; s.mood = 'dot'; say('huh?', {x: 455, y: 335, s: .62, c: MINT}); words('…'); pose('stare', .12, E.back, {lean: 2, head: -12, rhx: 34, rhy: 12}); tw(o, 'ap', .9, .1); });
+  at(C.huh + .32, () => { fx('mark', {ch: '?', d: .4}); m.sv -= 7; tw(m, 'mouth', .1, .1); });
+  at(C.burp, () => { m.sv += 9; tw(m, 'mouth', 1.2, .06, E.out); say('BUUURP', {x: 470, y: 300, s: .95, c: '#ffc3f0', d: .6}); words('thank you. more.'); s.beard = 0; fx('beard', {d: 1.1, x: s.x + 40, y: TOPY - 170}); pose('blown', .08); s.mood = 'wide'; jump(100, .35); s.camv = 900; s.shake = 1; all(i => ({yv: i > 1 ? -420 : -200})); m.mad = 1; fx('wind', {d: .5}); });
+
   at(C.fall - .12, () => pose('flop', .12, E.in)); at(C.fall, () => { s.qv += 3; });
-  at(C.roar, () => { tw(m, 'mouth', 1, .1, E.back); shoutM('FEED ME!', {s: .95, x: 640, d: .65}); s.camv = 700; s.shake = 1; words('uh oh'); o.mad = 1; });
+  at(C.roar, () => { tw(m, 'mouth', 1, .1, E.back); shoutM('FEED ME!', {s: .95, x: 640, d: .6}); s.camv = 700; s.shake = 1; words('uh oh'); tw(o, 'ap', .8, .1); o.mad = 1; });
   at(C.roar + .2, () => { pose('guard', .15, E.back); s.mood = 'wide'; });
 
   // ------------------------------------------------ bullet time
-  [[7.55, 300, '@'], [7.62, 214, 'h'], [7.69, 372, '!'], [7.76, 262, 'LOL'], [7.84, 330, 'h'], [7.92, 226, '?!'], [8.0, 290, 'h'], [8.08, 206, '@'], [8.16, 352, '!']].forEach(([t, h, k], i) => at(t, () => { s.bul.push({t0: s.t, d: .52, h, k, i}); m.sv += 3; }));
+  [[11.70, 300, '@'], [11.77, 214, 'h'], [11.84, 372, '!'], [11.91, 262, 'LOL'], [11.99, 330, 'h'], [12.07, 226, '?!'], [12.15, 290, 'h'], [12.23, 206, '@'], [12.31, 352, '!']].forEach(([t, h, k], i) => at(t, () => { s.bul.push({t0: s.t, d: .52, h, k, i}); m.sv += 3; }));
   at(C.fire, () => { words('new notification x99'); });
   at(C.lean, () => { s.shake = 0; pose('matrix', .16, E.out); s.mood = 'dot'; words('not today.'); });
   at(C.ha - .1, () => { pose('stand', .1, E.back); });
@@ -114,19 +125,27 @@ function makeSim(C) {
   at(C.jump - .15, () => { tw(o, 'y', FLOOR - 100, .14); o.sv -= 6; });
   at(C.jump, () => { o.out = 1; m.tick = 0; m.n = '999+'; tw(o, 'x', 612, .5, E.lin); tw(o, 'y', 520, .5, E.out); tw(o, 'r', 450, .5, E.lin); fx('dust', {x: LX[O], y: 0, d: .5, n: 1}); fx('dust', {x: LX[O], y: 0, d: .5, n: -1}); s.L[O].lit = .25; });
   at(C.jump + .1, () => { tw(m, 'x', 772, .12, E.out); at2(.14, () => tw(m, 'x', 735, .24, E.in)); s.mood = 'wide'; words('NOT MY SPARK'); tw(m, 'mouth', 1.25, .3); });
-  at(C.crunch, () => { boomAt(640, 520, 180); fx('glass', {d: 1.1, x: 630, y: 520}); o.crack = 1; s.suck = 0; tw(m, 'mouth', .35, .06); m.sv -= 7; tw(m, 'x', 770, .3, E.out); pose('blown', .08); tw(s, 'x', HOME + 5, .35, E.out); jump(110, .4); tw(o, 'x', LX[O], .5, E.lin); tw(o, 'y', 420, .2, E.out); at2(.2, () => tw(o, 'y', FLOOR - 115, .3, E.in)); tw(o, 'r', 78, .5, E.lin); o.mad = 0; words('CRACK'); });
+  at(C.crunch, () => { boomAt(640, 520, 180); fx('glass', {d: 1.1, x: 630, y: 520}); o.crack = 1; s.suck = 0; tw(m, 'mouth', .35, .06); m.sv -= 7; tw(m, 'x', 770, .3, E.out); pose('blown', .08); tw(s, 'x', HOME + 5, .35, E.out); jump(110, .4); tw(o, 'x', LX[O], .5, E.lin); tw(o, 'y', 420, .2, E.out); at2(.2, () => tw(o, 'y', FLOOR - 115, .3, E.in)); tw(o, 'r', 78, .5, E.lin); o.mad = 0; words('CRACK'); m.gap = 1; fx('tooth', {d: .8, x: 690, y: 560}); });
   at(C.crunch + .4, () => { pose('stand', .15, E.back); face(-1); });
   at(C.clunk, () => { o.out = 0; s.L[O].lit = 1; o.sv -= 8; s.camv = 700; tw(o, 'ap', .28, .3); tw(o, 'gx', 0, .2); o.gy = .5; tw(s, 'blur', 8, .3); all(i => ({yv: i === 1 ? 0 : -240})); });
 
-  // ------------------------------------------------ and then he looks at the right thing
+  at(C.ow, () => { shoutM('OW.', {s: .6, y: 345, x: 750, d: .35}); m.mad = 0; m.sad = 1; });
+  // ------------------------------------------------ and then Spark looks at the right thing
   at(C.mourn, () => { pose('bend', .3); s.mood = 'half'; words('…O?'); s.qv += 1; });
-  for (let k = 0; k < 4; k++) at(C.laugh + k * .16, () => { m.sv += 5; m.joy = 1; tw(m, 'mouth', k % 2 ? .4 : .9, .08); say('HA', {d: .42, x: [600, 780, 640, 800][k], y: [330, 300, 260, 360][k], s: .85, c: '#ffd0d6'}); });
-  at(C.away, () => { m.joy = 0; words('you okay?'); tw(o, 'gx', .7, .2); tw(o, 'gy', -.6, .2); m.tick = [s.t, 1.9, 999, 214]; tw(m, 'r', 96, 1.9, E.lin); tw(m, 'mouth', 0, .2); tw(s, 'blur', 4, 1); tw(o, 'ap', .7, .5); });
-  at(C.hey, () => { shoutM('hey.', {s: .6, y: 345, x: 740}); m.mad = 0; });
-  at(C.look2, () => { shoutM('LOOK AT ME!', {s: .66, y: 385, x: 680}); m.sad = 1; [0, .16, .32].forEach(q => at2(q, () => { tw(m, 'y', 46, .08, E.out); at2(.08, () => tw(m, 'y', 0, .07, E.in)); })); });
-  at(C.aha, () => { fx('mark', {ch: '!', d: .7}); s.mood = 'dot'; words('it eats attention'); pose('stand', .15, E.back); s.qv += 2; });
+  for (let k = 0; k < 4; k++) at(C.laugh + k * .16, () => { m.sad = 0; m.sv += 5; m.joy = 1; tw(m, 'mouth', k % 2 ? .4 : .9, .08); say('HA', {d: .42, x: [600, 780, 640, 800][k], y: [330, 300, 260, 360][k], s: .85, c: '#ffd0d6'}); });
+  at(C.away, () => { m.joy = 0; words('you okay?'); tw(o, 'gx', .7, .2); tw(o, 'gy', -.6, .2); m.tick = [s.t, C.no - C.away, 999, 46]; tw(m, 'r', 80, C.no - C.away, E.lin); tw(g, 'wilt', .35, C.no - C.away); g.joy = 0; tw(m, 'mouth', 0, .2); tw(s, 'blur', 4, 1); tw(o, 'ap', .7, .5); });
+  // it gets hungry. it gets creative
+  at(C.hey, () => { shoutM('hey.', {s: .6, y: 325, x: 750, d: .5}); m.mad = 0; m.sad = 1; });
+  at(C.pizza, () => { m.wear = 'pizza'; m.sv += 7; shoutM('FREE PIZZA!', {s: .62, y: 330, x: 690, d: .8}); m.sad = 0; });
+  at(C.tempt, () => { s.mood = 'heart'; face(1, .1); pose('bend', .15, E.out, {lean: 8, head: 10}); m.sv += 3; words('…pizza?'); m.tick = [s.t, .35, 580, 760]; tw(m, 'r', 134, .3, E.back); });
+  at(C.ahem, () => { say('AHEM.', {x: 262, y: TOPY - 95, s: .7, c: '#fff', d: .5}); o.sv += 5; tw(o, 'mad', 1, .08); s.mood = 'shut'; face(-1, .08); pose('bend', .15); words('right. sorry.'); m.tick = [s.t, C.no - C.ahem, 760, 46]; tw(m, 'r', 80, C.no - C.ahem, E.lin); });
+  at(C.ahem + .4, () => { m.wear = ''; tw(o, 'mad', 0, .2); s.mood = 'half'; });
+  at(C.work, () => { m.wear = 'tie'; m.sv += 7; shoutM("IT'S… WORK.", {s: .58, y: 380, x: 690, d: .8}); words('nice tie.'); });
+  at(C.work + .3, () => { s.mood = 'one'; }); at(C.work + .6, () => { s.mood = 'half'; });
+  at(C.tantrum, () => { m.wear = ''; m.sad = 1; shoutM('LOOK AT MEEE!', {s: .6, y: 400, x: 675, d: .7}); words('wait a second…'); [0, .15, .3, .45].forEach(q => at2(q, () => { tw(m, 'y', 46, .075, E.out); tw(m, 'rot', q % .3 ? 14 : -14, .07); at2(.08, () => tw(m, 'y', 0, .06, E.in)); })); at2(.62, () => tw(m, 'rot', 0, .08)); });
+  at(C.aha, () => { fx('mark', {ch: '!', d: .7}); s.mood = 'dot'; words('it eats ATTENTION'); g.joy = 1; tw(g, 'wilt', .15, .2); pose('stand', .15, E.back); s.qv += 2; });
   at(C.no, () => { say('NO.', {x: 300, y: 330, s: 1.05, c: MINT}); s.mood = 'happy'; pose('shout', .12, E.back); s.camv = 300; tw(o, 'ap', 1, .2); o.mad = .6; m.tick = 0; });
-  at(C.mad, () => { m.sad = 0; m.mad = 2; m.n = '999+'; tw(m, 'r', 140, .3, E.back); tw(m, 'mouth', 1, .2); s.camv = 400; words('uh oh. again.'); s.mood = 'wide'; pose('guard', .12); face(1); });
+  at(C.mad, () => { m.sad = 0; m.mad = 2; m.n = '999+'; tw(m, 'r', 146, .3, E.back); g.joy = 0; tw(m, 'mouth', 1, .2); s.camv = 400; words('uh oh. again.'); s.mood = 'wide'; pose('guard', .12); face(1); });
   // ------------------------------------------------ US
   at(C.us - .1, () => [3, 4].forEach(i => { s.d[i].sv -= 7; }));
   at(C.us, () => { s.L.forEach((l, i) => { tw(l, 'lit', i > 2 ? 1 : .2, .08); }); color(TEAL, .08); say('US!', {x: 330, y: 330, s: 1.3, c: '#7ff0e2'}); words('it takes US'); s.blur = 0; [3, 4].forEach(i => { tw(s.L[i], 'y', -170, .08, E.out); at2(.14, () => tw(s.L[i], 'y', 0, .26, E.io)); s.d[i].sv += 6; }); tw(m, 'y', 330, .3, E.out); tw(m, 'x', 800, .3); tw(m, 'rot', -24, .3); m.sv += 7; s.camv = -700; fx('burst', {x: 750, y: TOPY - 130, r: 120, d: .3}); });
@@ -135,18 +154,24 @@ function makeSim(C) {
   at(C.catch, () => { o.sv -= 5; o.gx = .8; o.gy = -.5; s.charge = s.t; tw(s, 'glow', 1, .45, E.in); tw(m, 'y', 250, .5, E.io); tw(m, 'x', 775, .5); tw(m, 'mouth', 1.25, .3); words('ready…'); });
   at(C.beam, () => { s.beam = 1; boomAt(590, 470, 170); color(GOLD, .3); s.L.forEach(l => tw(l, 'lit', 1, .2)); s.L[O].lit = .25; say('FOCUS!', {x: 330, y: 250, s: 1.25, c: '#ffe08a', d: .75}); words('focus 100%'); s.pct = 100; m.tick = [s.t, .8, 999, 0]; tw(m, 'r', 34, .85, E.in); tw(m, 'x', 835, .4, E.out); tw(m, 'y', 375, .85, E.out); m.mad = 0; m.sad = 1; tw(m, 'mouth', .5, .2); });
   for (let k = 0; k < 7; k++) at(C.beam + k * .11, () => { s.camv += k % 2 ? 420 : -420; });
-  at(C.zero, () => { s.beam = 0; tw(s, 'glow', .2, .2); m.big = 0; m.mouth = 0; m.n = '0'; m.tick = 0; m.r = 44; tw(m, 'rot', 0, .2); tw(m, 'y', 0, .24, E.in); s.mood = 'dot'; });
+  at(C.zero, () => { s.beam = 0; tw(s, 'glow', .2, .2); m.big = 0; m.mouth = 0; m.gap = 0; m.n = '0'; m.tick = 0; m.r = 44; tw(m, 'rot', 0, .2); tw(m, 'y', 0, .24, E.in); s.mood = 'dot'; });
   at(C.zero + .24, () => { m.sv -= 7; words('starved.'); say('aw.', {x: 815, y: TOPY - 130, s: .5, c: '#ffd0d6'}); });
   at(C.poof, () => { m.on = 0; fx('burst', {x: 815, y: TOPY - 44, r: 70, d: .3}); });
   at(C.home, () => { tw(o, 'x', LX[O], .32, E.lin); pose('stand', .2, E.back); tw(o, 'y', 260, .14, E.out); at2(.14, () => tw(o, 'y', FLOOR - 115, .18, E.in)); tw(o, 'r', 90, .32); o.mad = 0; });
   at(C.home + .32, () => { o.out = 0; s.L[O].lit = 1; o.sv -= 7; s.camv = 500; o.tape = 1; });
-  at(C.top, () => { words('focus 100%'); s.gold = 1; o.joy = 1; s.mood = 'happy'; pose('star', .12); jump(110, .45); fx('confetti', {d: 2.3, n: 90}); fx('ring', {x: HOME, y: 600, d: .5}); s.camv = 900; say('WE WON!', {x: 210, y: 500, s: .82, c: '#ffe08a', d: .6}); all(i => ({yv: -480 - 50 * (i % 2), sv: 5})); });
+  at(C.grow - .1, () => { face(-1); pose('bend', .2); s.mood = 'dot'; o.gx = -1; o.gy = -.7; words('now. the plant.'); });
+  at(C.grow + .1, () => { s.mood = 'happy'; tw(g, 'wilt', 0, .3); g.joy = 1; g.sv += 5; tw(s, 'glow', .35, .4); });
+  [[.2, .3], [.5, .5], [.8, .72], [1.1, .92]].forEach(([q, z]) => at(C.grow + q, () => { tw(g, 'size', z, .2, E.back); g.sv += 6; }));
+  at(C.grow + .55, () => { pose('stand', .3, E.out, {head: -12}); words('what you look at…'); });
+  at(C.top - .1, () => { g.sv -= 8; });
+  at(C.top, () => { tw(g, 'bloom', 1, .3, E.back); tw(g, 'size', 1, .2); g.sv += 8; s.gold = 1; o.joy = 1; s.mood = 'happy'; pose('star', .12); jump(100, .45); fx('flash', {d: .09}); fx('petals', {d: 2.6, x: 120, y: 400}); fx('confetti', {d: 2.3, n: 70}); fx('ring', {x: 100, y: 400, d: .5}); s.camv = 900; say('IT GREW!', {x: 690, y: 470, s: .85, c: '#ffe08a', d: .6}); all(i => ({yv: -480 - 50 * (i % 2), sv: 5})); words('…GROWS.'); });
   at(C.msg, () => { s.msg = 1; s.dayAt = s.t; pose('lotus', .3); s.mood = 'happy'; tw(s, 'off', 110, 1.4); tw(s, 'glow', .4, 1); face(1); });
   // ------------------------------------------------ human after all
   at(C.back, () => { s.msg = 0; words('…'); Object.assign(m, {on: 1, x: 990, y: 0, r: 44, n: '1', big: 0, mouth: 0, mad: 0, sad: 0, rot: 0, back: 0, sq: 1, sv: 0}); tw(m, 'x', 672, .5, E.lin); [0, .17, .34].forEach(q => at2(q, () => { tw(m, 'y', 50, .085, E.out); at2(.085, () => tw(m, 'y', 0, .08, E.in)); })); });
   at(C.peek, () => { ping('ping'); s.mood = 'one'; o.joy = 0; tw(o, 'gx', .9, .1); tw(o, 'gy', -.4, .1); });
+  at(C.one + .22, () => { say('AGAIN?!', {x: 262, y: TOPY - 95, s: .66, d: .5}); o.sv += 5; tw(o, 'gx', .9, .05); g.joy = 0; });
   at(C.one, () => { words('just one look'); s.mood = 'spiral'; tw(s, 'off', 0, .4, E.io); tw(s, 'glow', 0, .3); pose('stare', .4, E.io); tw(s, 'x', HOME - 5, .3); m.hum = 1; s.gold = 0; s.pct = 0; });
-  at(C.blur, () => { tw(o, 'ap', 0, .25, E.io); color(HAZE, .3); tw(s, 'blur', 9, .5); tw(o, 'r', 0, .5); tw(s, 'tool', 1, .4); o.gx = .6; o.gy = -.5; });
+  at(C.blur, () => { tw(o, 'ap', 0, .25, E.io); color(HAZE, .3); tw(s, 'blur', 9, .5); tw(o, 'r', 0, .5); tw(g, 'bloom', 0, .3); tw(g, 'size', .1, .6); tw(g, 'wilt', 1, .6); tw(s, 'tool', 1, .4); o.gx = .6; o.gy = -.5; });
   at(C.blur + .3, () => { o.crack = o.tape = 0; });
   ev.forEach((e, i) => e.i = i); ev.sort((a, b) => a.t - b.t || a.i - b.i);
 
@@ -160,12 +185,13 @@ function makeSim(C) {
     for (const [k, v] of s.tw) { const u = cl((s.t - v.t0) / v.d); v.o[v.k] = mix(v.a, v.b, v.e(u)); if (u >= 1) s.tw.delete(k); }
     if (m.tick) { const [a, d, p, q] = m.tick, v = Math.round(mix(p, q, cl((s.t - a) / d))); m.n = String(v); }
     if (s.count) s.line2 = 'focus ' + Math.round(s.pct) + '%';
+    if (s.sun >= 0) s.sky = .5 - .5 * Math.cos(s.sun * 2 * Math.PI);
     s.col = blend(s.cA, s.cB, (s.t - s.cT) / (s.cD || .16));
     for (const d of s.d) {
       d.sv += ((1 - d.sy) * 420 - d.sv * 15) * dt; d.sy += d.sv * dt; d.rv += (-d.r * 330 - d.rv * 13) * dt; d.r += d.rv * dt;
       d.yv += 3600 * dt; d.y += d.yv * dt; if (d.y > 0) { if (d.yv > 220) d.sv -= d.yv * .008; d.y = 0; d.yv = 0; }
     }
-    for (const q of [o, m]) { q.sv += ((1 - q.sq) * 420 - q.sv * 14) * dt; q.sq += q.sv * dt; }
+    for (const q of [o, m, g]) { q.sv += ((1 - q.sq) * 420 - q.sv * 14) * dt; q.sq += q.sv * dt; }
     s.up = LH + s.j + s.off + (s.lotus && s.off > 20 ? 7 * Math.sin(s.t * 4) : 0);
     s.camv += (-s.cam * 900 - s.camv * 26) * dt; s.cam += s.camv * dt;
     const vx = (s.x - px) / dt, vu = (s.up - pu) / dt; px = s.x; pu = s.up; s.vx = vx; s.phase += Math.abs(vx) * dt / 118;
@@ -243,6 +269,7 @@ function spark(s, ghost) {
     else { disc(ex + 5, -11 - (m === 'wide' ? 4 : 0), m === 'wide' ? 5 : 7, '#fff'); if (m === 'half') { c.save(); c.beginPath(); c.arc(ex, -11, R - 2, 0, 7); c.clip(); c.fillStyle = TEAL; c.fillRect(ex - 30, -45, 60, 34); c.restore(); } if (m === 'mad') line([[ex - 16, -24 + 11 * i * 0 + (i ? 9 : 2)], [ex + 16, -24 + (i ? -2 : 9)]], MINT, 7); }
   });
   c.restore();
+  if (s.beard > .02) { c.save(); c.translate(hd[0] + 10, hd[1] + 24); beardShape(s.beard, 5 * Math.sin(T * 9)); c.restore(); }
   arms.forEach(l => { line(l, DARK, 27); line(l, TEAL, 16); });
   c.restore(); s.hd = hd;
 }
@@ -250,12 +277,18 @@ function spark(s, ghost) {
 
 const rnd = (k, j) => { const v = Math.sin(k * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
 const wob = (s, n, a = 0) => Math.sin(s.t * 2 * Math.PI * n / END + a); // fits the loop exactly
+const pads = {};
+function soft(w, h, px, fn) { // blur a small picture instead of the whole page
+  if (px < .3) return fn(); const mk = k => pads[k] ||= Object.assign(document.createElement('canvas'), {width: 700, height: 460}).getContext('2d'), a = mk('a'), b = mk('b'), main = c;
+  for (const q of [a, b]) { q.setTransform(1, 0, 0, 1, 0, 0); q.filter = 'none'; q.clearRect(0, 0, 700, 460); } a.translate(w / 2, h / 2); c = a; fn(); c = main; b.filter = `blur(${px}px)`; b.drawImage(a.canvas, 0, 0, w, h, 0, 0, w, h); c.drawImage(b.canvas, 0, 0, w, h, -w / 2, -h / 2, w, h);
+}
 const heart = () => { c.beginPath(); c.moveTo(0, 30); c.bezierCurveTo(-56, -8, -28, -46, 0, -20); c.bezierCurveTo(28, -46, 56, -8, 0, 30); c.closePath(); };
 
 function lens(s) { // the O: a camera lens with opinions
   const o = s.o, R = 115, hex = R * .62 * cl(o.ap, 0, 1.3);
-  c.save(); if (s.blur > .3) c.filter = `blur(${s.blur}px)`; const lit = o.out ? 1 : s.L[O].lit;
+  c.save(); const lit = o.out ? 1 : s.L[O].lit;
   c.globalAlpha = lit; c.translate(o.x, o.y + (o.out ? 0 : s.d[O].y)); { const q = cl(o.sq, .6, 1.5); c.translate(0, R); c.scale(1 / Math.sqrt(q), q); c.translate(0, -R); }
+  soft(340, 340, s.blur, () => {
   disc(0, 0, R + 6, DARK); disc(0, 0, R, s.col);
   c.save(); c.rotate(o.r * RAD); for (let k = 0; k < 28; k++) { c.rotate(Math.PI * 2 / 28); line([[0, -R + 5], [0, -R + (k % 7 ? 13 : 21)]], k % 7 ? 'rgba(8,12,31,.55)' : DARK, k % 7 ? 5 : 8); } c.restore();
   disc(0, 0, R * .74, DARK);
@@ -268,20 +301,36 @@ function lens(s) { // the O: a camera lens with opinions
     for (let k = 0; k < 6; k++) { const a = A + k * Math.PI / 3, x = Math.cos(a) * hex * 1.12, y = Math.sin(a) * hex * 1.12; line([[x, y], [x + Math.cos(a + 1.05) * 150, y + Math.sin(a + 1.05) * 150]], '#0d1433', 4); }
     if (o.mad > .05) { c.save(); c.rotate(o.mad * 15 * RAD); c.fillStyle = s.col; c.fillRect(-120, -160, 240, 160 - 30); line([[-110, -30], [110, -30]], DARK, 11); c.restore(); }
   }
-  c.globalAlpha *= .35; c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-34, -44, 26, 12, -.7, 0, 7); c.fill(); c.globalAlpha = lit;
+  c.globalAlpha *= .35; c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-34, -44, 26, 12, -.7, 0, 7); c.fill(); c.globalAlpha = 1;
   c.restore();
   if (o.crack) { const cr = [[[-6, -8], [14, -30], [6, -52], [34, -78], [28, -104]], [[-6, -8], [-34, -4], [-52, -22], [-82, -14]], [[-6, -8], [10, 18], [-2, 42], [22, 74]], [[14, -30], [44, -26], [66, -42]]]; cr.forEach(l => line(l, DARK, 11)); cr.forEach(l => line(l, '#fff', 4.5)); }
   if (o.tape) { c.save(); c.translate(52, -62); c.rotate(-.7); for (const q of [0, 1]) { c.save(); c.rotate(q * 1.5); c.beginPath(); c.roundRect(-52, -16, 104, 32, 14); c.strokeStyle = DARK; c.lineWidth = 9; c.stroke(); c.fillStyle = '#ffd9b0'; c.fill(); c.restore(); } for (const [x, y] of [[-6, -6], [6, 6], [-6, 6], [6, -6]]) disc(x, y, 2.6, '#c98f5a'); c.restore(); }
+  });
   c.restore();
 }
 function letter(s, i) {
-  const l = s.L[i], d = s.d[i]; c.save(); c.globalAlpha = l.lit; if (s.blur > .3) c.filter = `blur(${s.blur}px)`;
-  c.translate(LX[i] + l.x, FLOOR + d.y + l.y); c.rotate((d.r + l.r) * RAD); const sy = cl(d.sy, .5, 1.6); c.scale(1 / Math.sqrt(sy), sy); glyph(WORD[i], LW[i], LH, s.col); c.restore();
+  const l = s.L[i], d = s.d[i]; c.save(); c.globalAlpha = l.lit;
+  c.translate(LX[i] + l.x, FLOOR + d.y + l.y); c.rotate((d.r + l.r) * RAD); const sy = cl(d.sy, .5, 1.6); c.scale(1 / Math.sqrt(sy), sy); if (s.blur >= .3) c.translate(0, -LH / 2); soft(260, 340, s.blur, () => { c.translate(0, LH / 2 - (s.blur < .3 ? LH / 2 : 0)); glyph(WORD[i], LW[i], LH, s.col); }); c.restore();
 }
 function word(s) {
   if (s.o.out) { c.save(); c.setLineDash([16, 14]); c.beginPath(); c.arc(LX[O], FLOOR - 115, 104, 0, 7); c.strokeStyle = 'rgba(150,165,230,.4)'; c.lineWidth = 5; c.stroke(); c.restore(); }
   for (const i of [0, 2, 3, 4]) letter(s, i); if (!s.o.out) lens(s);
 }
+function plant(s) { // it grows when somebody looks
+  const g = s.g, z = g.size, w = g.wilt, H = 78 + 262 * z, green = blend('#4fd16b', '#8a9068', w), dk = blend('#2f9e55', '#6b7052', w), sw = .05 * wob(s, 14) * (1 - w), q = cl(g.sq, .6, 1.5);
+  c.save(); c.translate(LX[0] + 2 - 18 * w, TOPY + 4 + s.d[0].y); c.scale(1 / Math.sqrt(q), q);
+  const a = w * 1.2 + sw, pts = Array.from({length: 13}, (_, i) => { const u = i / 12, b = a * u * u; return [Math.sin(b) * H * u * .62, -Math.cos(b * .8) * H * u + w * 10 * u * u]; }), top = pts[12];
+  line(pts, DARK, 20 + 8 * z); line(pts, green, 9 + 7 * z);
+  for (const [u, sd] of z > .45 ? [[.3, 1], [.5, -1], [.68, 1]] : [[.45, 1], [.55, -1]]) { const P0 = pts[Math.round(u * 12)], l = 26 + 40 * z; c.save(); c.translate(...P0); c.rotate(sd * (.5 + w * 1.1) + sw * 2); c.scale(sd, 1); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(l * .4, -l * .62, l * 1.15, -l * .25); c.quadraticCurveTo(l * .7, l * .3, 0, 0); c.closePath(); c.strokeStyle = DARK; c.lineWidth = 9; c.lineJoin = 'round'; c.stroke(); c.fillStyle = dk; c.fill(); c.restore(); }
+  c.translate(top[0], top[1]); c.rotate(a * .8); const r = 23 + 23 * z;
+  if (g.bloom > .02) for (const [n, R0, col] of [[9, 1.38, '#ff8fc4'], [9, 1.12, '#ffd23f']]) for (let k = 0; k < n; k++) { c.save(); c.rotate(k * 2 * Math.PI / n + (R0 < 1.3 ? .35 : 0) + sw * 2); c.scale(g.bloom, g.bloom); c.beginPath(); c.ellipse(0, -r * R0, r * .42, r * .72, 0, 0, 7); c.strokeStyle = DARK; c.lineWidth = 8; c.stroke(); c.fillStyle = col; c.fill(); c.restore(); }
+  else { c.beginPath(); c.moveTo(-5, -r + 4); c.quadraticCurveTo(-4, -r - 16, 12, -r - 20); c.strokeStyle = DARK; c.lineWidth = 15; c.lineCap = 'round'; c.stroke(); c.strokeStyle = green; c.lineWidth = 7; c.stroke(); }
+  disc(0, 0, r + 6, DARK); disc(0, 0, r, g.bloom > .5 ? '#ffb347' : green);
+  for (const k of [-1, 1]) { const x = k * r * .4, y = -r * .12; if (g.joy) { c.beginPath(); c.arc(x, y + 3, r * .2, Math.PI, 0); c.strokeStyle = DARK; c.lineWidth = 5; c.stroke(); } else if (w > .6) line([[x - r * .18, y - 2], [x + r * .18, y + 2]], DARK, 5); else { disc(x, y, r * .27, '#fff'); disc(x + 2, y, r * .14, DARK); } if (g.joy) { c.globalAlpha = .5; disc(k * r * .66, r * .28, r * .16, '#ff7a9c'); c.globalAlpha = 1; } }
+  c.beginPath(); if (g.joy) c.arc(0, r * .2, r * .3, .15, Math.PI - .15); else c.arc(0, r * .58, r * .22, Math.PI + .3, -.3); c.strokeStyle = DARK; c.lineWidth = 5; c.lineCap = 'round'; c.stroke();
+  c.restore();
+}
+function beardShape(u, seed = 0) { const l = 26 + 150 * u, w = 20 + 26 * u; c.beginPath(); c.moveTo(-w, 0); c.quadraticCurveTo(-w * 1.25, l * .6, -w * .55 + seed, l * .8); c.lineTo(-w * .3 + seed, l * .7); c.lineTo(seed * 1.4, l); c.lineTo(w * .35 + seed, l * .7); c.quadraticCurveTo(w * 1.3, l * .55, w, 0); c.quadraticCurveTo(0, 16, -w, 0); c.closePath(); c.strokeStyle = DARK; c.lineWidth = 10; c.lineJoin = 'round'; c.stroke(); c.fillStyle = '#e8ecff'; c.fill(); for (const k of [-.45, 0, .45]) line([[k * w, 16], [k * w * .8 + seed * .8, l * .62]], '#b9c3f2', 4); }
 function monster(s) { // a notification. it eats attention
   const m = s.m; if (!m.on) return; const r = m.r, b = m.big, T = s.t, bob = m.hum ? 7 * Math.abs(wob(s, 20)) : 0, q = cl(m.sq, .55, 1.6);
   c.save(); c.translate(m.x, TOPY - m.y - bob); c.scale(1 / Math.sqrt(q), q); c.translate(0, -r - 14 * (1 - b)); c.rotate(m.rot * RAD); if (b > .5) c.translate(2.5 * Math.sin(T * 47), 0);
@@ -297,12 +346,17 @@ function monster(s) { // a notification. it eats attention
   if (b > .5 && m.mouth > .05) {
     const mh = r * .42 * cl(m.mouth, 0, 1.3), my = r * .53; c.save(); c.beginPath(); c.ellipse(0, my, r * .7, mh, 0, 0, 7); c.fillStyle = '#3a0416'; c.fill(); c.strokeStyle = DARK; c.lineWidth = 9; c.stroke(); c.clip();
     c.beginPath(); c.ellipse(0, my + mh * .75, r * .4, mh * .5, 0, 0, 7); c.fillStyle = '#ff8fa3'; c.fill();
-    for (let k = -4; k <= 4; k++) for (const sd of [-1, 1]) { const x = k * r * .17, y = my + sd * mh * Math.sqrt(Math.max(0, 1 - (x / (r * .7)) ** 2)); c.beginPath(); c.moveTo(x - r * .085, y + sd * 6); c.lineTo(x, y - sd * r * .15); c.lineTo(x + r * .085, y + sd * 6); c.fillStyle = '#fff'; c.fill(); } c.restore();
+    for (let k = -4; k <= 4; k++) for (const sd of [-1, 1]) { if (m.gap && sd < 0 && k === -1) continue; const x = k * r * .17, y = my + sd * mh * Math.sqrt(Math.max(0, 1 - (x / (r * .7)) ** 2)); c.beginPath(); c.moveTo(x - r * .085, y + sd * 6); c.lineTo(x, y - sd * r * .15); c.lineTo(x + r * .085, y + sd * 6); c.fillStyle = '#fff'; c.fill(); } c.restore();
   }
   for (const k of [-1, 1]) { c.save(); c.translate(k * ex, ey); disc(0, 0, er + 6, DARK);
     if (m.joy) { disc(0, 0, er, PINK); c.beginPath(); c.arc(0, er * .3, er * .55, Math.PI, 0); c.strokeStyle = DARK; c.lineWidth = 8; c.lineCap = 'round'; c.stroke(); }
     else { disc(0, 0, er, '#fff'); disc(-er * .32, er * .1 - (m.sad ? er * .15 : 0), er * (m.sad ? .6 : .46), DARK); disc(-er * .12, -er * .2, er * .18, '#fff'); if (m.mad) { c.beginPath(); c.arc(0, 0, er + 1, 0, 7); c.clip(); c.rotate(k * -20 * RAD * -1); c.fillStyle = '#c3173a'; c.fillRect(-90, -120, 180, 120 - er * .3); line([[-90, -er * .3], [90, -er * .3]], DARK, 8); } }
     c.restore(); }
+  if (m.wear === 'tie') { // very professional
+    for (const k of [-1, 1]) { c.beginPath(); c.roundRect(k * ex - er * 1.05, ey - er * .8, er * 2.1, er * 1.7, 8); c.strokeStyle = DARK; c.lineWidth = 9; c.stroke(); } line([[-er * .35, ey], [er * .35, ey]], DARK, 8);
+    c.translate(0, r * .42); c.beginPath(); c.moveTo(-r * .14, 0); c.lineTo(r * .14, 0); c.lineTo(r * .09, r * .16); c.lineTo(r * .2, r * .62); c.lineTo(0, r * .82); c.lineTo(-r * .2, r * .62); c.lineTo(-r * .09, r * .16); c.closePath(); c.strokeStyle = DARK; c.lineWidth = 9; c.lineJoin = 'round'; c.stroke(); c.fillStyle = '#3d6bff'; c.fill(); line([[-r * .12, r * .4], [r * .14, r * .3]], '#ffd23f', 7); line([[-r * .15, r * .56], [r * .17, r * .46]], '#ffd23f', 7); }
+  if (m.wear === 'pizza') { // on a tray, on its head
+    c.translate(0, -r * 1.12); c.rotate(.12 * Math.sin(T * 14)); c.beginPath(); c.moveTo(-62, -58); c.quadraticCurveTo(0, -88, 62, -58); c.lineTo(0, 44); c.closePath(); c.strokeStyle = DARK; c.lineWidth = 14; c.lineJoin = 'round'; c.stroke(); c.fillStyle = '#ffd65c'; c.fill(); c.beginPath(); c.moveTo(-62, -58); c.quadraticCurveTo(0, -88, 62, -58); c.strokeStyle = '#c9803a'; c.lineWidth = 19; c.lineCap = 'round'; c.stroke(); for (const [x, y] of [[-22, -38], [22, -36], [0, -4]]) disc(x, y, 12, '#d9382f'); }
   c.restore();
 }
 function bullets(s) {
@@ -326,6 +380,11 @@ function effects(s) {
     if (e.kind === 'confetti') for (let k = 0; k < e.n; k++) {
       const sd = k % 2 ? 1 : -1, q = u * e.d, vx = -sd * (120 + 620 * rnd(k, 1)), vy = -(900 + 900 * rnd(k, 2)), dr = 1.5, x = (sd > 0 ? SW + 10 : -10) + vx * (1 - Math.exp(-dr * q)) / dr * 1.35 + 24 * Math.sin(q * 6 + k), y = FLOOR - 120 + vy * (1 - Math.exp(-dr * q)) / dr + 324 * q * q;
       if (y > FLOOR + 10) continue; c.save(); c.globalAlpha = 1 - E.in(cl((u - .8) / .2)); c.translate(x, y); c.rotate(q * (4 + 8 * rnd(k, 3)) + k); c.scale(1, Math.cos(q * (9 + 6 * rnd(k, 4)) + k)); c.fillStyle = ['#ff5fa2', YEL, TEAL, '#7c6cf5', '#fff', '#ff8a2b'][k % 6]; c.fillRect(-13, -8, 26, 16); c.restore(); }
+    if (e.kind === 'gulp') { const m = s.m, q = u; c.globalAlpha = 1 - q; const x = mix(hx + 40, m.x - m.r * .8, q), y = mix(hy, TOPY - m.r, q); c.translate(x, y); c.scale(.55, .55); heart(); c.fillStyle = '#ff8fc4'; c.fill(); }
+    if (e.kind === 'beard') { const q = u * e.d; c.globalAlpha = 1 - E.in(u); c.translate(e.x - 620 * q, e.y - 330 * q + 330 * q * q); c.rotate(-q * 7); beardShape(1, 14); }
+    if (e.kind === 'wind') for (let k = 0; k < 9; k++) { const x = mix(700, -200, cl(u * 1.4 - k * .04)), y = 330 + k * 44; c.globalAlpha = .7 * (1 - u); line([[x, y], [x + 130, y + 8 * Math.sin(k)]], '#ffd0e8', 8); }
+    if (e.kind === 'tooth') { const q = u * e.d; c.globalAlpha = 1 - E.in(u); c.translate(e.x - 260 * q, e.y - 620 * q + 1300 * q * q); c.rotate(-q * 13); c.beginPath(); c.moveTo(-18, -14); c.lineTo(18, -14); c.lineTo(0, 30); c.closePath(); c.strokeStyle = DARK; c.lineWidth = 9; c.lineJoin = 'round'; c.stroke(); c.fillStyle = '#fff'; c.fill(); }
+    if (e.kind === 'petals') for (let k = 0; k < 34; k++) { const q = u * e.d, a = rnd(k, 1) * 6.283, v = 260 + 720 * rnd(k, 2), g = (1 - Math.exp(-3 * q)) / 3, x = e.x + Math.cos(a) * v * g + (70 + 160 * rnd(k, 5)) * q + 26 * Math.sin(q * 3 + k), y = e.y + Math.sin(a) * v * g + 60 * q * q + 40 * q; c.save(); c.globalAlpha = 1 - E.in(cl((u - .6) / .4)); c.translate(x, y); c.rotate(a + q * 2.4 * (rnd(k, 3) - .5) * 3); c.scale(1, .55 + .45 * Math.sin(q * 5 + k)); c.beginPath(); c.ellipse(0, 0, 19, 11, 0, 0, 7); c.strokeStyle = DARK; c.lineWidth = 5; c.stroke(); c.fillStyle = k % 3 ? '#ff8fc4' : '#ffd23f'; c.fill(); c.restore(); }
     if (e.kind === 'glass') for (let k = 0; k < 26; k++) { const q = u * e.d, a = rnd(k, 1) * 6.283, v = 260 + 760 * rnd(k, 2), g = (1 - Math.exp(-3 * q)) / 3, x = e.x + Math.cos(a) * v * g, y = e.y + Math.sin(a) * v * g + 520 * q * q, z = 12 + 22 * rnd(k, 3); c.save(); c.globalAlpha = 1 - E.in(u); c.translate(x, y); c.rotate(a + q * (6 * rnd(k, 4) - 3) * 3); c.beginPath(); c.moveTo(-z, z * .6); c.lineTo(z * .2, -z); c.lineTo(z, z * .4); c.closePath(); c.strokeStyle = DARK; c.lineWidth = 6; c.lineJoin = 'round'; c.stroke(); c.fillStyle = k % 3 ? '#d8f3ff' : '#8fdcff'; c.fill(); c.restore(); }
     if (e.kind === 'shout') { const k = (e.s || 1) * pop; c.translate(e.x + 3 * Math.sin(s.t * 70), e.y); c.rotate(-.05); c.scale(k, k); c.font = '400 128px Anton'; c.textAlign = 'center'; c.lineJoin = 'round'; c.strokeStyle = DARK; c.lineWidth = 24; c.strokeText(e.ch, 0, 0); c.fillStyle = e.c; c.fillText(e.ch, 0, 0); }
     if (e.kind === 'ping') { const m = s.m; c.translate(m.x, TOPY - m.y - m.r); for (const k of [0, .25]) { const q = cl((u - k) / .75); if (!q) continue; c.globalAlpha = .8 * (1 - q); c.beginPath(); c.arc(0, 0, m.r + 14 + 80 * q, 0, 7); c.strokeStyle = '#ff8a9b'; c.lineWidth = 9 * (1 - q) + 1; c.stroke(); } }
@@ -369,21 +428,22 @@ function draw(s, C) {
   if (s.slo > .01) { c.fillStyle = `rgba(6,6,20,${.42 * s.slo})`; c.fillRect(0, 0, W, H); } // the room goes quiet
   const M = [.9987, -.0517, .0252, .9997, 51, 335];
   c.fillStyle = '#07080b'; glass(-2, 58); c.fill(); c.save(); glass(24, 36); c.clip(); c.save(); c.transform(...M);
-  const sk = c.createLinearGradient(0, 0, 0, FLOOR); sk.addColorStop(0, blend('#0a0f26', '#1a0b33', s.slo)); sk.addColorStop(1, blend('#121a40', '#3a1650', s.slo)); c.fillStyle = sk; c.fillRect(-20, -20, SW + 60, SH + 60);
+  const sk = c.createLinearGradient(0, 0, 0, FLOOR); const day = s.sky, at3 = (a, b, d) => day < .5 ? blend(a, b, day * 2) : blend(b, d, day * 2 - 1); sk.addColorStop(0, day > .001 ? at3('#0a0f26', '#2a2354', '#2f5fae') : blend('#0a0f26', '#1a0b33', s.slo)); sk.addColorStop(1, day > .001 ? at3('#121a40', '#7a3f6e', '#8fb8ee') : blend('#121a40', '#3a1650', s.slo)); c.fillStyle = sk; c.fillRect(-20, -20, SW + 60, SH + 60);
   c.save(); c.translate(s.zx, s.zy); c.scale(s.z, s.z); c.translate(-s.zx, -s.zy);
   for (let i = 0; i < 16; i++) disc((i * 211 + 60) % SW, (i * 97 + 40) % 520 + 30, 2 + (i % 3) + wob(s, 12, i) * .8, '#8794d8');
+  if (s.sun >= 0) { const q = s.sky > .5, w = ((s.sun * 2 + (q ? 1.5 : .5)) % 1 + 1) % 1, a = Math.PI * (1 - w), X = SW / 2 + Math.cos(a) * 470, Y = 620 - Math.sin(a) * 330; disc(X, Y, 58, q ? YEL : '#e8ecff'); if (!q) disc(X + 24, Y - 14, 48, '#0c1230'); }
   if (s.slo > .02) { // dust hanging in the air, and speed lines at the edges
     for (let k = 0; k < 26; k++) { c.globalAlpha = s.slo * (.25 + .5 * rnd(k, 5)); disc(rnd(k, 1) * SW + s.t * 26 * (rnd(k, 3) - .5), 120 + rnd(k, 2) * 780 - s.t * 9 % 40, 2.5 + 5 * rnd(k, 4), '#e9dcff'); } c.globalAlpha = 1;
   }
   c.save(); c.translate(0, cl(s.cam, -28, 28));
   c.fillStyle = blend('#161e46', '#1d1238', s.slo); c.fillRect(-200, FLOOR, SW + 400, 900); c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(-200, FLOOR, SW + 400, 3);
-  icon(s); if (s.m.back) monster(s); word(s); pull(s);
+  icon(s); if (s.m.back) monster(s); plant(s); word(s); pull(s);
   if (s.slo > .05) s.hist.slice(0, -1).forEach((h, i) => { const col = i % 2 ? '#39d0ff' : '#ff4fa3', a = s.slo * (.1 + .07 * i); if (!s.hide) spark({...s, ...h, shake: 0}, [col, a]); if (s.o.out) { c.save(); c.globalAlpha = a; c.beginPath(); c.arc(h.ox, h.oy, 108, 0, 7); c.strokeStyle = col; c.lineWidth = 12; c.stroke(); c.restore(); } });
   if (s.beam) beam(s);
   if (!s.m.back) monster(s); spark(s); if (s.o.out) lens(s); if (!s.beam) beam(s); bullets(s); effects(s);
   // caption
   const cap = [['SPARK ', '#fff', 1], ['vs. ', TEAL, 1], ...[...WORD].map((ch, i) => [ch, s.col, s.L[i].lit])]; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '700 60px "Liberation Sans"'; let x = SW / 2 - cap.reduce((a, q) => a + c.measureText(q[0]).width, 0) / 2;
-  cap.forEach(([t, col, a], i) => { c.globalAlpha = a; c.filter = i > 1 && s.blur > .3 ? `blur(${s.blur * .4}px)` : 'none'; c.fillStyle = col; c.fillText(t, x, FLOOR + 116); x += c.measureText(t).width; }); c.globalAlpha = 1; c.filter = 'none';
+  cap.forEach(([t, col, a], i) => { const tw = c.measureText(t).width, px = i > 1 ? s.blur * .4 : 0, X = x + tw / 2; c.save(); c.globalAlpha = a; c.translate(X, FLOOR + 96); soft(120, 110, px, () => { c.font = '700 60px "Liberation Sans"'; c.textAlign = 'center'; c.fillStyle = col; c.fillText(t, 0, 20); }); c.restore(); x += tw; }); c.globalAlpha = 1; c.filter = 'none';
   c.restore(); c.restore();
   if (s.slo > .02) { // vignette, streaks, film bars
     const X = s.zx, Y = s.zy; c.save(); for (let k = 0; k < 34; k++) { const a = k / 34 * 6.283 + rnd(k, 1) * .15, r0 = 560 + 130 * rnd(k, 2 + Math.floor(s.fr / 4) % 5), w = .012 + .02 * rnd(k, 3); c.globalAlpha = .45 * s.slo; c.beginPath(); c.moveTo(X + Math.cos(a) * r0, Y + Math.sin(a) * r0); c.lineTo(X + Math.cos(a - w) * 1500, Y + Math.sin(a - w) * 1500); c.lineTo(X + Math.cos(a + w) * 1500, Y + Math.sin(a + w) * 1500); c.fillStyle = '#fff'; c.fill(); } c.restore();
@@ -391,9 +451,9 @@ function draw(s, C) {
     c.fillStyle = '#05060a'; c.fillRect(-30, -40, SW + 80, 40 + 104 * s.slo); c.fillRect(-30, SH + 40 - 300 * s.slo, SW + 80, 400);
   }
   { // the line under the word
-    const big = /%$/.test(s.line2), u = s.count ? 1 : E.back(cl((s.t - s.dayAt) / .16)), y = mix(FLOOR + 214, SH - 118, s.slo); c.textAlign = 'center';
+    const big = /%$|GROWS|DAYS/.test(s.line2), u = s.count ? 1 : E.back(cl((s.t - s.dayAt) / .16)), y = mix(FLOOR + 214, SH - 118, s.slo); c.textAlign = 'center';
     if (s.msg) { const v = E.back(cl((s.t - s.dayAt - .65) / .18)); c.save(); c.globalAlpha = cl(u); c.font = '700 50px "Liberation Sans"'; c.fillStyle = '#fff'; c.fillText('What you look at, grows.', SW / 2, FLOOR + 206); c.globalAlpha = cl(v); c.translate(SW / 2, FLOOR + 316); c.scale(mix(.6, 1, v), mix(.6, 1, v)); c.font = '400 84px Anton'; c.fillStyle = GOLD; c.fillText('LOOK AT WHAT MATTERS.', 0, 0); c.restore(); }
-    else { c.save(); c.translate(SW / 2, y); c.scale(mix(.6, 1, u), mix(.6, 1, u)); c.font = big ? '400 84px Anton' : `700 ${mix(48, 58, s.slo)}px "Liberation Sans"`; c.fillStyle = big ? (s.pct >= 100 ? GOLD : '#fff') : blend('#b9c3f2', '#ffffff', s.slo); c.fillText(s.line2, 0, big ? 12 : 0); c.restore(); }
+    else { c.save(); c.translate(SW / 2, y); c.scale(mix(.6, 1, u), mix(.6, 1, u)); c.font = big ? '400 84px Anton' : `700 ${mix(48, 58, s.slo)}px "Liberation Sans"`; c.fillStyle = big ? (s.pct >= 100 && !/DAYS/.test(s.line2) ? GOLD : '#fff') : blend('#b9c3f2', '#ffffff', s.slo); c.fillText(s.line2, 0, big ? 12 : 0); c.restore(); }
   }
   if (s.tool > .01) {
     c.save(); c.globalAlpha = s.tool; c.translate(0, -60 * (1 - s.tool)); c.textAlign = 'left'; c.fillStyle = '#26262a'; c.fillRect(-20, -30, SW + 60, 88); c.fillStyle = '#f0f0f3'; c.font = '26px "Liberation Sans"'; c.fillText('‹', 18, 38); c.fillText('SPARK vs. FOCUS', 46, 38); c.fillStyle = '#8a8a92'; c.font = '17px "Liberation Mono"'; c.fillText('1080 × 1920', 300, 37);
@@ -406,7 +466,7 @@ function draw(s, C) {
   const gl = c.createLinearGradient(0, 0, SW * .75, SH * .55); gl.addColorStop(0, 'rgba(255,255,255,.17)'); gl.addColorStop(.55, 'rgba(255,255,255,.03)'); gl.addColorStop(.56, 'rgba(255,255,255,0)'); c.fillStyle = gl; c.fillRect(-20, -20, SW + 60, SH + 60);
   c.restore(); c.restore();
   // the pencil: turns the lens, lies down, comes back at the very end
-  const rest = [262, 178, -5.6 * RAD], hand = -138 * RAD;
+  const rest = [262, 178, -5.6 * RAD], hand = -84 * RAD;
   if (s.box) { const h = toPage(...corner(s.o.r)); pencil(h[0], h[1], hand); }
   else if (s.t > C.blur) { const u = E.io(cl((s.t - C.blur - .1) / (C.end - C.blur - .2))), h = toPage(...corner(0)); pencil(mix(rest[0], h[0], u), mix(rest[1], h[1], u) - 60 * Math.sin(Math.PI * u), mix(rest[2], hand, u), .45 + .55 * u); }
   else { const u = E.io(cl((s.t - C.snap - .1) / (C.lay - C.snap - .1))), h = toPage(...corner(62)); pencil(mix(h[0], rest[0], u), mix(h[1], rest[1], u) - 60 * Math.sin(Math.PI * u), mix(hand, rest[2], u), 1 + .8 * Math.sin(Math.PI * u) - .55 * u); }
