@@ -53,3 +53,11 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - One flat colour, no face. Antennae and mouth do the acting, and both are on springs.
 - Same shape small and giant, so the audience knows it is the same bug.
 - Plant the rule early as a joke, use it again as the threat, then use it a third time as the happy ending.
+
+## Curious kid (spark_mess)
+- Suspense starts in the first seconds: a closed box in the dark, a knock, and something knocks back.
+- Spark knows nothing. Press first, find out after. Every discovery comes from messing around.
+- No creatures or villains. The danger is built from what Spark typed: `.` is a ball, `------` a plank, `O` a wheel, and too many zeros a black hole.
+- Real science, one number at a time: `g` 9.8, 1, 0, 99; a seesaw; mass; an orbit; a big bang.
+- Everything made stays in the world and comes back later (the plank breaks, lies on the floor, then is swallowed).
+- Loop: the last dive lands on the same closed box.
