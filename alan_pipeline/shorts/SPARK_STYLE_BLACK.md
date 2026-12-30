@@ -1,0 +1,28 @@
+# Spark style 4: black void, real code, bodies with weight
+
+Used in `spark_me_you`. Studied frame by frame from recordings of a well-known stick-figure coding animation.
+We use its visual grammar. The characters, story, gags, code, props, music and drawings are our own.
+
+## Look
+- Pure black. No scenery, no captions, no gradients.
+- Figures are one flat colour with no face. Spark is teal with a spark on the head. The friend is coral with a curl. Copies are pale grey.
+- Code uses normal editor colours, and it lives in the world, so the camera moves over it.
+- Typed letters flash grey. Running code flashes a grey box. Errors get a dark red box with a small red error name. Selected things turn black on white, people included.
+
+## Acting
+- The body does everything: look, think, slump, lean in, laugh.
+- Every joint follows its target on its own spring, so hands and head arrive after the hips.
+- Anything thrown is a real ragdoll (`limp`), then `up` blends it back into a pose.
+- Walks and runs are cycles driven by distance, so feet do not slide.
+
+## Story
+1. Curious, small result, bigger result, too far, error, alone.
+2. A line of code changes everything (`you = copy(me)`).
+3. Play, prank, prank back, fight over the laptop, accident.
+4. The accident becomes the storm (`while True`). They need each other.
+5. Silence. A fix that threatens the one thing worth keeping (`del copies`).
+6. The message is a line of code that is true: `me + friend > me`.
+7. Last frame is the first frame.
+
+## Build
+`node events.cjs`, then `python3 sound.py` (needs numpy and scipy), then `node render.cjs out.mp4`.
