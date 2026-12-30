@@ -35,6 +35,11 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Get quieter near the end, not louder. Hold the last seconds long. Leave a second of real silence after.
 - The answer must explain the clues (the coral cursor was the friend, the first line was the year).
 
+## Relatable first (what `spark_zero` got wrong)
+- Give Spark one small human wish that needs no code to understand, and show it in the first five seconds.
+- Use things people already know from daily life (the red squiggle), and feelings they have had: begging, giving up, one silly missing character.
+- Keep the failed tries on screen, so the audience can see Spark getting closer when Spark cannot.
+
 ## Build
 `node events.cjs`, then `python3 sound.py` (needs numpy and scipy), then `node render.cjs out.mp4`.
 
@@ -42,6 +47,7 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - `spark_me_you`: a copy becomes a friend. Message: `me + friend > me`.
 - `spark_bug`: a bug eats characters and the code still means what is left (`1.9` becomes `19`, `0.09` becomes `9`). Message: ask `bug.why` before you fight it.
 - `spark_zero`: somebody else sets a countdown to `clear(all)` and Spark cannot stop it. Zero is New Year. Message: the end you fear can be a beginning. The loop goes from 2027 back to 2026 on purpose.
+- `spark_hello`: Spark only wants the computer to say hello back. Every mistake grows a red squiggle. Message: mistakes are not attacking you, they point at what is missing.
 
 ## Creature rules (`spark_bug`)
 - One flat colour, no face. Antennae and mouth do the acting, and both are on springs.
