@@ -119,3 +119,12 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - The ending turns the rule round: a heart that is given makes both of them grow, and the counter breaks because nobody looks at it.
 - The villain is made of the crowd's hearts, and gets one of his own at the end.
 - Giants need a wide camera: about .74 at twice his size, so heads stay under the words.
+
+## The door is the joke and the plot (spark_tomorrow)
+
+- One prop does everything: a job pushed through TOMORROW comes back bigger; the villain, the copies and the answer to 0:08 all use the same door.
+- Turn the set round for act two: same door, other side, other sign (YESTERDAY). It explains time travel without a word.
+- The villain's line comes back in the hero's mouth: "TOMORROW?" / "NOW".
+- The winning move is the object's own gesture: Spark's flight draws the tick.
+- After the big win, test the lesson with the smallest version of the problem, and let him almost fail.
+- Copies are darker shades of teal so the real Spark always stands out.
