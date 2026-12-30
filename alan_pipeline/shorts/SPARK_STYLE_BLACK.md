@@ -95,3 +95,7 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Hitting never wins. A fist let it out, an open hand lets it back in: ME = ME.
 - `free` sends a body flying from where it is, `clash` makes two blows meet, `blow` lands one, `up3` gets up on the tiled floor. `g.tw2` makes the reflection copy Spark exactly.
 - Before a body goes limp, lift every point out of the floor, or it shoots upwards.
+- Impacts: hold the frame for a blink (`cues.json`, k .12 for .035 s), push the camera in and tilt it, throw small wireframe triangles, leave darker copies behind a fast body. No glow.
+- Escalate the villain: late in a door, one, then seven. The answer is geometry too: three mirror lines make a kaleidoscope and all of them must follow Spark.
+- Hide the villain early. In the first minute the shut door shows a Spark that waves when Spark does not.
+- Very fast poses need more spring steps, or the body flies off the screen.
