@@ -24,12 +24,24 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 6. The message is a line of code that is true: `me + friend > me`.
 7. Last frame is the first frame.
 
+## Suspense (what the second study of the reference taught us)
+- One question from the first seconds to the last. In `spark_zero`: what happens when n reaches 0?
+- Join every two beats with "because of that" or "but". If they only join with "and then", cut one.
+- Every result is the next question. Change one digit, not the whole line, so cause and effect can be seen.
+- Show the line before it runs, then wait. The audience should read the danger before Spark does.
+- Teach the rule while it is harmless, then turn the same rule on Spark (`clear()` sweeps the floor, then `clear(all)`).
+- Each fix works for a moment and makes things worse. Then take the tools away: laptop, distance, strength.
+- Nothing resets. What falls stays, and closes in.
+- Get quieter near the end, not louder. Hold the last seconds long. Leave a second of real silence after.
+- The answer must explain the clues (the coral cursor was the friend, the first line was the year).
+
 ## Build
 `node events.cjs`, then `python3 sound.py` (needs numpy and scipy), then `node render.cjs out.mp4`.
 
 ## Episodes
 - `spark_me_you`: a copy becomes a friend. Message: `me + friend > me`.
 - `spark_bug`: a bug eats characters and the code still means what is left (`1.9` becomes `19`, `0.09` becomes `9`). Message: ask `bug.why` before you fight it.
+- `spark_zero`: somebody else sets a countdown to `clear(all)` and Spark cannot stop it. Zero is New Year. Message: the end you fear can be a beginning. The loop goes from 2027 back to 2026 on purpose.
 
 ## Creature rules (`spark_bug`)
 - One flat colour, no face. Antennae and mouth do the acting, and both are on springs.
