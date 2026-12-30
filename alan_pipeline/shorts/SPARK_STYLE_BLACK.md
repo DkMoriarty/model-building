@@ -99,3 +99,4 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Escalate the villain: late in a door, one, then seven. The answer is geometry too: three mirror lines make a kaleidoscope and all of them must follow Spark.
 - Hide the villain early. In the first minute the shut door shows a Spark that waves when Spark does not.
 - Very fast poses need more spring steps, or the body flies off the screen.
+- 16:9: `node render.cjs out.mp4 --wide`. Same film, same sound; `VIEW` in `film.js` frames each scene for the wide window, labels sit top right.

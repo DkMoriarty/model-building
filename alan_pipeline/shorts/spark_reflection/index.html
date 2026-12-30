@@ -1,5 +1,6 @@
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:Code;src:url(code.woff2)}body{margin:0;background:#000}</style><canvas id=k width=1080 height=1920></canvas><script src=film.js></script>
 <script>
+if (/wide/.test(location.search)) { const k=document.getElementById('k'); k.width=1920; k.height=1080; }
 window.boot=async cues=>{window.CUES=cues;await document.fonts.load('40px Code');c=document.getElementById('k').getContext('2d');window.sim=makeSim(cues);window.n=-1};
 window.frame=(f,q)=>{while(n<f){sim.step();n++}draw(sim);return document.getElementById('k').toDataURL('image/jpeg',q||.95)};
 </script>

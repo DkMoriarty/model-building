@@ -1,11 +1,12 @@
 // node render.cjs out.mp4            the whole film (needs master.wav); --resume keeps the frames already drawn
 // node render.cjs --sheet out.png t1,t2,...    stills (film seconds; s1.5 means story time)
 const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), {spawn} = require('child_process'), http = require('http');
-const D = __dirname, cues = JSON.parse(fs.readFileSync(D + '/cues.json')), FF = require.resolve('@ffmpeg-installer/linux-x64/ffmpeg');
-const srv = http.createServer((q, r) => { const f = path.join(D, path.basename(q.url) || 'index.html'); fs.existsSync(f) ? r.end(fs.readFileSync(f)) : (r.statusCode = 404, r.end()); }).listen(0);
+// add --wide for the 1920x1080 version
+const WIDE = process.argv.includes('--wide'), D = __dirname, cues = JSON.parse(fs.readFileSync(D + '/cues.json')), FF = require.resolve('@ffmpeg-installer/linux-x64/ffmpeg');
+const srv = http.createServer((q, r) => { const f = path.join(D, path.basename(q.url.split('?')[0]) || 'index.html'); fs.existsSync(f) ? r.end(fs.readFileSync(f)) : (r.statusCode = 404, r.end()); }).listen(0);
 const buf = u => Buffer.from(u.slice(u.indexOf(',') + 1), 'base64');
 (async () => {
-  const b = await chromium.launch(), url = `http://127.0.0.1:${srv.address().port}/index.html`;
+  const b = await chromium.launch(), url = `http://127.0.0.1:${srv.address().port}/index.html${WIDE ? '?wide' : ''}`;
   const page = async () => { const p = await b.newPage(); p.on('pageerror', e => { console.error('PAGE', e.message); process.exitCode = 1; }); await p.goto(url); await p.evaluate(c => boot(c), cues); cues.N = await p.evaluate(c => frames(c), cues); return p; };
   if (process.argv[2] === '--sheet') {
     const p = await page(), all = await p.evaluate(c => clock(c), cues), ts = process.argv[4].split(',').map(v => v[0] === 's' ? all.findIndex(q => q >= +v.slice(1) - 1e-6) / 60 : +v).sort((a, b) => a - b); const dir = process.argv[3] + '.d'; fs.rmSync(dir, {recursive: true, force: true}); fs.mkdirSync(dir);
