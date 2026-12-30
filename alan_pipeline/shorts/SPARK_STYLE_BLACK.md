@@ -26,3 +26,12 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 
 ## Build
 `node events.cjs`, then `python3 sound.py` (needs numpy and scipy), then `node render.cjs out.mp4`.
+
+## Episodes
+- `spark_me_you`: a copy becomes a friend. Message: `me + friend > me`.
+- `spark_bug`: a bug eats characters and the code still means what is left (`1.9` becomes `19`, `0.09` becomes `9`). Message: ask `bug.why` before you fight it.
+
+## Creature rules (`spark_bug`)
+- One flat colour, no face. Antennae and mouth do the acting, and both are on springs.
+- Same shape small and giant, so the audience knows it is the same bug.
+- Plant the rule early as a joke, use it again as the threat, then use it a third time as the happy ending.

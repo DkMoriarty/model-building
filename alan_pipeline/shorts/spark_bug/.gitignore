@@ -1,0 +1,6 @@
+master.wav
+frames/
+*.mp4
+*.d/
+__pycache__/
+events.json
