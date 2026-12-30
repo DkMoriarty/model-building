@@ -110,3 +110,12 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Music obeys the bar: silent on pause, backwards on rewind.
 - Made for 16:9 and 9:16 from the same story (`--wide`); only the framing changes.
 - **The favourite film so far. Start the next one from here.** What it has: one object everybody already knows (a progress bar), a rule learned as a joke and then used against Spark, copies with a reason to exist, an early mystery (0:08) solved late, a villain who becomes a friend, and a message the film itself proves.
+
+## The number is his body (spark_likes)
+
+- One rule the eye can check: the counter goes up, Spark gets bigger; it goes down, he gets smaller. Nobody has to explain it.
+- The answer walks past in plain sight: the tiny one brings a heart four times and is kicked away before we learn who sent the first.
+- A replay (`echo`) of the opening, from a wider camera, is the reveal: same moment, one more person in the frame.
+- The ending turns the rule round: a heart that is given makes both of them grow, and the counter breaks because nobody looks at it.
+- The villain is made of the crowd's hearts, and gets one of his own at the end.
+- Giants need a wide camera: about .74 at twice his size, so heads stay under the words.
