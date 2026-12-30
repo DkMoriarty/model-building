@@ -109,3 +109,4 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - The villain is Time: it uses the player's own buttons (rewind, 2x, 0.25x, pause) and is a friend once Spark stops fighting it.
 - Music obeys the bar: silent on pause, backwards on rewind.
 - Made for 16:9 and 9:16 from the same story (`--wide`); only the framing changes.
+- **The favourite film so far. Start the next one from here.** What it has: one object everybody already knows (a progress bar), a rule learned as a joke and then used against Spark, copies with a reason to exist, an early mystery (0:08) solved late, a villain who becomes a friend, and a message the film itself proves.
