@@ -87,3 +87,11 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Show first, label after. White wireframes, grey fills, no new colours.
 - Spark causes trouble by poking; the tiny one looks first. Pay off an old running gag at the end (the high five finally lands).
 - When teleporting a ragdoll, work out the shift before the loop, or the limbs are left behind.
+
+## A villain that belongs (spark_reflection)
+
+- The villain comes from Spark's own mistake: the punch cracks the mirror and the reflection stops copying. Same body, black inside, white outline. No new monster.
+- Each fight uses the shape it happens in: the mirror (it knows every move), the spiral (run fast enough and you catch it from behind), one edge of the hypercube (the missed punch breaks the way home), the tiles (every blow comes back).
+- Hitting never wins. A fist let it out, an open hand lets it back in: ME = ME.
+- `free` sends a body flying from where it is, `clash` makes two blows meet, `blow` lands one, `up3` gets up on the tiled floor. `g.tw2` makes the reflection copy Spark exactly.
+- Before a body goes limp, lift every point out of the floor, or it shoots upwards.
