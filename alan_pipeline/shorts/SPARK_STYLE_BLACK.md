@@ -61,3 +61,11 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Real science, one number at a time: `g` 9.8, 1, 0, 99; a seesaw; mass; an orbit; a big bang.
 - Everything made stays in the world and comes back later (the plank breaks, lies on the floor, then is swallowed).
 - Loop: the last dive lands on the same closed box.
+
+## Copies (spark_copies), built on spark_me_you, the favourite so far
+- The favourite film is me + you: Spark accidentally copies themself. Characters beat concepts. spark_mess (physics experiments one after another) was liked less.
+- One relatable want: not doing the `todo`. Every copy has the same idea, so the joke is also the plot.
+- Suspense: the audience sees the copy standing behind Spark before Spark does.
+- The danger is everything they did not do: one more `todo` per copy, until the tower falls.
+- The smallest copy is the only one who tries. That is the heart of the film.
+- Message, never written out: nobody else is coming, it takes all of you (`me = all(me)`).
