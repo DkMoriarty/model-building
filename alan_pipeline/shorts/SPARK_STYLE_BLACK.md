@@ -100,3 +100,12 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Hide the villain early. In the first minute the shut door shows a Spark that waves when Spark does not.
 - Very fast poses need more spring steps, or the body flies off the screen.
 - 16:9: `node render.cjs out.mp4 --wide`. Same film, same sound; `VIEW` in `film.js` frames each scene for the wide window, labels sit top right.
+
+## The bar is real (spark_time)
+
+- The world is the film's own progress bar. The clock starts true, Spark breaks it, and it snaps back to the true time: the film's length is the message.
+- Rewind uses recorded joints (`echo` replays what Spark did as a second body, `back` runs everybody backwards). Copies are Spark's past, so they have to leave.
+- One loop: the pause button that falls on Spark at 0:08 is the one Spark throws at the end of the fight.
+- The villain is Time: it uses the player's own buttons (rewind, 2x, 0.25x, pause) and is a friend once Spark stops fighting it.
+- Music obeys the bar: silent on pause, backwards on rewind.
+- Made for 16:9 and 9:16 from the same story (`--wide`); only the framing changes.
