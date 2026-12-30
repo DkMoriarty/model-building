@@ -78,3 +78,12 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Same action three times with one change each (miss, too hard, perfect but too faded to touch).
 - `shove(f, vx, vy, spin)` spins a ragdoll about its own centre, so repeated hits keep it in frame. Spinning about the head throws it off screen.
 - Fading: keep opacity at .5 or more on black, or the figure is lost on a phone.
+
+## Long adventure: geometry (spark_geometry)
+
+- One aim for the whole film (get the tiny one home). Each shape becomes the next: line folds to square, frame spins into the mirror, mirror axis opens to a circle, circle unrolls to a line, square folds to a cube, cube to hypercube, all of it falls flat into tiles.
+- Compute the shapes, never fake them: pin-jointed frame, circles shrinking by phi, a real cube net, a 4D projection. The joke and the rule then match.
+- Bodies stand on anything through `f.M` (place, tilt, which x) and hang by a hand through `f.hang`. `mto` blends onto a new surface.
+- Show first, label after. White wireframes, grey fills, no new colours.
+- Spark causes trouble by poking; the tiny one looks first. Pay off an old running gag at the end (the high five finally lands).
+- When teleporting a ragdoll, work out the shift before the loop, or the limbs are left behind.
