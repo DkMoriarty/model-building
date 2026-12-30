@@ -69,3 +69,12 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - The danger is everything they did not do: one more `todo` per copy, until the tower falls.
 - The smallest copy is the only one who tries. That is the heart of the film.
 - Message, never written out: nobody else is coming, it takes all of you (`me = all(me)`).
+
+## Sequel: undo (spark_undo)
+
+- A sequel opens on the last picture of the film before it: the same `todo` is carried back in. It closes on a hook nobody in the scene sees (`hello?` typed on an unattended laptop).
+- The new power is found by accident, played with, then pushed too far. Its price shows on someone we care about: the tiny copy gets paler with every rewind.
+- Rewind is real: `remember(s)` stores joints and block every step, `back(t, to, d, both, end)` plays them backwards with dim trails.
+- Same action three times with one change each (miss, too hard, perfect but too faded to touch).
+- `shove(f, vx, vy, spin)` spins a ragdoll about its own centre, so repeated hits keep it in frame. Spinning about the head throws it off screen.
+- Fading: keep opacity at .5 or more on black, or the figure is lost on a phone.
