@@ -53,12 +53,23 @@ def cafe(q0, q1, g=1):
     q, k = q0, 0
     while q < q1 - .05:
         m = (66, 69, 73, 69, 64, 68, 71, 68)[k % 8]; putr(q, keys(m + 12, .8), .13 * g, (-.3, .3)[k % 2]); k % 4 == 0 and putr(q, keys((42, 40)[k // 4 % 2] + 12, 1.1), .2 * g); k % 2 and putr(q, hat(), .05 * g, .3); q += BT / 2; k += 1
+INS = {q["k"]: q["f"] / 30 for q in C["ins"]}; I = lambda k, e: INS[k] + e / 30  # film second of frame e of a phone close-up
+heartb = lambda t, g=.5: (putr(t, kickd(), g), putr(t + .17, kickd(), g * .6))
+pop = lambda t, m=88, g=.3: putr(t, box(m, .3), g)
+for i in range(16): putr(I("ask", 12 + 2 * i), tick(i % 3 == 0), .5, rng.uniform(-.1, .1))
+putr(I("ask", 60), whoosh(.3, 600, 4200), .5); pop(I("ask", 62), 81, .35); pop(I("ask", 74), 90, .2)
+for k, es in (("ask", (82, 88, 94, 100)), ("wait", (6, 14, 22, 30)), ("stop", (4, 10, 40, 46, 52)), ("read", (4, 11, 18))): [pop(I(k, e), 78 + 3 * (j % 3), .16) for j, e in enumerate(es)]
+[putr(I("ask", 92) + .16 * j, ad(np.sign(np.sin(2 * np.pi * 330 * tt(.12))), .002, 16), .13) for j in range(2)]
+heartb(I("wait", 8), .4); heartb(I("wait", 24), .5); heartb(I("stop", 6)); putr(I("stop", 18), ad(glide(330, 150, .5), .005, 5), .3); heartb(I("stop", 28), .7); heartb(I("stop", 46))
+[putr(I("new", 12) + .09 * j, box(m, 1.2), .4) for j, m in enumerate((81, 85, 88))]; putr(I("new", 34), ad(glide(520, 70, .75), .01, 2.4), .4); putr(I("new", 37), boom(1, .9), .7)
+[heartb(I("read", e), .5 + e / 70) for e in (2, 13)]; pop(I("read", 26), 74, .5); [putr(I("read", 58) + .34 * j, keys(m, .8), .3) for j, m in enumerate((57, 56, 55, 50))]
+[putr(R(1050) + .2 * j, box(m, 1.8), .26, (j - 2) * .15) for j, m in enumerate((62, 66, 69, 74))]; [heartb(R(t), .35) for t in (915, 927)]
 cafe(0, R(17), 1.1); phonk(R(70), R(M["smash"]), 1.0); phonk(R(119), R(163), 1.0, 1, 1, 1)
 cafe(R(174), R(193), 1.3); phonk(R(M["rush"]), R(M["brake"]), 1.1, 1, 1, 2); phonk(R(260), R(287), .8, 1, 1, 3)
 phonk(R(338), R(418), 1.1, 1, 1, 0); phonk(R(495), R(M["lift"]), 1.1, 1, 1, 2); cafe(R(M["shut"]), R(M["open"]), 1.9); phonk(R(656), R(676), .8, 1, 1, 0)
 [putr(R(678) + .06 * i, box(m, 2.2), .16, (i - 2) * .2) for i, m in enumerate((66, 73, 78, 82, 85))]
 for i in range(6): putr(R(696 + i * 4.2), kickd(), .35 + .05 * i)
-phonk(R(718), R(731), .9, 0, 1, 3); cafe(R(754), R(807), 2.0); cafe(R(872), R(902), 2.2)
+phonk(R(718), R(731), .9, 0, 1, 3); cafe(R(754), I("new", 12), 2.0); cafe(R(872), R(902), 2.2)
 for a, b in ((418.5, 426), (731, 739.7)):  # slow time: one long low note and the air coming back
     q0, q1 = R(a), R(b); d = q1 - q0; t = tt(d); putr(q0, np.sin(2 * np.pi * 46 * t) * np.exp(-1.6 * t / d) * np.minimum(1, (d - t) / .05), .5); n = noise(d, 300, 3800); putr(q0, n * (t / d) ** 3, .2)
 d = R(233) - R(140); t = tt(d); putr(R(140), noise(d, 40, 260) * np.minimum(1, t / 1.0) * (.7 + .3 * np.sin(2 * np.pi * 2.2 * t)), .3)  # the train
@@ -96,6 +107,9 @@ def ev(q):
     elif k == "salute": P(cloth(), .3); P(slap(), .16, .08)
     elif k == "drop": P(box(74, .4), .3); P(box(69, .6), .34, .13)
     elif k == "bolt": [P(box(m, .6), .3, .08 * i) for i, m in enumerate((74, 78, 81, 86))]
+    elif k == "die" and q["t"] == 808: pass  # heard in the close-up
+    elif k == "led": P(box(90, .4), .3)
+    elif k == "pat": P(thud(), .35); P(cloth(), .2)
     elif k == "die": P(ad(glide(520, 70, .75), .01, 2.4), .3 * g)
     elif k == "cloth": P(cloth(), .3)
     elif k == "brake": x = noise(.95, 1900, 5200) * np.sin(2 * np.pi * (2700 - 500 * tt(.95)) * tt(.95)); P(x * np.exp(-1.2 * tt(.95)), .55)

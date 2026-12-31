@@ -72,3 +72,10 @@ The older fights felt robotic because each pose eased in, stopped, and eased out
 - Every place is a room on one long street in `ROOMS`, so there are no cuts: Spark leaps out of one room and lands in the next.
 - Each place gets its own fight idea and its own joke: chair into the socket, train brakes, plates and tray, dents in closed lift doors.
 - Fights break for a calm stare or a silent beat. The ending is an everyday mistake (switch off), then a second, faster one (power cut).
+
+### Story rules for fight films (from spark_battery v2)
+- Open on the reason, not the fight: one clear question in the first 4 seconds ("dinner tomorrow?" and she is typing).
+- Keep that question alive on screen the whole film, and let it stop and start (the typing bubble).
+- One rival with one visible mark (small, yellow cap) returns in every place, and changes: enemy, fellow victim, rival, helper.
+- Give the answer, then block it (one new message, dead phone). Reveal it last, as the joke.
+- Close-ups are `INS` in story.js: story time stops while the phone fills the frame. Check them with `render.cjs --strip`.
