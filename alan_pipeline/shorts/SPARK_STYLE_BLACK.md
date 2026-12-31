@@ -138,3 +138,14 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - The villain is not beaten. He is asked for help, helps, and is then invited to play.
 - A counter can change its word: FALLS 29 becomes CAUGHT 1.
 - Two characters and one opponent are enough; no crowd, no copies, no hidden clue.
+
+## The enemy is your own head (spark_overthinking)
+
+- Start from something everybody has lived: awake at night, replaying one small embarrassing moment.
+- The counter is a loss people feel: SLEEP 8:00 runs down every time the brain speaks.
+- Words have owners: Spark speaks teal, the brain speaks pink, the friend speaks coral, the film speaks white.
+- Rule of three for every joke, then break it: door, stove, door again; sheep 1, 2, 3, and number 4 is the brain.
+- Fighting it makes it bigger. Asking it "why" makes it small.
+- Replay the first scene near the end with the part that was left out: the other person is awake too.
+- The tune is a lullaby that never gets to finish until the ending lets it.
+- Last word after the black: HEY.
