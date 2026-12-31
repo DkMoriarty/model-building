@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Code;src:url(code.woff2)}@font-face{font-family:RB;font-weight:500;src:url(roboto500.woff2)}@font-face{font-family:RB;font-weight:700;src:url(roboto700.woff2)}body{margin:0;background:#000}</style><canvas id=k width=1080 height=1920></canvas><script src=film.js></script>
+<script>
+if (/wide/.test(location.search)) { const k=document.getElementById('k'); k.width=1920; k.height=1080; }
+window.boot=async cues=>{window.CUES=cues;await document.fonts.load('40px Code');await document.fonts.load('500 40px RB');await document.fonts.load('700 40px RB');c=document.getElementById('k').getContext('2d');window.sim=makeSim(cues);window.n=-1};
+let ac=null;window.frame=(f,q)=>{const k=document.getElementById('k');while(n<f-1){sim.step();n++}if(n<f){n++;sim.begin();if(!ac){ac=document.createElement('canvas');ac.width=k.width;ac.height=k.height}const g=ac.getContext('2d');const sg=()=>sim.figs.map(f=>f.on?f.d:0).join('')+[sim.cuts,sim.dk,sim.black,sim.sil,sim.ink,sim.lit].join();let sq=sg();for(let i=0,m=0;i<12;i++){sim.sub();const s2=sg();if(s2!==sq){sq=s2;m=0}if(i>4){draw(sim);g.globalAlpha=1/(++m);g.drawImage(k,0,0)}}c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(ac,0,0)}return document.getElementById('k').toDataURL('image/jpeg',q||.95)};
+</script>

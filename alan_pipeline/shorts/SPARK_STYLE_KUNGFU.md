@@ -48,3 +48,10 @@ Film: `spark_fight` (SPARK vs EVERYONE). Start code from `spark_fight/film.js`.
 - Sharp: no ghost trails, tiny camera shake, thin hit lines, a hard cut when the mood changes.
 - Set: two red lanterns, a pale moon, one table, one stool. Rain only for the last duel.
 - Sound: big drums, plucked string, bamboo flute. Silence before the last punch.
+
+## Speed and Strength (`spark_speed`, SPEED vs STRENGTH)
+- Two fighters who are opposites in everything: small/teal/quick with light streaks, giant/orange/slow with dust, cracks and rocks. Strength glows red when angry.
+- Each one wins with their own power, in turns, and every turn is a new idea (a flick, rocks, frozen time, the floor as a ramp, a run around the world).
+- They fight over one object. Both quietly fail to open it early on, so the ending is fair.
+- Frozen time turns the whole picture dark teal; only Spark moves; a soft clock ticks.
+- Music is two bands at one tempo: fast plucks for speed, low brass and drums for strength. They only play together when the fighters are equal.
