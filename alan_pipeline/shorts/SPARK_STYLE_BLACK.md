@@ -197,3 +197,15 @@ The pizza film was good but stretched: it stayed on one situation too long. Fix:
 - **The end answers the first ten seconds.** Spark kicked the ball; the ball gets legs.
 - One line of code on screen at a time, never a block to read.
 - No beat longer than it takes to understand it.
+
+## The instant connection (spark_skip)
+
+Feedback on the code films: "Not like Spark vs Time, it has a real timeline like a YouTube video, that red dot and pause button, instant connect." So the toy must be **a screen the viewer already fights with every day**, not something to be explained.
+
+- **First frame:** the red bar, the dot, the pause button and a real running timer. No setup.
+- **The floor is the interface.** Spark stands on the bar, stomps the buttons, punches the menu.
+- **The villain is the thing everybody hates** (an advert), with its own jingle.
+- **Every rule is true to life:** you can't drag an advert, 4K makes it buffer, the count takes real seconds.
+- Each button causes the next problem: mute, volume 100, 144p, 4K, buffering, more adverts, Skip as a hammer.
+- **The end:** the box he was trying to open was an advert.
+- Next toys to test by the same rule: battery at 1%, "typing...", Wi-Fi, an alarm, a loading bar at 99%.
