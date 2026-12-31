@@ -217,3 +217,5 @@ Feedback on the code films: "Not like Spark vs Time, it has a real timeline like
 - An advert uses the same bar in yellow, with `Sponsored 2 of 2 · 0:26` under it.
 - **All words on a player film are in Roboto** (`RB`, 500 for the player, 700 for big labels), never the code font: "those text at the bottom look AI slop, it should be more like a YouTube video". Timer small and white, Skip a rounded pill (grey counting, white ready), quality list a dark panel with a tick and small red HD / 4K.
 - Camera: open at x -215, zoom 1.25 with the dot in frame; 1.35-1.65 for two people or a look; about 1.0 only for crowds and big hits; a new move on every beat.
+
+**Make the ending impossible to dislike** (feedback: "make it more hard to unlike"). Do not stop on the loss. Give the villain a likable side and let the fight end in company: Spark slaps DISLIKE on the advert, the advert turns the button over and it is a LIKE, they flip it until it spins, it lands on LIKE; Spark skips, and the last shot is the two of them sitting on the bar watching ad 13 of 99. The like button is a toy in the story, never a request to the viewer.
