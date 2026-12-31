@@ -55,3 +55,14 @@ Film: `spark_fight` (SPARK vs EVERYONE). Start code from `spark_fight/film.js`.
 - They fight over one object. Both quietly fail to open it early on, so the ending is fair.
 - Frozen time turns the whole picture dark teal; only Spark moves; a soft clock ticks.
 - Music is two bands at one tempo: fast plucks for speed, low brass and drums for strength. They only play together when the fighters are equal.
+
+## Flow fights (spark_flow): use this for every new fight
+The older fights felt robotic because each pose eased in, stopped, and eased out. `spark_flow/engine.js` replaces that.
+- 30 drawings a second. Bodies are crisp, with no motion blur and no ghost trails.
+- Keys sit 2 to 5 frames apart and every joint runs through them on one curve. A move stops only where a key says `H` (hold).
+- Each move starts from where the last one ended. The body always leans; it almost never stands straight.
+- Planted feet stay locked to the floor. Forearms, shins and head drag behind the body.
+- Solid hits freeze the picture for 1 to 3 frames, with a one-frame white burst and a short shake.
+- Weapon swings leave one solid teal crescent. Anyone hit goes limp, tumbles with bent limbs and stays on the pile in grey.
+- Wide framing, small figures, flat grey room. Hero blue, everyone else white, and one coral prop carries the joke.
+- `node render.cjs --sheet out.jpg from to step cols width [--wide]` puts the drawings on one page; check every 2 frames.
