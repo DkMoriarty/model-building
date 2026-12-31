@@ -159,3 +159,15 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - The clue is a sound: two thumps on the wall at the start. The replay with both sides in the picture explains the dots and the thumps at once.
 - When a scene is a replay, put a rewind sign and the real film time on screen.
 - The ammunition for the last fight is everything the friend was too scared to send.
+
+## Pure slapstick, no lesson (spark_mosquito)
+
+Not every film needs a message. When the goal is only laughter:
+
+- **One rule, broken never.** Every weapon hits Spark, not the mosquito. The viewer learns it early and then enjoys waiting for it.
+- **The enemy is tiny and calm.** It does almost nothing; Spark hurts himself. The smaller it is, the funnier the big weapon.
+- **Weapons grow:** hand, slipper, racket, six copies, giant hammer, giant slipper.
+- **Keep score on screen.** 0 : 45 is a joke that needs no words, and it gives the ending something to do.
+- **Hold still before and after a hit.** The pause gets the laugh, so the band stops too.
+- **He wins by accident** (asleep, snoring), then loses it: the door knocks.
+- **End on a number, not a sentence.** No moral card.
