@@ -66,3 +66,9 @@ The older fights felt robotic because each pose eased in, stopped, and eased out
 - Weapon swings leave one solid teal crescent. Anyone hit goes limp, tumbles with bent limbs and stays on the pile in grey.
 - Wide framing, small figures, flat grey room. Hero blue, everyone else white, and one coral prop carries the joke.
 - `node render.cjs --sheet out.jpg from to step cols width [--wide]` puts the drawings on one page; check every 2 frames.
+
+## Fights across places (spark_battery)
+- One daily-life goal carries the film (a free socket), and one number on screen counts down (the battery).
+- Every place is a room on one long street in `ROOMS`, so there are no cuts: Spark leaps out of one room and lands in the next.
+- Each place gets its own fight idea and its own joke: chair into the socket, train brakes, plates and tray, dents in closed lift doors.
+- Fights break for a calm stare or a silent beat. The ending is an everyday mistake (switch off), then a second, faster one (power cut).
