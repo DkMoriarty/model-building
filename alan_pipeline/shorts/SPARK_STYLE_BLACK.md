@@ -185,3 +185,15 @@ Made after watching the reference recordings again at two frames a second. We ta
 - **The answer was one line, visible from the start:** `hungry = False`.
 - **Errors have weight.** The red box falls on Spark, both times.
 - **No message.** The last line (`thirsty = True`) is the last joke.
+
+## One thing, always changing (spark_ball)
+
+The pizza film was good but stretched: it stayed on one situation too long. Fix: **one toy, and each line of code edits the last result.**
+
+- A new use for the ball about every six seconds: drop, bounce, bounce higher, juggle, flood, follow, merge, chase, see, revenge, bowling, football, giant, tiny, legs.
+- **Every problem is caused by the previous fix.** It still follows when it is huge. It gets angry because Spark gave it eyes.
+- **The toy becomes the villain and uses the same tool.** It types on the laptop by bouncing, and does to Spark what Spark did to it.
+- **The way out is an accident the audience can follow:** Spark, now a ball, lands on the keys.
+- **The end answers the first ten seconds.** Spark kicked the ball; the ball gets legs.
+- One line of code on screen at a time, never a block to read.
+- No beat longer than it takes to understand it.
