@@ -209,3 +209,10 @@ Feedback on the code films: "Not like Spark vs Time, it has a real timeline like
 - Each button causes the next problem: mute, volume 100, 144p, 4K, buffering, more adverts, Skip as a hammer.
 - **The end:** the box he was trying to open was an advert.
 - Next toys to test by the same rule: battery at 1%, "typing...", Wi-Fi, an alarm, a loading bar at 99%.
+
+**The player look is fixed (spark_time is the reference).** Feedback on the first SKIP AD: "follow the exact bar that you used in Spark vs Time, the camera zoom and all."
+
+- One bar: grey track, fill, dot of radius 20 with a black outline, and one big timer under it that follows the camera (`barDraw`). No row of small controls.
+- Every button is a white rounded block that **falls in and stands on the bar** when the story needs it (pause, mute, gear, Skip). Not ready yet = grey block.
+- An advert uses the same bar in yellow: `0:26 / Ad 2 of 2`.
+- Camera: open at x -215, zoom 1.25 with the dot in frame; 1.35-1.65 for two people or a look; about 1.0 only for crowds and big hits; a new move on every beat.
