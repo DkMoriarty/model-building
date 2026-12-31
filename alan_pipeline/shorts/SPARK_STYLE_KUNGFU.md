@@ -32,3 +32,19 @@ Film: `spark_fight` (SPARK vs EVERYONE). Start code from `spark_fight/film.js`.
 
 ## Helpers in `film.js`
 `come` (attacker arrives), `strike` (hit), `swing` (staff), `ko` (ragdoll), `hs` (freeze), `zig` (lightning), `shard`, `say`, `fol` (camera).
+
+# Two kinds of Spark Kungfu
+- **Powers** (`spark_fight`, SPARK vs EVERYONE): the lightning version described above.
+- **Real kung fu** (`spark_kungfu`, SPARK vs THE GANG): no powers. Start here when the user asks for a real fight, a gang, or an action film.
+
+## Real kung fu
+- Every block and hit touches. `tc(f, 'l'|'r'|'k', point)` sends a hand or foot to a real point; `ex(t, A, B)` is one punch turned away at the wrist; `jab`, `fin`, `clash` build the rest.
+- The gang keeps changing its plan (one, two at once, a grab, sticks, darkness, the boss) and Spark finds a new way each time.
+- Spark must get hit sometimes. Winning only counts after that.
+- One small object carries the whole story (a cup of tea).
+- Slow motion only at hero moments (`hero`), with black bars, a closer camera, and one thing hanging in the air.
+- Fallen fighters go behind and turn grey, so the footwork stays clear.
+- Smooth: 12 small time steps per frame, the last 7 blended, like a real shutter. A turn or a cut starts the blend again.
+- Sharp: no ghost trails, tiny camera shake, thin hit lines, a hard cut when the mood changes.
+- Set: two red lanterns, a pale moon, one table, one stool. Rain only for the last duel.
+- Sound: big drums, plucked string, bamboo flute. Silence before the last punch.
