@@ -149,3 +149,13 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - Replay the first scene near the end with the part that was left out: the other person is awake too.
 - The tune is a lullaby that never gets to finish until the ending lets it.
 - Last word after the black: HEY.
+
+## One toy, ten uses (spark_typing)
+
+- Built from `docs/references/alan_becker_what_works.md`. Go through its checklist before writing a new film.
+- The toy is three dots. They are a message, a trap for his mood, three little animals, a ball, a hat, falling fears, a countdown, a stolen part, and the villain's face.
+- Words are objects with weight. Only two lines in the film are captions; every other word can be held, thrown or crumpled.
+- The villain has a tell: one, two, three, and it kicks on three. Teach it, dodge it, steal it, then beat it before three.
+- The clue is a sound: two thumps on the wall at the start. The replay with both sides in the picture explains the dots and the thumps at once.
+- When a scene is a replay, put a rewind sign and the real film time on screen.
+- The ammunition for the last fight is everything the friend was too scared to send.
