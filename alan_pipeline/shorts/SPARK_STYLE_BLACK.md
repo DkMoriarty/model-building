@@ -214,5 +214,6 @@ Feedback on the code films: "Not like Spark vs Time, it has a real timeline like
 
 - One bar: grey track, fill, dot of radius 20 with a black outline, and one big timer under it that follows the camera (`barDraw`). No row of small controls.
 - Every button is a white rounded block that **falls in and stands on the bar** when the story needs it (pause, mute, gear, Skip). Not ready yet = grey block.
-- An advert uses the same bar in yellow: `0:26 / Ad 2 of 2`.
+- An advert uses the same bar in yellow, with `Sponsored 2 of 2 · 0:26` under it.
+- **All words on a player film are in Roboto** (`RB`, 500 for the player, 700 for big labels), never the code font: "those text at the bottom look AI slop, it should be more like a YouTube video". Timer small and white, Skip a rounded pill (grey counting, white ready), quality list a dark panel with a tick and small red HD / 4K.
 - Camera: open at x -215, zoom 1.25 with the dot in frame; 1.35-1.65 for two people or a look; about 1.0 only for crowds and big hits; a new move on every beat.
