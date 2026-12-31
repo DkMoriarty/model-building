@@ -128,3 +128,13 @@ We use its visual grammar. The characters, story, gags, code, props, music and d
 - The winning move is the object's own gesture: Spark's flight draws the tick.
 - After the big win, test the lesson with the smallest version of the problem, and let him almost fail.
 - Copies are darker shades of teal so the real Spark always stands out.
+
+## The enemy was holding everything together (spark_gravity)
+
+- One arrow is the rule: everything falls where it points. Bodies, props and the camera story all obey it, so walls and ceiling become floors.
+- The hero wins too early. The middle turn is getting what he wanted and losing the person he had.
+- Take the music's drums and bass away with gravity, and bring them back with it.
+- Near miss first (two hands, slow, no sound), then the real catch. The second only works because of the first.
+- The villain is not beaten. He is asked for help, helps, and is then invited to play.
+- A counter can change its word: FALLS 29 becomes CAUGHT 1.
+- Two characters and one opponent are enough; no crowd, no copies, no hidden clue.
