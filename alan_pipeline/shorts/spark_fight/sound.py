@@ -270,7 +270,7 @@ def phonk(q0, q1, g=1, low=1, drums=1, bar0=0, up=0):
             if b == 3 and i > 11: putr(q + BT / 8, hat(), .14 * g, -.35)
         q += BT / 4; k += 1
 T0 = R(1.36); phonk(T0 - 3 * BT, T0, .55, 0, 0); phonk(T0, R(5.3), 1); [putr(R(5.35) + .06 * k, hat(), .05 + .02 * k) for k in range(12)]; T1 = R(5.98); phonk(T1, R(10.0), 1.05, 1, 1, 0); T2 = R(11.46); phonk(T2, R(13.2), 1.1, 1, 1, 2)
-phonk(R(Q + .1), R(Q + 3.3), .34, 0, 0, 0, -12); T3 = R(B - .05); phonk(T3, R(B + 4.9), 1.12, 1, 1, 0, 0); phonk(R(Y + 1.25), R(V), .6, 0, 0, 0); phonk(R(V + .5), R(V + 1.35), .3, 0, 0, 0, -12); phonk(R(V + 3.46), R(V + 7.7), 1.15, 1, 1, 2); phonk(R(V + 8.3), R(WW + .1), .75, 1, 0, 0); phonk(R(WW + .9), R(WW + 4.5), .3, 0, 0, 0, -12); phonk(R(WW + 7.05), R(WW + 9.35) + .1, .6, 0, 0, 0)
+phonk(R(Q + .1), R(Q + 3.3), .34, 0, 0, 0, -12); T3 = R(B - .05); phonk(T3, R(B + 4.9), 1.12, 1, 1, 0, 0); phonk(R(Y + 1.25), R(V), .6, 0, 0, 0); phonk(R(V + .5), R(V + 1.35), .3, 0, 0, 0, -12); phonk(R(V + 3.46), R(V + 7.7), 1.15, 1, 1, 2); phonk(R(V + 8.3), R(WW + .1), .75, 1, 0, 0); phonk(R(WW + .9), R(WW + 4.5), .3, 0, 0, 0, -12); TS = WW + 6.35; putr(R(TS + 2.05), bell(66, .9), .12, 0); [putr(R(TS + 3.0) + d, y, g) for d, y, g in ((0, kickd(), .8), (0, sub(42, .8), .75), (0, clapp(), .4), (0, bell(78, 1.0), .22), (0, bell(66, 1.0), .16))]
 for w in W:
     if w["b"] - w["a"] > .2: slowmo(w, 33)
 last = [-1.0]

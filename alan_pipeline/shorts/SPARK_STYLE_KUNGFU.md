@@ -22,7 +22,9 @@ Film: `spark_fight` (SPARK vs EVERYONE). Start code from `spark_fight/film.js`.
 - Lines are one to four words, only when they are funny ("you go first", "next", "nope", "uh oh").
 - Plant a harmless line early and make it the twist later ("it's my first day" ... "AS THE BOSS").
 - The rival wins with Spark's own moves. Spark wins back with the rival's own trick.
-- The last frame is the first frame, so it loops.
+- End classy and sharp: one small gesture, music out, the huge hit lands behind Spark, and Spark never looks back.
+- One black-and-white impact frame, used once, only for the final hit.
+- The last word finishes a line planted earlier ("first day..." "OFF."), then a hard cut to black.
 
 ## Sound
 - Own synthesised phonk at 134 bpm: cowbell tune, loud sub, hats, clap on two and four.
