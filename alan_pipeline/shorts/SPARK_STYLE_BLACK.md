@@ -171,3 +171,17 @@ Not every film needs a message. When the goal is only laughter:
 - **Hold still before and after a hit.** The pause gets the laugh, so the band stops too.
 - **He wins by accident** (asleep, snoring), then loses it: the door knocks.
 - **End on a number, not a sentence.** No moral card.
+
+## The laptop does what it is told (spark_hungry)
+
+Made after watching the reference recordings again at two frames a second. We take the visual grammar, never the scenes, jokes or code.
+
+- **The laptop is a character.** Spark sits at it, carries it, is thrown by it. Everything the code makes falls out of it.
+- **Change one thing, look, react.** `* 3` becomes `* 9`. The reaction is longer than the typing.
+- **Nothing goes away.** Slices settle into a real pile (`settle`, `hAt`), bodies stand on it (`onp`), and the pile becomes the problem.
+- **One wish anyone understands in two seconds:** a growling stomach.
+- **The bug is a joke people can see:** `while hungry:` and nobody ever changes `hungry`. Spark points at a full belly; the code does not care.
+- **Act two is the mirror of act one:** `while hungry: pizza` becomes `while pizza: Spark()`.
+- **The answer was one line, visible from the start:** `hungry = False`.
+- **Errors have weight.** The red box falls on Spark, both times.
+- **No message.** The last line (`thirsty = True`) is the last joke.
