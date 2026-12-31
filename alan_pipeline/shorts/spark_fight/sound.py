@@ -251,7 +251,7 @@ def jing(t0, t1, g=1, beat=.2, up=0):
     while q < r1 - .05:
         m = JM[k % 16]; m and (putr(q, box(m + up, .5), .13 * g), putr(q, brass(m - 12 + up, beat * .8), .15 * g, -.2)); k % 2 or putr(q, pizz((48, 43)[k // 2 % 2] + up, .3), .3 * g); putr(q, hat(), .1 * g, .3); k % 4 == 0 and putr(q, kickd(), .4 * g); k % 4 == 2 and putr(q, snare(), .2 * g)
         q += beat; k += 1
-Q, B, Y, Z0 = 13.7, 17.9, 24.3, 26.2
+Q, B, Y, Z0, V, WW = 13.7, 17.9, 24.3, 26.2, 27.35, 37.85
 # phonk: a cowbell that sings, a sub that is too loud on purpose, hats, a clap on two and four
 BT = 60 / 134
 def bell(m, d=.34, g=1): q = tt(d); f = hz(m); x = np.sign(np.sin(2*np.pi*f*q)) + .8 * np.sign(np.sin(2*np.pi*1.482*f*q)); return band(np.tanh(1.5 * x), 420, 6500) * np.exp(-9 * q) * np.minimum(1, q / .002) * g
@@ -270,7 +270,7 @@ def phonk(q0, q1, g=1, low=1, drums=1, bar0=0, up=0):
             if b == 3 and i > 11: putr(q + BT / 8, hat(), .14 * g, -.35)
         q += BT / 4; k += 1
 T0 = R(1.36); phonk(T0 - 3 * BT, T0, .55, 0, 0); phonk(T0, R(5.3), 1); [putr(R(5.35) + .06 * k, hat(), .05 + .02 * k) for k in range(12)]; T1 = R(5.98); phonk(T1, R(10.0), 1.05, 1, 1, 0); T2 = R(11.46); phonk(T2, R(13.2), 1.1, 1, 1, 2)
-phonk(R(Q + .1), R(Q + 3.3), .34, 0, 0, 0, -12); T3 = R(B - .05); phonk(T3, R(B + 4.9), 1.12, 1, 1, 0, 0); phonk(R(Y + 1.25), R(Z0 + 1.45) + .1, .6, 0, 0, 0)
+phonk(R(Q + .1), R(Q + 3.3), .34, 0, 0, 0, -12); T3 = R(B - .05); phonk(T3, R(B + 4.9), 1.12, 1, 1, 0, 0); phonk(R(Y + 1.25), R(V), .6, 0, 0, 0); phonk(R(V + .5), R(V + 1.35), .3, 0, 0, 0, -12); phonk(R(V + 3.46), R(V + 7.7), 1.15, 1, 1, 2); phonk(R(V + 8.3), R(WW + .1), .75, 1, 0, 0); phonk(R(WW + .9), R(WW + 4.5), .3, 0, 0, 0, -12); phonk(R(WW + 7.05), R(WW + 9.35) + .1, .6, 0, 0, 0)
 for w in W:
     if w["b"] - w["a"] > .2: slowmo(w, 33)
 last = [-1.0]
