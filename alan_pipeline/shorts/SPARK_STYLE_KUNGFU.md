@@ -86,3 +86,9 @@ The older fights felt robotic because each pose eased in, stopped, and eased out
 - `GLOW` is how bright he is, `ENERGY` is the bar; `LAB` slams a wave label in and parks it top left. All words stay clear of the app buttons.
 - A giant is `new Actor({sc: 3, ax: X})`, scaled about one spot so his feet hold the floor.
 - Sound: light beat until the sword, full beat from the sword grab, half a second of nothing before the boss.
+
+## Object fights (spark_maths)
+- Enemies are signs, drawn as thick paths in marks.js (`Mark`): keys on a frame number, then `fly()` gives them weight. A path can be drawn on, snapped, tied in a knot, cut or stretched.
+- Let each sign fight as what it is: + snaps into two minuses, two minuses cross into a times sign, 9 cut in half is two zeros, 8 traps him in its loops.
+- The graph paper takes part: it ripples on hits (`grid`), cracks go down into the floor, `TILT` turns it, `HOLE` breaks it.
+- Spark has two small eyes here (`EXP`): happy, angry, hurt, annoyed, scared. Small joke about every 15 seconds.
