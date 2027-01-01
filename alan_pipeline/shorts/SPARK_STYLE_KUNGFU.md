@@ -92,3 +92,9 @@ The older fights felt robotic because each pose eased in, stopped, and eased out
 - Let each sign fight as what it is: + snaps into two minuses, two minuses cross into a times sign, 9 cut in half is two zeros, 8 traps him in its loops.
 - The graph paper takes part: it ripples on hits (`grid`), cracks go down into the floor, `TILT` turns it, `HOLE` breaks it.
 - Spark has two small eyes here (`EXP`): happy, angry, hurt, annoyed, scared. Small joke about every 15 seconds.
+
+## The essence of a "SPARK vs X" film (spark_maths2)
+- X must fight by its own rules. Maths attacks with sums that are true, not with props shaped like numbers.
+- One chain, no resets: each thing Spark does causes the next enemy (1+1=2, 2x3=6, 6 upside down is 9, 9x9=81). If a beat can be cut without breaking the next one, it does not belong.
+- He wins by understanding, never by hitting harder: 81x0=0, pi is about 3.
+- Something thrown away early comes back (his wrong 3, the scared = sign, the little 0). The final boss is his own fault.
