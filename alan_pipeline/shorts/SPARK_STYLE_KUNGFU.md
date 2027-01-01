@@ -79,3 +79,10 @@ The older fights felt robotic because each pose eased in, stopped, and eased out
 - One rival with one visible mark (small, yellow cap) returns in every place, and changes: enemy, fellow victim, rival, helper.
 - Give the answer, then block it (one new message, dead phone). Reveal it last, as the joke.
 - Close-ups are `INS` in story.js: story time stops while the phone fills the frame. Check them with `render.cjs --strip`.
+
+## Wave fights, the series (spark_waves)
+- Look: near-black room, one ground line. Spark is yellow (#ffd02e) and the only thing that glows; enemies grey, each boss one bold colour. He keeps his cheek scratch once he has it.
+- The counter is computed, never typed: every `down(...)` is one enemy. Episode 1 takes 3, 8, 15 and 22, so it ends on 52 and episode 2 starts on 52.
+- `GLOW` is how bright he is, `ENERGY` is the bar; `LAB` slams a wave label in and parks it top left. All words stay clear of the app buttons.
+- A giant is `new Actor({sc: 3, ax: X})`, scaled about one spot so his feet hold the floor.
+- Sound: light beat until the sword, full beat from the sword grab, half a second of nothing before the boss.
