@@ -26,3 +26,10 @@ User note: do not skip the battle; build it scene by scene, hero moments in slow
 - Every stage gets its own scene: escape, what is coming, goodbye, the line, charge, stare, fight, arrows, push, giant, fall, rescue, joke, roar.
 - `SEQ` in story.js cuts extra scenes (numbered 2000 and up) into the film; `BASE` keeps the armies behind them at the right moment.
 - The push is the heart: he loses ground to the last centimetre, then hands arrive on his back.
+
+## SPARK vs HISTORY (`spark_rome`): real battles people can search for
+- Real history instead of a show's scene: the name is known, the film is ours.
+- First seconds: the odds as two numbers. Last seconds: the same numbers turned round.
+- Show the plan early as a half-finished drawing on the page; finish the drawing at the end, when the recruit understands.
+- Both armies are one shape driven by one track (`AR2` in story.js): front, bulge, gap, squeeze, wings, horses. Cut between that shape from above and Spark up close.
+- Close fights use real bodies: the foe swings, Spark turns it, Spark answers, the foe falls (`blow`, with `par`).
