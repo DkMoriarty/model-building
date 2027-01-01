@@ -17,3 +17,12 @@ User note on `spark_war`: make it "exactly like movie battle scene", not two fig
 - Everyone in the background is really fighting (`slot` in story.js): strike, block, fall, next one runs in.
 - Far soldiers fade towards the paper (`hazed`). Without it the melee cannot be read.
 - Sound: ears ring and the battle goes dull while Spark is on the ground.
+
+## Hold the Line (`spark_line`): an original battle, scene by scene
+User note: do not skip the battle; build it scene by scene, hero moments in slow motion, like watching a movie.
+
+- When a show or film battle is asked for, make our own: new place, new weapon, new story. Here a torn page, a ruler for a bridge, a giant pencil.
+- Spark is channel yellow with a black scarf; his army is amber, the enemy red.
+- Every stage gets its own scene: escape, what is coming, goodbye, the line, charge, stare, fight, arrows, push, giant, fall, rescue, joke, roar.
+- `SEQ` in story.js cuts extra scenes (numbered 2000 and up) into the film; `BASE` keeps the armies behind them at the right moment.
+- The push is the heart: he loses ground to the last centimetre, then hands arrive on his back.
